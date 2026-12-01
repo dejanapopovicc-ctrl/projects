@@ -19,4 +19,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `kestrel-ridge/` izmišljena krovna firma, Boise ID (EN, noindex)
 - `norquist-vale/` izmišljeni komercijalni izvođač, Columbus OH (EN, noindex)
 
+- `marlowe-bloom/` izmišljena cvećara, Savannah GA, 3D sastavljanje bukieta (EN, noindex)
+- `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
+
 Dizajn svakog sajta: `design-log.md`.

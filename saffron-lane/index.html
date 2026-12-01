@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron Lane Patisserie | Cakes and pastries in Providence, RI</title>
+<meta name="description" content="Saffron Lane is a Providence patisserie for celebration cakes, tarts and morning pastries. Design your cake in 3D and send us the order.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3A1426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Saffron Lane Patisserie","description":"Celebration cakes, tarts and pastries in Providence, Rhode Island.","telephone":"+1-401-555-0133","email":"orders@saffronlane.example","areaServed":"Providence, Rhode Island"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="logo" href="#top" aria-label="Saffron Lane Patisserie, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 26h24M7 26V16h18v10M10 16v-5h12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="7" r="2" fill="currentColor"/></svg><span>Saffron Lane</span></a>
+  <nav aria-label="Main"><a href="#design">Design a cake</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#design">Order a cake</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-txt">
+    <h1>Cakes built slowly and eaten quickly.</h1>
+    <p>A Providence patisserie for celebration cakes, tarts and morning pastries. Everything is baked in small batches, layer by layer.</p>
+    <div class="acts"><button class="btn gold" id="slice" type="button">Take a slice</button><a class="btn line" href="#design">Design your own</a></div>
+    <p class="left" id="left" aria-live="polite"></p>
+  </div>
+  <canvas id="heroCanvas" role="img" aria-label="A three tier cake in 3D. Tap it to cut and eat a slice."></canvas>
+</section>
+
+<section class="design" id="design">
+  <div class="wrap design-in">
+    <div class="stage">
+      <canvas id="cfgCanvas" role="img" aria-label="Your cake in 3D. Drag sideways to turn it."></canvas>
+      <span class="hint">Drag to turn</span>
+      <p class="nogl" id="nogl" hidden>Your browser cannot show the 3D designer. Call or email us and we will plan the cake with you.</p>
+    </div>
+    <div class="panel">
+      <h2>Design your cake</h2>
+      <p>Start from one of our favourites or pick every layer yourself. The cake rebuilds as you choose.</p>
+      <div class="group"><b>Favourites</b><div class="pills" id="presets"></div></div>
+      <div class="group"><b id="tl">Tiers</b><div class="pills" id="tiers" role="radiogroup" aria-labelledby="tl"><button class="pill" type="button" role="radio" data-v="1">One</button><button class="pill" type="button" role="radio" data-v="2">Two</button><button class="pill" type="button" role="radio" data-v="3">Three</button></div></div>
+      <div class="group"><b id="fl">Sponge</b><div class="chips" id="flav" role="radiogroup" aria-labelledby="fl"></div></div>
+      <div class="group"><b id="fr">Frosting</b><div class="chips" id="frost" role="radiogroup" aria-labelledby="fr"></div></div>
+      <div class="group"><b id="tpl">Topper</b><div class="pills" id="topper" role="radiogroup" aria-labelledby="tpl"></div></div>
+      <div class="group"><button class="pill alt" id="drip" type="button" aria-pressed="true">Glaze drip: on</button></div>
+      <div class="total"><div><strong id="price">$0</strong><br><span id="serves"></span></div><a class="btn" id="order" href="#">Send this cake order</a></div>
+      <p class="note">Prices are estimates. We confirm the final price and pickup date when we reply.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu wrap" id="menu">
+  <h2>On the counter</h2>
+  <ul>
+    <li><h3>Butter croissant</h3><span>$4.50</span><p>Laminated overnight, baked until the layers shatter.</p></li>
+    <li><h3>Pistachio tart</h3><span>$7.25</span><p>Pistachio cream in a buttery shell with a raspberry centre.</p></li>
+    <li><h3>Saffron bun</h3><span>$4.25</span><p>Soft, golden and lightly spiced, with a pearl sugar top.</p></li>
+    <li><h3>Chocolate eclair</h3><span>$6.00</span><p>Choux filled with dark chocolate custard.</p></li>
+    <li><h3>Lemon loaf slice</h3><span>$4.00</span><p>Tender crumb under a thin lemon glaze.</p></li>
+    <li><h3>Macarons, box of six</h3><span>$16.00</span><p>Rose, pistachio, salted caramel, vanilla, lemon and cocoa.</p></li>
+  </ul>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div>
+      <h2>Come by, or place an order.</h2>
+      <p>Celebration cakes need three days notice, wedding cakes need three weeks. Tell us the date and the number of guests.</p>
+      <p><a class="tel" href="tel:+14015550133">(401) 555-0133</a></p>
+      <p>orders@saffronlane.example<br>Wed to Sun, 7 am to 4 pm<br>Providence, Rhode Island</p>
+    </div>
+    <form id="f"><label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Date and guests<textarea name="msg" rows="4"></textarea></label>
+      <button class="btn" type="submit">Send</button></form>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Saffron Lane Patisserie</span><span>Providence, Rhode Island</span></div></footer>
+<a class="fab" href="tel:+14015550133" aria-label="Call Saffron Lane Patisserie"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+<script src="gl.js?v=1"></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marlowe &amp; Bloom | Florist in Savannah, GA</title>
+<meta name="description" content="Marlowe &amp; Bloom is a Savannah florist for weekly flowers, weddings and same-day delivery. Build your own bouquet in 3D and send it to us.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3EEF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Florist","name":"Marlowe & Bloom","description":"Florist in Savannah, Georgia for weekly flowers, weddings and same-day delivery.","telephone":"+1-912-555-0148","email":"hello@marlowebloom.example","areaServed":"Savannah, Georgia"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="logo" href="#top" aria-label="Marlowe and Bloom, home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="currentColor"><circle cx="16" cy="9" r="5"/><circle cx="9.5" cy="14.5" r="5"/><circle cx="22.5" cy="14.5" r="5"/><circle cx="12" cy="21" r="5"/><circle cx="20" cy="21" r="5"/></g><circle cx="16" cy="16" r="3.2" fill="#F3EEF6"/></svg><span>Marlowe &amp; Bloom</span></a>
+  <nav aria-label="Main"><a href="#build">Build a bouquet</a><a href="#work">What we do</a><a href="#contact">Visit</a></nav>
+  <a class="btn" href="#build">Build yours</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <h1>Flowers for <em>every</em> day you want to mark.</h1>
+    <p>A small Savannah studio for weekly flowers, weddings and same-day delivery. Or skip the guessing and build the bouquet yourself, stem by stem, right here.</p>
+    <div class="acts"><a class="btn" href="#build">Build a bouquet</a><a class="btn line" href="#work">See what we do</a></div>
+  </div>
+  <div><canvas id="heroCanvas" role="img" aria-label="A rotating 3D bouquet of peonies, roses, tulips and eucalyptus"></canvas></div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap build-in">
+    <div class="stage">
+      <canvas id="buildCanvas" role="img" aria-label="Your bouquet in 3D. Drag sideways to turn it."></canvas>
+      <span class="hint">Drag to turn</span>
+      <p class="nogl" id="nogl" hidden>Your browser cannot show the 3D builder. Call or email us and we will build your bouquet by hand.</p>
+    </div>
+    <div class="panel">
+      <h2>Build your bouquet</h2>
+      <p>Add stems, pick a colour, and watch it grow. When it looks right, send it to us and we will tie the real thing.</p>
+      <ul class="rows" id="rows"></ul>
+      <div class="opts">
+        <b id="wl">Wrap</b><div class="chips" id="wraps" role="radiogroup" aria-labelledby="wl"></div>
+        <b id="rl">Ribbon</b><div class="chips" id="ribbons" role="radiogroup" aria-labelledby="rl"></div>
+      </div>
+      <div class="total"><div><strong id="price">$0.00</strong><br><span><span id="stems">0</span> stems, wrap and ribbon included</span></div>
+        <div class="tact"><button class="btn line" id="shuffle" type="button">Surprise me</button><button class="btn line" id="clear" type="button">Clear</button></div></div>
+      <a class="btn" id="send" href="#">Send this bouquet to the shop</a>
+      <p class="note">Prices are estimates. We confirm the final total when we reply.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>What we do</h2>
+  <ul>
+    <li><h3>Weekly flowers</h3><p>A fresh bunch for your home or front desk, delivered on the same day each week. Pause or change it any time.</p></li>
+    <li><h3>Weddings and events</h3><p>Bouquets, ceremony pieces and tables. We meet, talk colour and season, and quote in writing.</p></li>
+    <li><h3>Same-day delivery</h3><p>Order by noon and we deliver in the historic district, Midtown and Southside the same afternoon.</p></li>
+    <li><h3>Sympathy and thank you</h3><p>Simple, quiet arrangements, with a handwritten card and a call from us if you want to talk it through.</p></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Come see us, or send a note.</h2>
+      <p>Tell us the date, the place and the mood. We reply within a day.</p>
+      <p><a class="tel" href="tel:+19125550148">(912) 555-0148</a></p>
+      <p>hello@marlowebloom.example<br>Tue to Sat, 9 am to 6 pm<br>Savannah, Georgia</p>
+    </div>
+    <form id="f"><label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>What are you planning?<textarea name="msg" rows="4"></textarea></label>
+      <button class="btn" type="submit">Send</button></form>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Marlowe &amp; Bloom</span><span>Savannah, Georgia</span></div></footer>
+<a class="fab" href="tel:+19125550148" aria-label="Call Marlowe and Bloom"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+<script src="gl.js?v=1"></script>
+<script src="app.js?v=1" defer></script>
+<script>/* gl.js is sync, app.js deferred */</script>
+</body>
+</html>
