@@ -31,3 +31,6 @@ Palette (cream, teal, oak and coral against turf and yellow, bluestone and cedar
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover note
+Visitor worry: is my dog fine while I am away, and what if dogs fight. Added #report: head caretaker Dana Whitfield (text only), play group rules, scuffle policy, vet on form, sample evening text for Biscuit matching the FAQ. Hero already starts For owners who travel or work long days (city in h1).

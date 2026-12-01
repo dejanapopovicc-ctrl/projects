@@ -64,3 +64,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: dog boarding daycare trust safety owner away update
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Hollow Oak Dog Lodge - RECOMMENDED DESIGN SYSTEM                               ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Trust & Authority + Conversion                                                   │
+│     Conversion: Security badges. Case studies. Transparent pricing. Low-friction form.  │
+│     Provide pause/stop and stop the logo carousel on focus, hover, and reduced motion.  │
+│     Previous/next controls provide
+Takeaway: kept cream, teal, oak palette chosen by hand; the owner away needs proof of daily care, so the sample evening text is shown in full.
