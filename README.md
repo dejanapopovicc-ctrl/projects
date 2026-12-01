@@ -27,6 +27,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `bluebird-tire-brake/` izmišljena radionica guma i kočnica, Columbus OH, planer održavanja po kilometraži, starosti i stilu vožnje (EN, noindex)
 - `fenderline-collision/` izmišljena auto limarija i farbara, Phoenix AZ, klikabilna slika auta od gore sa procenom popravke, danima i savetom o osiguranju (EN, noindex)
 - `copperline-plumbing/` izmišljena firma vodoinstalatera, Charlotte NC, trijaža problema sa hitnošću, koracima, ventilom i cenom (EN, noindex)
+- `northfold-heating-air/` izmišljena firma za grejanje i klimu, Minneapolis MN, savetnik za sistem (toplotna pumpa, peć ili popravka) sa cenom, uštedom i povratom (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.

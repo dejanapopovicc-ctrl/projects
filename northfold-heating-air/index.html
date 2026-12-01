@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northfold Heating &amp; Air | Furnaces and heat pumps in Minneapolis, MN</title>
+<meta name="description" content="Northfold Heating and Air in Minneapolis. Answer five questions about your home and see whether a heat pump, a furnace or a repair makes sense, with size, cost, savings and payback.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HVACBusiness","name":"Northfold Heating & Air","telephone":"+1-612-555-0173","address":{"@type":"PostalAddress","streetAddress":"900 Marshall St NE","addressLocality":"Minneapolis","addressRegion":"MN"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Northfold Heating and Air, home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M2 28 16 4l14 24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 4v24" stroke="#FF6A2B" stroke-width="3"/></svg>Northfold</a>
+  <nav aria-label="Main"><a href="#advisor">System advisor</a><a href="#prices">Prices</a><a href="#work">Installs</a><a href="#custom">Custom</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+16125550173">612 555 0173</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <img class="band" fetchpriority="high" src="https://unsplash.com/photos/kblddocwPa0/download?force=true&w=1800" alt="Modern white house with a heat pump unit standing against the outside wall">
+  <div class="hero-t wrap">
+    <h1>Does your house need a new furnace or a heat pump?</h1>
+    <p>Answer five questions. You get a straight answer, even when the answer is to keep what you have.</p>
+    <a class="btn" href="#advisor">Ask the advisor</a>
+  </div>
+</section>
+
+<section class="adv" id="advisor" aria-labelledby="ah">
+  <div class="wrap">
+    <h2 id="ah">System advisor</h2>
+    <div class="ag">
+      <form class="ctl" id="ctl" onsubmit="return false">
+        <label>Home size <output id="o-sq">1,900 sq ft</output><input type="range" id="sq" min="800" max="4500" step="100" value="1900"></label>
+        <label>Insulation<select id="ins"><option value="0">Older home, drafty</option><option value="1" selected>Average</option><option value="2">Well sealed and insulated</option></select></label>
+        <label>Winters<select id="cl"><option value="0">Mild, rarely below 20 F</option><option value="1" selected>Cold, a few weeks below 0 F</option><option value="2">Very cold, often below -10 F</option></select></label>
+        <label>You heat with now<select id="cur"><option value="gas" selected>Gas furnace</option><option value="oil">Oil furnace or boiler</option><option value="elec">Electric baseboard</option><option value="hp">Older heat pump</option></select></label>
+        <label>System age <output id="o-ag">18 years</output><input type="range" id="ag" min="0" max="30" step="1" value="18"></label>
+      </form>
+      <article class="out" id="out" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Book a home visit</h2>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label class="wide">Address<input name="addr" autocomplete="street-address" placeholder="Street and ZIP"></label>
+      <label class="wide">What you want<textarea name="note" rows="5"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Request a visit</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, installed, tax not included</caption>
+    <thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>Recent installs</h2>
+  <div class="g4">
+    <figure><img loading="lazy" src="https://unsplash.com/photos/VsjNRXO_c2w/download?force=true&w=900" alt="Three grey air conditioning units mounted on a white wall"><figcaption>Three-zone ductless set on a duplex.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/4VCm8l6wLQY/download?force=true&w=900" alt="Outdoor heat pump unit beside a brick house"><figcaption>Cold-climate heat pump, brick bungalow.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/Mqtt4KNB8Ck/download?force=true&w=900" alt="Water heater and heat pump on the outside wall of a house"><figcaption>Heat pump and tank on a side wall.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/L5sEqpQukJI/download?force=true&w=900" alt="Technician in a blue shirt servicing an outdoor air conditioner"><figcaption>Spring tune-up on a condenser.</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Odd houses and tight spots</h2>
+    <p>A converted attic, a house with no ducts, a cabin or a workshop that needs its own heat. Send photos and a rough floor plan and we reply with a layout and a price.</p>
+    <a class="btn" href="mailto:office@northfoldheatingair.example?subject=Custom%20layout">Send photos and a plan</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send photos</b><span>Outside wall, the room and the electrical panel.</span></li>
+    <li><b>We size it room by room</b><span>A written load calculation, not a rule of thumb.</span></li>
+    <li><b>You get two options</b><span>Good and better, each with a price.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+16125550173">612 555 0173</a></p>
+      <p>900 Marshall St NE, Minneapolis, MN 55413<br>office@northfoldheatingair.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Monday to Friday</dt><dd>7 am to 5 pm</dd></div>
+      <div><dt>Saturday</dt><dd>8 am to noon</dd></div>
+      <div><dt>No heat in winter</dt><dd>Call any hour</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Northfold Heating &amp; Air</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
