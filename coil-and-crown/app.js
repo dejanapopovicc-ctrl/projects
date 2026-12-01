@@ -28,7 +28,13 @@
     $('pat').innerHTML='<path d="'+path(c,300,120,60)+'" fill="none" stroke="#4A2A7A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(10 0)"/>';
     $('pat-t').innerHTML='<b>'+h(c.n)+'.</b> '+h(c.d);
   }
+  function setNote(){
+    var nt=document.querySelector('#bf textarea[name=note]');if(!nt||nt.dataset.dirty)return;
+    var c=C.filter(function(x){return x.id===S.c})[0];
+    nt.value='My routine plan: '+(c?c.n:'')+' curls, porosity '+S.por+', '+S.wash+' wash(es) a week, goal '+S.goal+'.';
+  }
   function build(){
+    setNote();
     var c=S.c,por=S.por,w=+S.wash,g=S.goal;
     var tight=(c==='c'||c==='z'),loose=(c==='w'||c==='l');
     var washDays=w===1?['Sat']:w===2?['Wed','Sat']:['Mon','Wed','Sat'];
@@ -67,10 +73,11 @@
     if(!S.days.length){er.textContent='Pick at least one day.';return}
     er.textContent='';
     var c=C.filter(function(x){return x.id===S.c})[0];
-    var body=['Visit request from the routine builder','','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Days that work: '+S.days.join(', '),'Curl pattern: '+c.n,'Porosity (float test): '+S.por,'Washes per week: '+S.wash,'Goal: '+S.goal,'','Visits wanted:'].concat(S.sal.map(function(s){return '- '+s[1]})).join('\n');
+    var body=['Visit request from the routine builder','','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Days that work: '+S.days.join(', '),'Curl pattern: '+c.n,'Porosity (float test): '+S.por,'Washes per week: '+S.wash,'Goal: '+S.goal,'','Visits wanted:'].concat(S.sal.map(function(s){return '- '+s[1]}),['','Note: '+(d.get('note')||'-')]).join('\n');
     location.href='mailto:hello@coilandcrown.example?subject='+encodeURIComponent('Visit request: '+c.n)+'&body='+encodeURIComponent(body);
   });
   var P=[['Curl cut',90,'90 min'],['Wash and define',65,'60 min'],['Deep conditioning',55,'45 min'],['Dusting trim',40,'30 min'],['Silk press',120,'2 h'],['Protective style install',150,'3 h'],['Colour on curls',110,'2.5 h']];
   $('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>$'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+  var nt0=document.querySelector('#bf textarea[name=note]');if(nt0)nt0.addEventListener('input',function(){nt0.dataset.dirty='1';});
   curls();drawPat();drawDays();build();
 })();

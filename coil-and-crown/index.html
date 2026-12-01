@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Coil & Crown","telephone":"+1-404-555-0172","address":{"@type":"PostalAddress","streetAddress":"880 Edgewood Ave NE","addressLocality":"Atlanta","addressRegion":"GA"}}</script>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <header class="bar">
   <div class="bar-in">
     <a class="logo" href="#top" aria-label="Coil and Crown, home"><svg viewBox="0 0 60 40" width="46" height="31" aria-hidden="true"><path d="M3 30c8-22 16 6 8 4s-2-26 10-18 0 22-4 16 4-20 14-14-2 20-6 14 6-18 14-12" fill="none" stroke="#4A2A7A" stroke-width="3.4" stroke-linecap="round"/></svg><span>Coil <i>&amp;</i> Crown</span></a>
-    <nav aria-label="Main"><a href="#routine">Routine builder</a><a href="#menu">Prices</a><a href="#work">Work</a><a href="#custom">Big days</a><a href="#visit">Visit</a></nav>
+    <nav aria-label="Main"><a href="#stylists">Stylists</a><a href="#routine">Routine builder</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Big days</a><a href="#visit">Visit</a></nav>
     <a class="call" href="tel:+14045550172">404 555 0172</a>
   </div>
 </header>
@@ -26,10 +26,38 @@
 <section class="hero" id="top">
   <div class="hero-l">
     <h1>Hair that curls gets its own plan.</h1>
-    <p>Pick the curl that looks like yours, say how it feels, and get a week-by-week routine plus the salon visits that fit it.</p>
+    <p>For Atlanta women, men and kids with curly, coily or wavy hair. Pick the curl that looks like yours, say how it feels, and get a week-by-week routine plus the salon visits that fit it.</p>
     <a class="btn" href="#routine">Build my routine</a>
   </div>
   <div class="hero-r"><img fetchpriority="high" src="https://images.unsplash.com/photo-1739825353871-2b9c6716142a?w=900&q=75&fm=jpg&auto=format" alt="Woman with long dark curls looking at the camera"></div>
+</section>
+
+<section class="tr" id="stylists" aria-labelledby="trh">
+  <div class="wrap tr-in">
+    <div class="tr-l">
+      <h2 id="trh">Who will touch your curls</h2>
+      <p class="tr-q">I have cut curls for 15 years. Every stylist here learned to cut them dry, one curl at a time, and to ask before they touch.</p>
+      <p class="tr-n">Naomi Okafor, owner. Georgia licensed cosmetologist. Every stylist here is licensed too.</p>
+    </div>
+    <div class="tr-r">
+      <div class="nv"><h3>Four things we never do</h3>
+        <ul>
+          <li>Brush dry coils.</li>
+          <li>Use heat without asking you first.</li>
+          <li>Cut a shape you did not agree to.</li>
+          <li>Sell a product you did not ask about.</li>
+        </ul>
+      </div>
+      <div class="pm"><h3>Four things we promise</h3>
+        <ul>
+          <li>A 15-minute consultation where we feel your strand before we plan.</li>
+          <li>The price and the time, written down before we start.</li>
+          <li>A full ingredient list on every product at the basin.</li>
+          <li>A free adjustment within 10 days if the shape is not right.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="rb" id="routine" aria-labelledby="rh">
@@ -72,6 +100,7 @@
           <div class="days" id="days" role="group" aria-label="Days that work"></div>
           <label>Name<input name="name" autocomplete="name" required></label>
           <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Note for the stylist<textarea name="note" rows="3"></textarea></label>
           <p class="err" id="err" role="alert"></p>
           <button class="btn" type="submit">Request these visits</button>
         </form>
@@ -80,7 +109,7 @@
   </div>
 </section>
 
-<section class="menu wrap" id="menu">
+<section class="menu wrap" id="prices">
   <h2>Prices</h2>
   <table class="pt">
     <caption>Sample prices in US dollars. Length and density change the final price, and we tell you before we start.</caption>
@@ -119,7 +148,7 @@
 
 <section class="visit" id="visit">
   <div class="wrap visit-in">
-    <div>
+    <div id="find">
       <h2>Visit</h2>
       <p class="big"><a href="tel:+14045550172">404 555 0172</a></p>
       <p>880 Edgewood Ave NE, Atlanta, GA 30312<br>hello@coilandcrown.example</p>
@@ -133,6 +162,6 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 Coil &amp; Crown</span><span>Demo concept, fictional business</span></div></footer>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

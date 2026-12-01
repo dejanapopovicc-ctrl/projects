@@ -1,0 +1,4 @@
+21st get_inspiration, two runs (2026-12-01)
+Run 1 query: hair salon trust promises what we never do list section -> 0 results, "No grounded inspiration found".
+Run 2 query: features list section with checks and crosses -> 1 Feature Section 62% | 2 Feature Section 62% | 3 Feature List Showcase 59% | 4 Feature with advantages 58% | 5 Checkbox Todo List 58% | 6 Checkbox List Group 56%
+Takeaway: generic feature lists. Not borrowed. The idea kept is a two-sided list, what we never do against what we promise, built by hand in the site's yellow, grape and coral.
