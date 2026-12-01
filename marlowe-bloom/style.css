@@ -8,7 +8,7 @@ a{color:inherit}ul{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.02;letter-spacing:-.01em}
 h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--pink);color:#fff;font:600 16px var(--sans);border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:0;padding:15px 28px;line-height:1.3;background:var(--pink);color:#fff;font:600 16px var(--sans);border:0;border-radius:999px;text-decoration:none;cursor:pointer}
 .btn:hover{background:#9E1B49}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn.line:hover{background:var(--ink);color:#fff}
@@ -16,10 +16,10 @@ h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:20px}
 
 .bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar-in{width:min(1160px,100% - 40px);height:var(--h);margin-inline:auto;display:flex;align-items:center;gap:24px}
-.logo{display:inline-flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;font:600 28px var(--disp);white-space:nowrap}
+.logo{display:inline-flex;align-items:center;padding:7px 0;line-height:1.3;gap:10px;text-decoration:none;font:600 28px var(--disp);white-space:nowrap}
 .logo svg{color:var(--pink)}
 .bar nav{margin-left:auto;display:flex;gap:2px}
-.bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600;font-size:15px}
+.bar nav a{display:inline-flex;align-items:center;min-height:0;padding:12px 14px;line-height:1.3;text-decoration:none;font-weight:600;font-size:15px}
 .bar nav a:hover{color:var(--pink)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;width:min(1160px,100% - 40px);margin-inline:auto;padding:40px 0 24px;gap:8px}
@@ -94,7 +94,7 @@ input,textarea,select{font:400 17px var(--sans);padding:12px;border:1px solid #8
 .gal figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 2px 0}
 .gal figcaption b{font:600 26px var(--disp)}
 .gal figcaption span{font-size:14px;color:#5B4F70}
-.gal .btn{margin-top:8px;min-height:44px;padding:0 20px;font-size:15px}
+.gal .btn{margin-top:8px;min-height:0;padding:12px 20px;font-size:15px}
 .prices{padding:72px 0;background:var(--surface);border-block:1px solid var(--line)}
 .prices-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
 .prices-intro p{max-width:34ch;margin-bottom:12px}
@@ -131,9 +131,17 @@ legend{font-weight:600;font-size:15px;margin-bottom:4px}
   .build-in,.contact-in{grid-template-columns:1fr}
   .stage{position:sticky;top:var(--h);z-index:5}
   .stage canvas{height:42vh;min-height:280px}
-  .bar .btn{white-space:nowrap;padding:0 20px;min-height:44px}
+  .bar .btn{white-space:nowrap;padding:12px 20px;min-height:0}
   .work ul{grid-template-columns:1fr}
   .work li:nth-child(even){padding-left:0;border-left:0}
 }
-@media (max-width:480px){.logo{font-size:21px;gap:6px}.bar .btn{padding:0 14px;font-size:15px}.bar-in{gap:10px}.row{grid-template-columns:1fr auto}.dots{grid-column:1;grid-row:2}.step{grid-column:2;grid-row:1/3}}
+@media (max-width:480px){.logo{font-size:21px;gap:6px}.bar .btn{padding:12px 14px;font-size:15px}.bar-in{gap:10px}.row{grid-template-columns:1fr auto}.dots{grid-column:1;grid-row:2}.step{grid-column:2;grid-row:1/3}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.heroart{position:relative;display:grid}.heroart canvas{grid-area:1/1}.heroart .poster{grid-area:1/1;place-self:center;width:62%;transition:opacity .4s}.gl .heroart .poster{opacity:0}
+h1 em{font-style:normal}
+.logo{white-space:nowrap}.row>*{min-width:0}.dots{flex-wrap:wrap}
+@media (max-width:360px){.logo{font-size:18px}.logo svg{width:24px;height:24px}.bar .btn{padding:12px 10px;font-size:14px}.panel,.stage{min-width:0}}
+.chips{flex-wrap:wrap}
+
+.demo{margin:0;background:#2A1F3D;color:#F3EEF6;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}

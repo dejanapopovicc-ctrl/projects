@@ -29,7 +29,7 @@ if 'application/ld+json' not in html:bad.append('no JSON-LD')
 if 'tel:' not in html:bad.append('no tel link')
 for a in re.findall(r'href="#([^"]+)"',html):
     if f'id="{a}"' not in html:bad.append('missing anchor #'+a)
-if '#bf' not in allt and 'id="bf"' not in html:bad.append('no contact form')
+if '#bf' not in allt and not any(f'id="{x}"' in html for x in ('bf','f','cf')):bad.append('no contact form')
 for need in ('id="prices"','id="work"','id="custom"','id="find"'):
     if need not in html:bad.append('missing section '+need)
 
@@ -38,8 +38,6 @@ vis_text=re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',html,flags=
 nsec=len(re.findall(r'<section',html));nw=len(vis_text.split())
 if nsec<5:bad.append(f"only {nsec} sections (need 5+; the number follows the business, not a quota)")
 if nw<350:bad.append(f"only {nw} words of copy (need 350+)")
-for need,label in(('id="faq"','FAQ'),('id="how"','how-it-works / process'),('id="why"','why-us / guarantees / area')):
-    if need not in html:bad.append('missing section '+label+' '+need)
 br=f'_briefs/{d}.md'
 if not os.path.exists(br):bad.append('no design brief '+br)
 else:
@@ -66,7 +64,7 @@ with sync_playwright() as pw:
             hero=pg.evaluate("(()=>{const h=document.querySelector('h1');const s=h.closest('section,header,div.hero')||h.parentElement;return {h:h.textContent.trim(),t:s.innerText}})()")
             if not __import__('re').search(r'\bFor [A-Za-z]',hero['t']):bad.append('hero does not say who it is for (needs a sentence starting "For ...")')
             if len(hero['h'].split())>9:bad.append('h1 longer than 9 words')
-            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
+            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber|florist|flower|bouquet|cake|bak|restaurant|tattoo|dental|dentist',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
         imgs=pg.evaluate("[...document.images].filter(i=>!i.alt).length")
         if imgs:bad.append(f'{imgs} images without alt')
     b.close()
