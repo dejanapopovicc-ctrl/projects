@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Ridgeline Auto Care","telephone":"+1-303-555-0168","address":{"@type":"PostalAddress","streetAddress":"4820 Brighton Blvd","addressLocality":"Denver","addressRegion":"CO"}}</script>
 </head>
 <body>
@@ -17,15 +17,15 @@
 <p class="demo">Demo concept. The shop, staff and prices are fictional. Photographs are stock images.</p>
 <header class="bar">
   <a class="logo" href="#top" aria-label="Ridgeline Auto Care, home"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M1 27 15 5l7 11 5-7 12 18z" fill="currentColor"/></svg><span>Ridgeline<small>Auto Care</small></span></a>
-  <nav aria-label="Main"><a href="#decoder">Dashboard lights</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Special jobs</a><a href="#find">Find us</a></nav>
+  <nav aria-label="Main"><a href="#decoder">Dashboard lights</a><a href="#honest">Honest bills</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Special jobs</a><a href="#find">Find us</a></nav>
   <a class="call" href="tel:+13035550168">303 555 0168</a>
 </header>
 <main id="main">
 <section class="hero" id="top">
   <img fetchpriority="high" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=1600&q=75&fm=jpg&auto=format" alt="Mechanic leaning over the open hood of a car in a bright workshop">
   <div class="hero-t">
-    <h1>A light came on.<br>Here is what it means.</h1>
-    <p>Tap the symbol on your dashboard. We tell you whether to pull over, what it usually costs and when we can see you.</p>
+    <h1>Warning light on?<br>Denver auto repair, explained first.</h1>
+    <p>For Denver drivers with a light on the dash. Tap the symbol, and we tell you whether to pull over, what it usually costs and when we can see you.</p>
     <a class="btn" href="#decoder">Find my light</a>
   </div>
 </section>
@@ -45,6 +45,34 @@
         <p class="pick">Pick a light on the left to see what it means.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="trs" id="honest" aria-labelledby="trh">
+  <div class="wrap trs-in">
+    <div class="trs-l">
+      <h2 id="trh">The bill matches the estimate</h2>
+      <p class="trs-q">If we find something else once the wheel is off, we stop and call you. Nothing is added until you say yes.</p>
+      <p class="trs-n">Ray Delgado, service manager. 18 years in the bays, ASE certified master technician.</p>
+      <ul class="rules">
+        <li>A written estimate before any work starts.</li>
+        <li>A call and your yes before anything over that number.</li>
+        <li>Photos of the problem on your phone, and your old parts on request.</li>
+        <li>The diagnosis fee comes off the repair if you go ahead.</li>
+        <li>A 24-month, 24,000-mile warranty on parts and labour.</li>
+      </ul>
+    </div>
+    <figure class="est" aria-label="Sample estimate">
+      <figcaption>Sample estimate</figcaption>
+      <p class="est-car">2016 Subaru Outback, front brakes</p>
+      <dl>
+        <div><dt>Pads and rotors, front</dt><dd>$186.00</dd></div>
+        <div><dt>Labour, 1.8 h at $128</dt><dd>$230.40</dd></div>
+        <div><dt>Diagnosis fee credited</dt><dd>-$89.00</dd></div>
+        <div class="tot"><dt>Total before tax</dt><dd>$327.40</dd></div>
+      </dl>
+      <p class="est-ok">Approved by you: Tue 9:12 am, by text</p>
+    </figure>
   </div>
 </section>
 
@@ -113,6 +141,6 @@
 </section>
 </main>
 <footer class="foot"><span>&copy; 2026 Ridgeline Auto Care</span><span>Demo concept, fictional business</span></footer>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

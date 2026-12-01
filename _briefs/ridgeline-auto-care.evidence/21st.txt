@@ -1,0 +1,3 @@
+21st get_inspiration, query: estimate invoice card line items trust section auto repair (run 2026-12-01)
+1 Invoice Line Items Table 57% | 2 Invoice Form with Line Item Dialog 53% | 3 Bento Card Payment 52% | 4 Checkout Summary 51% | 5 Invoice Table 51% | 6 Invoice History Table 50%
+Takeaway: invoice tables are app components for editing invoices. Not borrowed. The idea kept: show a real-looking estimate so the visitor sees what they will be asked to approve. Built by hand as a small paper card in the site's yellow, black and grey.

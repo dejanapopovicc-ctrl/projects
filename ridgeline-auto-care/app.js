@@ -88,13 +88,15 @@ function show(focus){
  var fe=document.getElementById('fl');if(fe)fe.onchange=function(){flash=fe.checked;show(false);document.getElementById('fl').focus()};
  document.getElementById('bk').onclick=function(){
   var f=document.getElementById('bf'),n=f.note;
-  n.value='Dashboard light: '+x.n+' ('+x.c+(x.fl?(flash?', flashing':', steady'):'')+'). Verdict shown: '+vt+'.';
+  var ln='Dashboard light: '+x.n+' ('+x.c+(x.fl?(flash?', flashing':', steady'):'')+'). Verdict shown: '+vt+'.';
+  if(n.dataset.dirty){n.value=ln+'\n'+n.value.replace(/^Dashboard light:.*\n?/,'');}else{n.value=ln;}
   document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
  if(focus&&window.matchMedia('(max-width:900px)').matches)res.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('.fb').forEach(function(b){b.onclick=function(){filt=b.dataset.f;document.querySelectorAll('.fb').forEach(function(o){var on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});tiles()}});
 tiles();
 document.getElementById('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+document.getElementById('bf').note.addEventListener('input',function(){this.dataset.dirty='1'});
 document.getElementById('bf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,er=document.getElementById('err');
  if(!f.name.value.trim()||!f.phone.value.trim()){er.textContent='Add your name and a phone number so we can call you back.';return}er.textContent='';
  var body='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nCar: '+f.car.value+'\nDay: '+f.day.value+'\n\n'+f.note.value;
