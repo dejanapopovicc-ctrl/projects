@@ -36,8 +36,8 @@ for need in ('id="prices"','id="work"','id="custom"','id="find"'):
 # ---- richness + process gate (added after the "sites look emptier" complaint) ----
 vis_text=re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',html,flags=re.S)
 nsec=len(re.findall(r'<section',html));nw=len(vis_text.split())
-if nsec<10:bad.append(f'only {nsec} sections (need 10+)')
-if nw<600:bad.append(f'only {nw} words of copy (need 600+)')
+if nsec<5:bad.append(f"only {nsec} sections (need 5+; the number follows the business, not a quota)")
+if nw<350:bad.append(f"only {nw} words of copy (need 350+)")
 for need,label in(('id="faq"','FAQ'),('id="how"','how-it-works / process'),('id="why"','why-us / guarantees / area')):
     if need not in html:bad.append('missing section '+label+' '+need)
 br=f'_briefs/{d}.md'

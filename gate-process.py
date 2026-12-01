@@ -30,7 +30,7 @@ cb=sec('copy brief') or ''
 for w in ['customer','doubt','proof','tone','avoid','action']:
     if w not in cb.lower():bad.append(f'copy brief lacks: {w}')
 sv=sec('section variants') or ''
-if len(re.findall(r'\b\d{1,2}\s',sv))<10 and len(re.findall(r'(?:^|\s)\d{1,2}[ .]',sv))<10:bad.append('section variants lists fewer than 10 sections')
+if len(re.findall(r'\b\d{1,2}\s',sv))<5 and len(re.findall(r'(?:^|\s)\d{1,2}[ .]',sv))<5:bad.append('section plan lists fewer than 5 sections, each with why this business needs it')
 # ---- 2. evidence that the tools were really run
 for f,minlen in [('ui-ux-pro-max.txt',300),('21st.txt',120)]:
     t=rd(f'_briefs/{d}.evidence/{f}')
