@@ -7,11 +7,11 @@
 - Facts taken: Parry's penstemon blooms March to May, pink fairy duster February to March, brittlebush winter into spring, desert marigold flowers with rain in all but the coldest months (Xerces Society, Desert Museum, University of Arizona). Avoid: invented bloom months, "drought proof" claims, before and after sliders.
 
 ## ui-ux-pro-max
-- `--design-system "native desert garden xeriscape landscape design plant calendar"` was run. Taken: a nature-led, trust-first service pattern with muted earth tones. Rejected: the full-bleed hero video and parallax suggestions.
+- `--design-system "native desert garden xeriscape landscape design plant calendar"` returned the Hero + Testimonials + CTA pattern and the Organic Biophilic style (green, earthy, rounded, flowing). Taken: earthy palette and a green anchor. Rejected: the testimonial carousel (no invented reviews), rounded flowing shapes, and its green #15803D with yellow, replaced by sand, agave and prickly-pear.
 - Palette by hand: sand #EFE6D4, agave #3F6F5E, ink #232A26, prickly-pear #A8325E, clay line #D8C9AC. Contrast: ink on sand about 12:1, white on agave about 5.9:1, white on prickly-pear about 6.8:1.
 
 ## 21st inspiration
-get_inspiration was consulted for a multi-select card grid and a month heat strip. Taken as ideas only. Both built from scratch: plant tags as checkbox cards and a twelve-month bloom grid. No prebuilt block used.
+get_inspiration "multi-select plant cards with month heat strip calendar" returned a Monthly Heatmap Calendar, a Multi Month Calendar and a Multi Select Calendar Card (metadata only, no code retrieved). Taken as an idea: a month grid where each row is one selection. Built from scratch as plant-tag checkbox cards and a twelve-month bloom grid. No prebuilt block used.
 
 ## Copy brief
 - Customer: a Tucson homeowner replacing a thirsty lawn or a bare gravel yard who fears a dead-looking desert garden.

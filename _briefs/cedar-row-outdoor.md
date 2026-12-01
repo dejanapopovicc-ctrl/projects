@@ -7,11 +7,11 @@
 - Borrow: price by material and add-on, ranges instead of single numbers. Avoid: dusk firelight hero, before/after sliders with invented results, "transform your backyard" claims.
 
 ## ui-ux-pro-max
-- `--design-system "patio hardscape outdoor living design build stone"` was run. Taken: a restrained, trust-first service pattern with one accent and square shapes. Rejected: the suggested warm gradient washes.
+- `--design-system "patio hardscape outdoor living design build stone"` returned the Hero + Features + CTA pattern and the Minimalism and Swiss Style (grid-based, high contrast, spacious). Taken: the grid, square geometry, one accent on neutrals, a sticky call button. Rejected: its trust blue #2563EB and orange #EA580C, which are generic SaaS colours.
 - Palette chosen by hand: bluestone #2F4858, ink #1B242B, paper stone #F2EFE9, cedar #B4552D, joint grey #CFC9BE. Contrast: white on bluestone about 9:1, white on cedar about 5.4:1, ink on paper about 15:1.
 
 ## 21st inspiration
-get_inspiration was consulted for a plan-view configurator and a sticky summary panel. Taken as ideas only. Built as my own SVG plan with a live to-scale drawing. No prebuilt block used.
+get_inspiration "patio plan configurator with live price summary" returned a Plan Add-on Selector, a Volume Pricing Card and pricing tables (metadata only, no code retrieved). Taken as an idea: add-ons as selectable rows feeding one running total. Built from scratch as a to-scale SVG plan with chips. No prebuilt block used.
 
 ## Copy brief
 - Customer: a Boise homeowner with a bare or cracked backyard slab who cannot tell what a patio should cost.
