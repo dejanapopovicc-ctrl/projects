@@ -1,6 +1,8 @@
 /* Three.js renderer behind the same small engine interface as gl.js.
    Physical materials, image based lighting, soft shadows, filmic tone mapping. */
 import * as THREE from 'three';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {RGBELoader} from './vendor/RGBELoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const G = window.GL;
@@ -90,6 +92,9 @@ function create(canvas, opt) {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = .3;
+  const HDRI = 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr';
+  try { new RGBELoader().load(HDRI, (t) => { t.mapping = THREE.EquirectangularReflectionMapping;
+    const env = pm.fromEquirectangular(t).texture; t.dispose(); scene.environment = env; scene.environmentIntensity = .55; E.hdri = true; }, undefined, () => {}); } catch (e) {}
 
   const key = new THREE.DirectionalLight(0xfff0dc, 1.7);
   key.position.set(6.3, 11.2, 7);
@@ -105,10 +110,13 @@ function create(canvas, opt) {
   scene.add(new THREE.HemisphereLight(0xdfe6ff, 0xb08a78, .3));
 
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 60);
+  const loadGLB = (url, cb) => { try { new GLTFLoader().load(url, (g) => {
+    g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) { o.material.side = THREE.DoubleSide; o.material.envMapIntensity = 1; } } });
+    cb(g.scene); }, undefined, () => {}); } catch (e) {} };
   const E = {
     gl: renderer.getContext(), canvas,
     cam: {yaw: .6, pitch: .28, dist: 6, target: [0, 1, 0], fov: .7},
-    auto: opt.auto === undefined ? .25 : opt.auto, drag: true, onFrame: null, q: [], three: true
+    auto: opt.auto === undefined ? .25 : opt.auto, drag: true, onFrame: null, q: [], three: true, scene: scene, THREE: THREE, loadGLB: loadGLB
   };
 
   const mats = {cake: makeMaterial('cake'), stand: makeMaterial('stand'), plate: makeMaterial('plate'),

@@ -103,6 +103,8 @@ function Cake(canvas,opt){
   this.fork=E.mesh(makeFork());
   this.build();
   E.onFrame=function(dt,t){me.frame(dt,t);};
+  if(E.loadGLB&&opt.glb){var self=this;E.loadGLB(opt.glb,function(o){var T3=E.THREE,bb=new T3.Box3().setFromObject(o),sz=bb.getSize(new T3.Vector3()),ct=bb.getCenter(new T3.Vector3());
+    var k=.5/Math.max(sz.y,.0001);o.position.set(-ct.x,-bb.min.y,-ct.z);var g=new T3.Group();g.add(o);g.visible=false;E.scene.add(g);self.glbH=.5;self.glbS=k;self.glb=g;g.userData.k=k;});}
   this.frame(0,0);E.start();
   canvas.addEventListener('click',function(){if(E.moved>6)return;if(me.onTap)me.onTap();});
 }
@@ -200,6 +202,7 @@ Cake.prototype.frame=function(dt,t){
       E.draw(this.tm[i][k],m,this.E.three?{spec:.14,bite:{id:i*10+k,time:s,list:sl.bites,y0:T.y0,H:T.H,c1:this.tc[i][0],c2:this.tc[i][1]}}:{spec:.14});
     }}
   var cs=this.cutT?Math.max(0,1-(now-this.cutT)*3):1;
+  if(this.glb){var Tl=tl[tl.length-1],gs=cs*this.glbS;this.glb.visible=cs>.02;this.glb.position.set(0,cakeY+Tl.y0+Tl.H-.02,0);this.glb.scale.setScalar(gs);this.glb.rotation.y=now*.4;}
   if(cs>.01)E.draw(this.center,M.C(M.T(0,cakeY,0),M.S(cs)),{spec:.2});
   for(var key in this.slices){var s2=this.slices[key];if(s2.st)continue;
     var ENDs=this.E.three?s2.end:END;var u=now-s2.t0;if(u>ENDs)continue;
@@ -213,7 +216,7 @@ window.Cake=Cake;window.CK={FLAV:FLAV,FROST:FROST,TOP:TOP,BASE:BASE,SERVES:SERVE
 
 /* ---------- page wiring ---------- */
 var hc=document.getElementById('heroCanvas');
-var H=hc&&new Cake(hc,{dist:10.4,ty:.35,auto:.14});
+var H=hc&&new Cake(hc,{dist:10.4,ty:.35,auto:.14,glb:'https://d8j0ntlcm91z4.cloudfront.net/user_3JVJYgOyfeESnaacGGPFdJYvyqQ/hf_20261201_102112_ad91fae1-7504-402f-976f-510c39508f7b.glb'});
 var btn=document.getElementById('slice'),left=document.getElementById('left');
 if(H&&H.fail){hc.hidden=true;H=null;}
 if(H){
