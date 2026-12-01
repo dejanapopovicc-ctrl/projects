@@ -34,3 +34,6 @@ Palette (turf, yellow and chalk against plum, forest green and orange, kraft and
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover note
+Visitor worry: locked into a year, pets and kids on treated grass. Added #terms: owner Ben Kowalski, five terms (cancel any month, missed visit credit, licensed applicator and dry time, rain days, gate or dog). Hero already starts For Columbus homeowners.

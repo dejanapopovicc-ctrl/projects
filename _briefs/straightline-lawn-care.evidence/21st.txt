@@ -5,3 +5,6 @@
 4. Growth Plans (58%) https://21st.dev/@uilayout.contact/components/growth-plans
 5. Pricing Interval (57%) https://21st.dev/@infiniterraetincelle/components/pricing-interval
 Metadata only, component code was not retrieved.
+
+## Makeover run (rule 43)
+Query: subscription terms cancel anytime guarantee list card. Results: Single Plan Pricing Card, Lifetime Deal Pricing Card, Subscription Card, Pricing Plan Card, Pricing Card, Saved Payment Methods. Takeaway: pricing cards sell the plan; this page needs the opposite, a plain list of exits and failure cases, built by hand.

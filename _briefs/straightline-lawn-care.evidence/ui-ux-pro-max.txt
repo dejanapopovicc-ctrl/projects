@@ -66,3 +66,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: lawn care subscription plan cancel anytime trust homeowner
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Straightline Lawn Care - RECOMMENDED DESIGN SYSTEM                             ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Funnel (3-Step Conversion)                                                       │
+│     Conversion: Progressive disclosure. Show only essential info per step. Use          │
+│     progress indicators. Multiple CTAs.                                                 │
+│     CTA: Each step: mini-CTA. Fina
+Takeaway: keep chalk/turf palette; the trust gap is the 12 month commitment, so terms are shown as a plain definition card.
