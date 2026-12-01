@@ -92,8 +92,8 @@
   sv.addEventListener('pointerup',function(){sv.onpointermove=null;});
   var send=root.querySelector('#rv-send');
   send.addEventListener('click',function(){
-    var t=document.querySelector('#f textarea');
-    if(t) t.value='Roof plan from the visualizer: '+S.m.n+', about '+S.size.toLocaleString('en-US')+' sq ft of home, estimate '+rg.textContent+'.';
+    var t=document.querySelector('#bf textarea');
+    if(t && !t.dataset.dirty) t.value='Roof plan from the visualizer: '+S.m.n+', about '+S.size.toLocaleString('en-US')+' sq ft of home, estimate '+rg.textContent+'.';
   });
   swatches();draw();est();
 })();

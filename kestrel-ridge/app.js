@@ -10,10 +10,11 @@
     t.textContent=msg;b.style.background=col;
   }
   if(a){a.addEventListener('input',upd);upd();}
-  var f=document.getElementById('f');
+  var f=document.getElementById('bf');
   if(f){f.addEventListener('submit',function(e){
     e.preventDefault();var d=new FormData(f);
-    var body='Name: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nAddress: '+d.get('addr')+'\n\n'+(d.get('msg')||'');
+    var body='Name: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nAddress: '+d.get('addr')+'\n\n'+(d.get('note')||'');
     location.href='mailto:office@kestrelridge.example?subject='+encodeURIComponent('Inspection request')+'&body='+encodeURIComponent(body);
   });}
+  var nt=document.querySelector('#bf textarea[name=note]');if(nt)nt.addEventListener('input',function(){nt.dataset.dirty='1';});
 })();
