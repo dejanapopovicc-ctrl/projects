@@ -50,9 +50,10 @@ function show(){var p=cur,lv=p.lv,v=['Shut the water off now, then call','Call u
  h+='<p class="rng">Planning range <b>'+money(lo)+' to '+money(hi)+'</b><small>'+p.t+'.'+extra+'</small></p>';
  h+='<button class="btn" id="bk" type="button">Send a plumber</button><p class="fine">Planning ranges only. The plumber confirms the price before starting.</p>';
  res.innerHTML=h;
- document.getElementById('bk').onclick=function(){var f=document.getElementById('bf');f.note.value='Problem: '+p.n+' ('+p.d.toLowerCase()+'). Urgency shown: '+v+'.';document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)}}
+ document.getElementById('bk').onclick=function(){var f=document.getElementById('bf');if(!f.note.dataset.dirty)f.note.value='Problem: '+p.n+' ('+p.d.toLowerCase()+'). Urgency shown: '+v+'.';document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)}}
 document.getElementById('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
 document.getElementById('bf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,er=document.getElementById('err');
  if(!f.name.value.trim()||!f.phone.value.trim()){er.textContent='Add your name and phone so the plumber can call you.';return}er.textContent='';
  location.href='mailto:office@copperlineplumbing.example?subject='+encodeURIComponent('Plumber request')+'&body='+encodeURIComponent('Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nAddress: '+f.addr.value+'\n\n'+f.note.value)});
 })();
+(function(){var n=document.querySelector('#bf textarea[name=note]');if(n)n.addEventListener('input',function(){n.dataset.dirty='1';});})();
