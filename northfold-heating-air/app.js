@@ -31,9 +31,9 @@ function calc(){
  h+='<div><dt>Heating bill per year</dt><dd class="bars"><span class="br"><i style="width:'+Math.round(now/max*100)+'%"></i><em>Now '+money(now)+'</em></span><span class="br n"><i style="width:'+Math.round(neu2/max*100)+'%"></i><em>After '+money(neu2)+'</em></span></dd></div>';
  h+='<div><dt>Saving per year</dt><dd>'+(sv>25?money(sv):'Little to none')+'</dd></div>';
  h+='<div><dt>Pays back in</dt><dd>'+(pb>0&&pb<40?(pb<1?'under a year':Math.round(pb)+' years'):'Not the reason to do this')+'</dd></div></dl>';
- h+='<button class="btn" id="bk" type="button">Book a visit to check this</button><p class="fine">Planning figures from simple averages for a home your size. Rebates and utility incentives can lower the price, and we check which apply before quoting.</p>';
+ h+='<button class="btn" id="bk" type="button">Book a home visit</button><p class="fine">Planning figures from simple averages for a home your size. Rebates and utility incentives can lower the price, and we check which apply before quoting.</p>';
  $('out').innerHTML=h;
- $('bk').onclick=function(){var f=$('bf');f.note.value='Home '+state.sq.toLocaleString('en-US')+' sq ft, heating with '+NAME[state.cur]+', '+state.age+' years old. Advisor said: '+state.title+' ('+state.sys+').';$('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
+ $('bk').onclick=function(){var f=$('bf');if(!f.note.dataset.dirty)f.note.value='Home '+state.sq.toLocaleString('en-US')+' sq ft, heating with '+NAME[state.cur]+', '+state.age+' years old. Advisor said: '+state.title+' ('+state.sys+').';$('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
 }
 ['sq','ins','cl','cur','ag'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 var P=[['Furnace or AC tune-up','$119 to $129','1 hr'],['Heat pump, installed, per ton','$5,000 to $7,400','1 to 2 days'],['High-efficiency gas furnace, installed','$5,800 to $9,500','1 day'],['Ductless mini-split, one room','$3,400 to $5,200','1 day'],['Smart thermostat','$189','45 min'],['Duct sealing and testing','$650 to $1,800','half day'],['Heating emergency call-out','$159','1 to 2 hr'],['Whole-home load calculation','free with a quote','1 visit']];
@@ -42,3 +42,4 @@ $('bf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,
  if(!f.name.value.trim()||!f.phone.value.trim()){er.textContent='Add your name and phone so we can book the visit.';return}er.textContent='';
  location.href='mailto:office@northfoldheatingair.example?subject='+encodeURIComponent('Home visit request')+'&body='+encodeURIComponent('Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nAddress: '+f.addr.value+'\n\n'+f.note.value)});
 })();
+(function(){var n=document.querySelector('#bf textarea[name=note]');if(n)n.addEventListener('input',function(){n.dataset.dirty='1';});})();
