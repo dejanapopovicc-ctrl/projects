@@ -33,6 +33,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `greenway-commercial-cleaning/` izmišljena firma za čišćenje poslovnih prostora, Raleigh NC, plan čišćenja sa mesečnom cenom, ekipom i tabelom zadataka po noćima (EN, noindex)
 - `hostly-turnovers/` izmišljena firma za čišćenje kratkoročnog najma, Nashville TN, planer okretanja između odjave i prijave gostiju sa ekipom, satnicom i cenom (EN, noindex)
 - `boxwell-moving/` izmišljena firma za lokalne selidbe po satu, Kansas City MO, planer sa inventarom, stepenicama i miljama koji puni kamion i poredi 2, 3 i 4 selidbe (EN, noindex)
+- `prairie-line-movers/` izmišljena firma za selidbe na velike udaljenosti, Denver CO, planer rute: odredište i veličina stana daju težinu, cenu po funti, dane na putu, a kamion vozi po mapi (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.
