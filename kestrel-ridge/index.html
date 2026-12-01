@@ -24,7 +24,7 @@
       <svg viewBox="0 0 44 28" width="40" height="26" aria-hidden="true"><path d="M2 26 22 4l20 22" fill="none" stroke="#E8672A" stroke-width="4" stroke-linejoin="round"/><path d="M12 26 22 15l10 11" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
       <span>Kestrel Ridge</span>
     </a>
-    <nav aria-label="Main"><a href="#services">Roofs</a><a href="#storm">Roof check</a><a href="#process">How it works</a><a href="#faq">Questions</a></nav>
+    <nav aria-label="Main"><a href="#services">Roofs</a><a href="#rv">Roof preview</a><a href="#storm">Roof check</a><a href="#process">How it works</a><a href="#faq">Questions</a></nav>
     <a class="call" href="tel:+12085550166"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>(208) 555-0166</span></a>
   </div>
 </header>
@@ -54,6 +54,31 @@
     <article><img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_085158_46a7894d-4b7b-4681-b650-87a83a9fa1df.png&w=700&output=webp&q=70" width="700" height="394" alt="Asphalt shingle roof from above"><div><h3>Shingle replacement</h3><p>Tear-off to the deck, repair of any soft wood, new underlayment, flashing and shingles. Most homes are done in one to three days.</p></div></article>
     <article><img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_085202_c937f1c6-04cd-4327-ae40-165890f103c8.png&w=700&output=webp&q=70" width="700" height="525" alt="Standing seam metal roof with rain beading on the panels"><div><h3>Standing seam metal</h3><p>Long-lasting panels in slate, charcoal and other finishes. Good for heavy snow, hail and homeowners who want to roof once.</p></div></article>
     <article><img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_085152_1bc42821-2210-4e81-8a11-20733beb63fa.png&w=700&output=webp&q=70" width="700" height="525" alt="Old shingles with hail bruising and granule loss"><div><h3>Repairs and storm damage</h3><p>Leaks, lifted shingles and hail marks. We document the damage with photos you can hand to your insurance company.</p></div></article>
+  </div>
+</section>
+
+<section class="rv" id="rv">
+  <div class="wrap">
+    <h2>See your new roof first</h2>
+    <p class="rv-lead">Pick a material and colour, then drag the white handle across the house to compare it with a worn roof. The price range updates as you go.</p>
+    <div class="rv-grid">
+      <div class="rv-stage">
+        <svg id="rv-svg" viewBox="0 0 840 330" role="img" aria-label="House with a before and after roof comparison"></svg>
+        <label class="rv-cmpl">Compare before and after<input id="rv-cmp" type="range" min="0" max="100" value="50"></label>
+      </div>
+      <div class="rv-ctl">
+        <div id="rv-sw" class="rv-sw"></div>
+        <label class="rv-sizel"><span>Size of your home: <output id="rv-sizeout">2,200</output> sq ft</span><input id="rv-size" type="range" min="900" max="4500" step="100" value="2200"></label>
+        <dl class="rv-res">
+          <div><dt>Material</dt><dd id="rv-name"></dd></div>
+          <div><dt>Estimate</dt><dd id="rv-price"></dd></div>
+          <div><dt>Expected life</dt><dd id="rv-life"></dd></div>
+          <div><dt>On site</dt><dd id="rv-days"></dd></div>
+        </dl>
+        <p class="rv-note">A planning range for a typical roof, not a quote. We measure the roof and fix the price in writing.</p>
+        <a class="btn" id="rv-send" href="#contact">Send this roof to us</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -112,6 +137,7 @@
 
 <footer class="foot"><div class="wrap"><span>&copy; 2026 Kestrel Ridge Roofing</span><span>Boise, Idaho</span></div></footer>
 <a class="fab" href="tel:+12085550166" aria-label="Call Kestrel Ridge Roofing"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
-<script src="app.js?v=1" defer></script>
+<script src="roofviz.js?v=3" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

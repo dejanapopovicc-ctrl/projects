@@ -117,3 +117,22 @@ input:not([type=range]),textarea{font:400 17px var(--sans);padding:12px;border:1
 .fab:hover{filter:brightness(.88)}
 .fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #101820}
 .foot{padding-bottom:88px}
+.rv{padding:88px 0 112px;background:#fff}
+.rv-lead{max-width:60ch;margin:-12px 0 32px;color:#34454A}
+.rv-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.rv-stage svg{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.rv-cmpl{display:grid;gap:4px;margin-top:12px;font-weight:500;font-size:15px}
+.rv-cmpl input,.rv-sizel input{width:100%;min-height:44px;accent-color:var(--rust)}
+.rv-ctl{display:grid;gap:22px}
+.rv-grp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.rv-grp span{flex:0 0 100%;font-weight:600;font-size:15px}
+.rv-dot{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1px #8DA1AE;cursor:pointer}
+.rv-dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--rust)}
+.rv-sizel{display:grid;gap:4px;font-weight:500;font-size:15px}
+.rv-sizel output{font:700 18px var(--disp)}
+.rv-res{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;border-top:2px solid var(--navy);padding-top:18px}
+.rv-res dt{font-size:14px;color:#46575B}
+.rv-res dd{font:700 20px/1.2 var(--disp);margin:2px 0 0}
+.rv-note{font-size:15px;color:#34454A;max-width:44ch}
+.rv-ctl .btn{justify-self:start}
+@media (max-width:860px){.rv-grid{grid-template-columns:1fr}.rv{padding:64px 0 88px}}
