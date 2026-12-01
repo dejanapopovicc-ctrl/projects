@@ -54,11 +54,11 @@ function profile(R,y0,H){var lip=.07,y1=y0+H,pts=[[R,y0]];
   return pts;}
 function sectorGeo(R,y0,H,k,fc,top,sp,fl,nextR,ti,n){
   var a0=k*2*PI/n,a1=(k+1)*2*PI/n,g=new Geo(),y1=y0+H,pts=profile(R,y0,H),nr=Math.round(R*20);
-  var wall=G.grid(pts.length-1,8,function(u,v){var idx=Math.round(u*(pts.length-1)),p=pts[idx],a=a0+(a1-a0)*v;
+  var wall=G.grid(pts.length-1,8,function(u,v){var idx=Math.round(u*(pts.length-1)),p=pts[idx],a=a0-.002+(a1-a0+.004)*v;
       var rr=p[0]*(idx<=6?1+.011*Math.sin(a*nr)*(idx===0?.4:1):1);return [rr*Math.cos(a),p[1],rr*Math.sin(a)];},
     function(u,v){var idx=Math.round(u*(pts.length-1)),p=pts[idx],a=a0+(a1-a0)*v,nz=.965+.07*hash(Math.floor(a*40),idx);
       if(idx<=11){var ao=idx<=6?.9+.1*clamp((p[1]-y0)/.3,0,1):1;return tint(fc,nz*ao);}
-      var dk=nextR&&p[0]>nextR-.02&&p[0]<nextR+.16?.9:1;return tint(top,nz*dk);});
+      var dk=nextR&&p[0]>nextR-.02&&p[0]<nextR+.16?.9:1;return tint(top,(.99+.02*hash(idx,3))*dk);});
   for(var ri=0;ri<=pts.length-1;ri++)for(var ci=0;ci<=8;ci+=8){var ang=a0+(a1-a0)*ci/8,o=(ri*9+ci)*9+3,nn;
     if(ri<=6)nn=[Math.cos(ang),0,Math.sin(ang)];else if(ri<=11){var tt=(ri-6)/5*PI/2;nn=[Math.cos(tt)*Math.cos(ang),Math.sin(tt),Math.cos(tt)*Math.sin(ang)];}else nn=[0,1,0];
     wall.v[o]=nn[0];wall.v[o+1]=nn[1];wall.v[o+2]=nn[2];}
@@ -157,9 +157,8 @@ Cake.prototype.build=function(){
   this.tm=geos.map(function(row){return row.map(function(g){return E.mesh(g);});});
   this.center=E.mesh(cg);this.tiers=tiers;this.ns=ns;this.yt=yt;this.total=ns.reduce(function(a,b){return a+b;},0);
   this.slices={};this.removed=0;this.cutT=0;this.born=performance.now()/1000;
-  if(this.precut){var c0=this.E.cam,ph=Math.atan2(Math.cos(c0.yaw),Math.sin(c0.yaw)),me=this;
-    tiers.forEach(function(t,i){var best=0,bd=9;for(var k=0;k<ns[i];k++){var mid=(k+.5)*2*PI/ns[i],d=Math.abs(Math.atan2(Math.sin(mid-ph),Math.cos(mid-ph)));if(d<bd){bd=d;best=k;}}
-      me.slices[i+'_'+best]={st:1,tier:i};me.total--;});}
+  if(this.precut){var me=this;if(!this.pcSet){this.pcSet=1;this.E.cam.yaw=1.25;}
+    tiers.forEach(function(t,i){var best=0;me.slices[i+'_'+best]={st:1,tier:i};me.total--;});}
   if(this.onChange)this.onChange();
 };
 Cake.prototype.remaining=function(){return this.total-this.removed;};

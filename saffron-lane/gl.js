@@ -98,7 +98,7 @@ const FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprec
  'vec3 N=normalize(vN);vec3 V=normalize(eye-vW);if(dot(N,V)<0.)N=-N;'+
  'vec3 a0=vC*tint;float mx=max(a0.r,max(a0.g,a0.b)),mn=min(a0.r,min(a0.g,a0.b));float sat=smoothstep(.45,.8,(mx-mn)/(mx+.001)),lum=dot(a0,vec3(.3,.59,.11));float gl2=clamp(sat+(1.-smoothstep(.12,.3,lum))*.9,0.,1.);float bumpK=bump*(1.-.85*gl2);float t0=tx(vL);float e=.04;vec3 g=vec3(tx(vL+vec3(e,0,0))-t0,tx(vL+vec3(0,e,0))-t0,tx(vL+vec3(0,0,e))-t0)/e;'+
  'g-=N*dot(g,N);N=normalize(N-g*.028*bumpK);'+
- 'vec3 alb=pow(vC*tint,vec3(2.2));alb*=.9+.2*t0;alb*=vec3(1.,.985,.95+.05*t0);'+
+ 'vec3 alb=pow(vC*tint,vec3(2.2));alb*=.9+.2*t0;alb*=.9+.2*vn(vL*70.);alb*=vec3(1.,.985,.95+.05*t0);'+
  'float sh=1.;if(shOn>.5){vec3 sp=vS.xyz/vS.w*.5+.5;float z=sp.z-.0035;sh=0.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){float d=texture2D(sm,sp.xy+vec2(float(a),float(b))/1024.).r;sh+=d<z?0.:1.;}sh/=9.;if(sp.x<0.||sp.x>1.||sp.y<0.||sp.y>1.)sh=1.;}'+
  'float nl=dot(N,l1);float dif=max((nl+.3)/1.3,0.);dif*=dif*.6+.4;float d2=max(dot(N,l2),0.);'+
  'float hemi=.5+.5*N.y;vec3 sky=mix(vec3(.5,.4,.36),vec3(.62,.64,.72),hemi);'+
