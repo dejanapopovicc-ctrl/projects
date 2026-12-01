@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow Oak Dog Lodge | Dog boarding and daycare in Asheville, NC</title>
+<meta name="description" content="Hollow Oak Dog Lodge boards and day-cares dogs in Asheville. Pick your dog's size and your dates to see the price of every night, holiday nights included, before you book a meet and greet.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PetBoarding","name":"Hollow Oak Dog Lodge","telephone":"+1-828-555-0119","address":{"@type":"PostalAddress","streetAddress":"88 Hollow Creek Rd","addressLocality":"Asheville","addressRegion":"NC","postalCode":"28806"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Hollow Oak Dog Lodge, home"><svg viewBox="0 0 32 30" width="32" height="30" aria-hidden="true"><path d="M2 28V14L16 3l14 11v14z" fill="#24505F"/><path d="M10 28V18h12v10" fill="#FAF4E8"/><circle cx="16" cy="12" r="2.4" fill="#F0805E"/></svg>Hollow Oak<span>Dog Lodge</span></a>
+  <nav aria-label="Main"><a href="#planner">Price your stay</a><a href="#how">A day here</a><a href="#prices">Rates</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+18285550119">828 555 0119</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="ht">
+      <h1>Know what the stay costs. Night by night.</h1>
+      <p>Pick your dog's size and your dates. Hollow Oak prices every night, marks the holiday nights and adds up the extras before you book.</p>
+      <p class="hbtn"><a class="bigcall" href="tel:+18285550119"><span>Call the front desk, 7 am to 7 pm</span>828 555 0119</a><a class="btn ghost" href="#planner">Price your stay</a></p>
+    </div>
+    <figure class="fr"><img src="https://images.unsplash.com/photo-1633587481886-be96064e89ec?w=1000&q=75&fm=jpg&auto=format" alt="A curly apricot dog with ears flying runs toward the camera across a green lawn" width="1000" height="1250" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="plan wrap" id="planner" aria-labelledby="ph">
+  <h2 id="ph">Stay planner</h2>
+  <p class="lead">Choose the dog, the dates and any extras. The strip shows each night and what it costs.</p>
+  <div class="pg">
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <fieldset class="chips"><legend>Dog size</legend>
+        <label><input type="radio" name="sz" value="0"><span>Under 25 lb</span></label>
+        <label><input type="radio" name="sz" value="1" checked><span>25 to 60 lb</span></label>
+        <label><input type="radio" name="sz" value="2"><span>Over 60 lb</span></label>
+      </fieldset>
+      <fieldset class="chips"><legend>How many dogs</legend>
+        <label><input type="radio" name="dg" value="1" checked><span>One dog</span></label>
+        <label><input type="radio" name="dg" value="2"><span>Two dogs, one suite</span></label>
+      </fieldset>
+      <div class="dates">
+        <label>Check in, after 3 pm<input type="date" id="ci"></label>
+        <label>Check out, before 11 am<input type="date" id="co"></label>
+      </div>
+      <fieldset class="chips"><legend>Add to the stay</legend>
+        <label><input type="checkbox" id="wk"><span>Evening trail walk, every night</span></label>
+        <label><input type="checkbox" id="bt"><span>Bath on the last day</span></label>
+        <label><input type="checkbox" id="md"><span>Medication, every night</span></label>
+      </fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="ticket">
+        <p class="big" id="r-tot">$0</p>
+        <p id="r-sub"></p>
+      </div>
+      <div class="strip" id="strip" aria-label="Night by night"></div>
+      <p class="key"><span class="k0"></span>Regular night <span class="k1"></span>Holiday night <span class="k2"></span>Long-stay night</p>
+      <dl class="brk" id="brk"></dl>
+      <p class="go"><a class="btn" href="#book">Book a meet and greet</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="bh">
+  <div class="book-t">
+    <h2 id="bh">Book a free meet and greet</h2>
+    <p>Bring your dog for 20 minutes. We walk the yards, show the suites and see how your dog meets ours. You leave with a confirmed stay or a plain answer.</p>
+    <p class="step">Step 2 of 2. Step 1 was the planner above.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Dog's name and breed<input name="dog"></label>
+    <label>Best day for the visit<input type="date" name="date"></label>
+    <label class="wide">Your stay<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">A day at the lodge</h2>
+  <ol class="rows">
+    <li><b>7:00 am</b><span><strong>Breakfast and a yard break.</strong> Each dog eats in its own suite, then goes out in a small group.</span></li>
+    <li><b>9:30 am</b><span><strong>Morning play.</strong> Groups are matched by size and play style and watched by a caretaker, one for every eight dogs.</span></li>
+    <li><b>12:00 pm</b><span><strong>Quiet hour.</strong> Back to the suites with a chew and a nap. The lodge is dim and calm.</span></li>
+    <li><b>3:00 pm</b><span><strong>Afternoon yards and trail walks.</strong> Walks go out the back gate on the oak trail, in groups of three or fewer.</span></li>
+    <li><b>6:00 pm</b><span><strong>Dinner and bedtime.</strong> Dinner at your dog's usual time, a last yard break and lights down at 9 pm.</span></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Rates by dog size</h2>
+  <p class="lead">Every suite has a raised bed, a window and a door to its own yard strip. Meals, play and yard breaks are included.</p>
+  <table class="pt">
+    <caption>A second dog in the same suite adds $40 a night, or $30 a day visit. Holiday nights add 25 percent.</caption>
+    <thead><tr><th scope="col">Dog size</th><th scope="col">Overnight</th><th scope="col">Day visit</th><th scope="col">Half day</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Dog size">Under 25 lb</th><td data-l="Overnight">$54</td><td data-l="Day visit">$40</td><td data-l="Half day">$28</td></tr><tr><th scope="row" data-l="Dog size">25 to 60 lb</th><td data-l="Overnight">$62</td><td data-l="Day visit">$44</td><td data-l="Half day">$31</td></tr><tr><th scope="row" data-l="Dog size">Over 60 lb</th><td data-l="Overnight">$72</td><td data-l="Day visit">$48</td><td data-l="Half day">$34</td></tr></tbody>
+  </table>
+  <p class="small">Holiday nights: November 22 to 30, December 20 to January 2, and July 2 to 4. Every night after the 14th is 10 percent off. A half day is up to five hours.</p>
+</section>
+
+<figure class="band"><img src="https://images.unsplash.com/photo-1777613074055-9a3eebe0825f?w=1800&q=75&fm=jpg&auto=format" alt="Dogs playing on a wide green field with a metal barn and blue mountains behind" width="1800" height="700" loading="lazy"></figure>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Dogs at the lodge</h2>
+  <ul class="snap">
+    <li><figure><img src="https://images.unsplash.com/photo-1561130627-94d7dd29776d?w=900&q=75&fm=jpg&auto=format" alt="A pug resting its chin on the edge of a cushioned bed" width="900" height="675" loading="lazy"><figcaption>Quiet hour in the suite</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1779149414487-864f2974497f?w=900&q=75&fm=jpg&auto=format" alt="A spotted dog standing on grass beside a fence with vines" width="900" height="675" loading="lazy"><figcaption>Fenced yard strips</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1761583780303-f4e89f7b2bd4?w=900&q=75&fm=jpg&auto=format" alt="A sheltie leaping through tall green grass" width="900" height="675" loading="lazy"><figcaption>Afternoon on the trail</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1791097997453-aa52ba888ffb?w=900&q=75&fm=jpg&auto=format" alt="A beagle lying on a soft cream blanket with its head on its paws" width="900" height="675" loading="lazy"><figcaption>A blanket from home is welcome</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1543250916-f1f6f91d9043?w=900&q=75&fm=jpg&auto=format" alt="A black greyhound lying on a white blanket looking toward the camera" width="900" height="675" loading="lazy"><figcaption>Older and lean dogs get extra bedding</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">What we ask and what we promise</h2>
+    <ul class="ruled">
+      <li><b>Vaccines on file.</b> Rabies, distemper and parvo combination, and Bordetella, shown by your vet record before the first stay.</li>
+      <li><b>One caretaker for eight dogs.</b> Someone is with every play group, and a caretaker sleeps on site every night.</li>
+      <li><b>A call if anything changes.</b> We phone you the same day for a vet visit, a missed meal or a limp, not after you are home.</li>
+      <li><b>The price you saw.</b> The total on your plan is the total on your bill, unless you add a night or an extra.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pack wrap" id="pack" aria-labelledby="pkh">
+  <h2 id="pkh">What to pack</h2>
+  <div class="four">
+    <div><h3>Food</h3><p>Pre-portioned meals in labelled bags, one per feeding, plus two spare days. We feed your brand at your dog's usual times.</p></div>
+    <div><h3>Bedding</h3><p>A blanket or a worn shirt that smells like home. Suites have a raised bed, but a familiar scent settles dogs faster.</p></div>
+    <div><h3>Medication</h3><p>In the original bottle with the dose written on the label. We log each dose and text you when it is given.</p></div>
+    <div><h3>Papers</h3><p>Vaccine record, your phone numbers and your vet's number. A leash and a collar with a tag, which we keep at the front desk.</p></div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <figure class="cphoto"><img src="https://images.unsplash.com/photo-1765209359633-66b4607e95d2?w=1000&q=75&fm=jpg&auto=format" alt="A basset hound asleep on a grey blanket and a blue cushion" width="1000" height="700" loading="lazy"></figure>
+  <div>
+    <h2 id="cuh">Special care</h2>
+    <ul class="ruled">
+      <li><b>Puppies, 4 to 12 months.</b> Shorter play groups, a nap every three hours and a potty trip every two. $6 a night extra.</li>
+      <li><b>Senior dogs.</b> A ground-floor suite near the door, a thicker bed and slow walks. $6 a night extra.</li>
+      <li><b>Dogs that need quiet.</b> A suite at the end of the hall and play in a group of one or two. $10 a night extra.</li>
+      <li><b>Training stay.</b> A daily 20-minute session on one skill you pick, with notes for you at pickup. $28 a day.</li>
+    </ul>
+    <p class="hbtn"><a class="btn" href="mailto:stay@hollowoak.example?subject=Special%20care%20for%20my%20dog">Email us about special care</a></p>
+  </div>
+</section>
+
+<section class="area wrap" id="area" aria-labelledby="ah">
+  <h2 id="ah">Drop-off and pick-up</h2>
+  <p class="lead">Off Hollow Creek Road, 15 minutes from downtown Asheville. Park at the gate and ring the bell.</p>
+  <ul class="cols"><li>Mon to Sat, 7 to 10 am</li><li>Mon to Sat, 4 to 7 pm</li><li>Sunday, 4 to 6 pm</li><li>Check in after 3 pm</li><li>Check out before 11 am</li><li>Late pick-up, $15</li><li>Day visit drop-off, by 9 am</li><li>Day visit pick-up, by 6 pm</li></ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>Does my dog need a meet and greet first?</summary><p>Yes, once. It takes 20 minutes and it is free. We watch how your dog meets ours and show you the suite your dog would sleep in.</p></details>
+  <details><summary>Will my dog be in a kennel all day?</summary><p>No. Dogs are in play groups or on walks about six hours a day. The suite is for meals, naps and the night.</p></details>
+  <details><summary>Do you take dogs that are not fixed?</summary><p>Dogs over 8 months must be spayed or neutered to join play groups. Others can stay with solo yard time.</p></details>
+  <details><summary>What if my dog gets sick?</summary><p>We call you first and take your dog to your vet or the emergency clinic you name on the form. Vet costs are billed at cost.</p></details>
+  <details><summary>Can I send updates and photos a day later?</summary><p>You get a text with a photo each evening. Ask at check-in if you want more or fewer.</p></details>
+  <details><summary>How do I pay?</summary><p>A 50 percent deposit holds your dates and the rest is due at pick-up. Card or check. Deposits are refunded up to 7 days before check-in.</p></details>
+  <details><summary>Are holidays really that busy?</summary><p>Yes. Thanksgiving week and the end of December fill up by early October, so we ask for the deposit early.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call the front desk</h2>
+      <p class="phone"><a href="tel:+18285550119">828 555 0119</a></p>
+      <p id="open">Mon to Sat 7 am to 7 pm, Sun 4 pm to 6 pm, Eastern time</p>
+    </div>
+    <div>
+      <p><b>The lodge</b><br>88 Hollow Creek Rd<br>Asheville, NC 28806</p>
+      <p><b>Email</b><br><a href="mailto:stay@hollowoak.example">stay@hollowoak.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Hollow Oak Dog Lodge</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

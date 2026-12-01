@@ -38,6 +38,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `straightline-lawn-care/` izmišljena firma za održavanje travnjaka, Columbus OH, planer godine: veličina travnjaka i usluge pune kalendar po mesecima i daju jednu mesečnu cenu (EN, noindex)
 - `cedar-row-outdoor/` izmišljena firma za patio i kamen, Boise ID, planer: crtež dvorišta u razmeri, površina i dodaci daju raspon cene i broj dana (EN, noindex)
 - `dry-wash-native-gardens/` izmišljena firma za domaće pustinjsko bilje, Tucson AZ, planer: izbor biljaka puni kalendar cvetanja po mesecima, imenuje mesece bez cveta i daje cenu i potrošnju vode (EN, noindex)
+- `hollow-oak-dog-lodge/` izmišljen hotel i dnevni boravak za pse, Asheville NC, planer: datumi, veličina psa i dodaci daju cenu svake noći sa označenim praznicima (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.
