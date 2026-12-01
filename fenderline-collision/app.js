@@ -49,8 +49,9 @@ function upd2(){
  adv.textContent=hi<=ded?'The top of this range is below your deductible, so paying yourself is likely cheaper than a claim.':lo>=ded?'The whole range is above your deductible. Filing a claim is worth considering. We deal with all insurers.':'The range straddles your deductible. After the inspection we can tell you which side it lands on.';
 }
 document.getElementById('paint').onchange=upd2;document.getElementById('ded').onchange=upd2;
+document.getElementById('bf').note.addEventListener('input',function(){this.dataset.dirty='1'});
 document.getElementById('bk').onclick=function(){var f=document.getElementById('bf'),t=PA.filter(function(p){return sel[p[0]]!==undefined}).map(function(p){return p[1]+' ('+LV[sel[p[0]]].toLowerCase()+')'});
- f.note.value=t.length?'Damage: '+t.join(', ')+'. Range shown: '+document.getElementById('sr').textContent+'. Paint: '+document.getElementById('paint').selectedOptions[0].text+'.':'';
+ if(!f.note.dataset.dirty)f.note.value=t.length?'Damage: '+t.join(', ')+'. Range shown: '+document.getElementById('sr').textContent+'. Paint: '+document.getElementById('paint').selectedOptions[0].text+'.':'';
  document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
 var P=[['Scratch and scuff repair, one panel','$180 to $380','1 day'],['Dent repair without paint, per panel','$120 to $320','half day'],['Bumper repair and respray','$420 to $780','2 days'],['Panel replacement and paint','$880 to $1,700','3 days'],['Headlight restoration, pair','$99','1 hr'],['Windshield chip repair','$79','30 min'],['Full respray, standard colour','from $3,900','7 to 10 days'],['Paintless hail dent repair','quoted per car','2 to 5 days']];
 document.getElementById('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');

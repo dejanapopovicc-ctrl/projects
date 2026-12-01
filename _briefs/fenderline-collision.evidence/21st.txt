@@ -1,0 +1,3 @@
+21st get_inspiration, query: two column comparison we do you do responsibilities checklist (run 2026-12-01)
+1 Compare Section 60% | 2 Highlighted Comparison Card 59% | 3 Us vs Them Comparison 59% | 4 Feature Comparison Table 55% | 5 Comparison Table 54% | 6 Comparison Section 53%
+Takeaway: us-versus-them tables fit the idea of two columns but would pit us against competitors, which is not what a worried driver asks. Idea kept, code not copied: a we-do and you-do pair of lists, built by hand in the site's steel, ink and red.
