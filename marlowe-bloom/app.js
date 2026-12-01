@@ -73,6 +73,7 @@ function Bouquet(canvas,opt){
   var E=this.E=G.create(canvas,{auto:opt.auto===undefined?.3:opt.auto});
   if(!E){this.fail=true;return;}
   E.cam.dist=opt.dist||7.4;E.cam.target=[0,1.3,0];E.cam.pitch=.2;E.cam.fov=.62;
+  E.fit=1.0;
   this.items=[];this.wrap='Lilac';this.ribbon='Pink';this.shadow=null;this.wrapMesh=null;this.bowMesh=null;
   this.buildStatic();
   var me=this;

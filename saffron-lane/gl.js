@@ -128,7 +128,7 @@ function create(canvas,opt){
     if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}};
   E.begin=function(){E.resize();const c=E.cam,W=canvas.width,H=canvas.height;gl.viewport(0,0,W,H);
     gl.clearColor(E.bg[0],E.bg[1],E.bg[2],E.bg[3]);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const cp=Math.cos(c.pitch),eye=[c.target[0]+Math.sin(c.yaw)*cp*c.dist,c.target[1]+Math.sin(c.pitch)*c.dist,c.target[2]+Math.cos(c.yaw)*cp*c.dist];
+    const asp=W/H,dd=c.dist*(E.fit&&asp<E.fit?E.fit/asp:1),cp=Math.cos(c.pitch),eye=[c.target[0]+Math.sin(c.yaw)*cp*dd,c.target[1]+Math.sin(c.pitch)*dd,c.target[2]+Math.cos(c.yaw)*cp*dd];
     const view=M.look(eye,c.target,[0,1,0]);const vp=M.mul(M.persp(c.fov,W/H,.1,60),view);
     gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3f(U.eye,eye[0],eye[1],eye[2]);
     gl.uniform3f(U.l1,E.l1[0],E.l1[1],E.l1[2]);gl.uniform3f(U.l2,E.l2[0],E.l2[1],E.l2[2]);gl.uniform1f(U.amb,E.amb);};
