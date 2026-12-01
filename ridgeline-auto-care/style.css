@@ -101,3 +101,4 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05;margin:0 0 22
 
 /* mobile table caption fix */
 @media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}
+@media(max-width:380px){.call{font-size:13px;padding:8px 10px;letter-spacing:0}.find-in p,.find-in a,.find-in div{overflow-wrap:anywhere}.find .big,.find-in .big,.find .ph,.find .num{font-size:clamp(24px,9vw,34px)}}

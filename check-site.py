@@ -32,6 +32,20 @@ for a in re.findall(r'href="#([^"]+)"',html):
 if '#bf' not in allt and 'id="bf"' not in html:bad.append('no contact form')
 for need in ('id="prices"','id="work"','id="custom"','id="find"'):
     if need not in html:bad.append('missing section '+need)
+
+# ---- richness + process gate (added after the "sites look emptier" complaint) ----
+vis_text=re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',html,flags=re.S)
+nsec=len(re.findall(r'<section',html));nw=len(vis_text.split())
+if nsec<10:bad.append(f'only {nsec} sections (need 10+)')
+if nw<600:bad.append(f'only {nw} words of copy (need 600+)')
+for need,label in(('id="faq"','FAQ'),('id="how"','how-it-works / process'),('id="why"','why-us / guarantees / area')):
+    if need not in html:bad.append('missing section '+label+' '+need)
+br=f'_briefs/{d}.md'
+if not os.path.exists(br):bad.append('no design brief '+br)
+else:
+    bt=open(br).read().lower()
+    for k in('ui-ux-pro-max','21st','copy brief','30 signs','hero idea','section variants','differs from last three','research'):
+        if k not in bt:bad.append(f'brief lacks "{k}"')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for w in(1366,390):

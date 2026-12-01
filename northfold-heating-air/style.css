@@ -65,3 +65,4 @@ select,input:not([type=range]),textarea{font:400 17px Lora,serif;padding:12px;bo
 }
 @media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.br i{transition:none}}
+@media(max-width:380px){.call{font-size:13px;padding:8px 10px;letter-spacing:0}.find-in p,.find-in a,.find-in div{overflow-wrap:anywhere}.find .big,.find-in .big,.find .ph,.find .num{font-size:clamp(24px,9vw,34px)}}
