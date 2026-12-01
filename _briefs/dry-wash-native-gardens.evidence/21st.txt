@@ -5,3 +5,6 @@
 4. Day Picker (57%) https://21st.dev/@0xUrvish/components/day-picker
 5. Blooming Flower Garden Preloader (57%) https://21st.dev/@kedhareswer/components/ember-petal-preloader
 Metadata only, component code was not retrieved.
+
+## Makeover run (rule 43)
+Query: plant care card spec sheet definition list with highlights. Results: Pricing Card, Spec Sheet, Pricing Plan Card, Serum Product Card, Card, Profile Card. Takeaway: spec sheet idea only; built a plain definition list as a sample care card with a highlighted replacement deadline.

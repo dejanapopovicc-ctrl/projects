@@ -195,3 +195,13 @@ input[type=range]{display:block;width:100%;margin-top:10px;accent-color:var(--pe
  .find-in a{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.grower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.gr-t p{max-width:58ch}
+.cc{margin:0;background:var(--card);border:2px solid var(--agave);border-radius:14px;padding:22px}
+.cc figcaption{font:700 22px/1.2 var(--h);color:var(--agave2);margin-bottom:8px}
+.cc dl{margin:0}
+.cc dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--clay);font:500 16px/1.4 var(--b)}
+.cc dt{min-width:0}.cc dd{margin:0;font-weight:700;text-align:right}
+.cc .tot{border-top:2px solid var(--agave);color:var(--pear)}
+@media(max-width:900px){.grower{grid-template-columns:minmax(0,1fr);gap:24px}}

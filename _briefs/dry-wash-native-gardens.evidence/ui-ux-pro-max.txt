@@ -66,3 +66,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: native plant landscaping desert xeriscape trust plant survival
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Dry Wash Native Gardens - RECOMMENDED DESIGN SYSTEM                            ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Hero + Testimonials + CTA                                                        │
+│     Conversion: Social proof before CTA. Use a concise set of verified testimonials     │
+│     with photo, name, and role. CTA after social proof. Provide previous/next and       │
+│     pause controls; stop rotation 
+Takeaway: palette stays hand-chosen agave, sand and prickly-pear pink; trust proof is a concrete care card with dates and a replacement deadline.
