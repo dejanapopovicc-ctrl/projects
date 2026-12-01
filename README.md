@@ -25,6 +25,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `coil-and-crown/` izmišljen studio za kovrdžavu kosu, Atlanta GA, crtanje uvojka i nedeljni plan nege (EN, noindex)
 - `ridgeline-auto-care/` izmišljena auto radionica, Denver CO, dekoder lampica na instrument tabli sa hitnošću i procenom cene (EN, noindex)
 - `bluebird-tire-brake/` izmišljena radionica guma i kočnica, Columbus OH, planer održavanja po kilometraži, starosti i stilu vožnje (EN, noindex)
+- `fenderline-collision/` izmišljena auto limarija i farbara, Phoenix AZ, klikabilna slika auta od gore sa procenom popravke, danima i savetom o osiguranju (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.

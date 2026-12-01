@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenderline Collision | Auto body and paint in Phoenix, AZ</title>
+<meta name="description" content="Fenderline Collision is an auto body shop in Phoenix. Tap the damaged panels on the car, choose how bad, and get a repair range, days in the shop and an insurance checklist.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoBodyShop","name":"Fenderline Collision","telephone":"+1-602-555-0144","address":{"@type":"PostalAddress","streetAddress":"3310 E Van Buren St","addressLocality":"Phoenix","addressRegion":"AZ"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The shop and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Fenderline Collision, home"><span class="mk" aria-hidden="true"></span>Fenderline</a>
+  <nav aria-label="Main"><a href="#est">Damage estimator</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Custom paint</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+16025550144">602 555 0144</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-t">
+    <h1>Dented? Show us where.</h1>
+    <p>Tap the panels on the car, say how bad, and see a repair range, the days it takes and what your insurer will want.</p>
+    <a class="btn" href="#est">Start the estimate</a>
+  </div>
+  <div class="hero-i"><img fetchpriority="high" src="https://unsplash.com/photos/1lVBS3PbTog/download?force=true&w=1200" alt="Black and white photo of a vintage car with its hood open under trees"></div>
+</section>
+
+<section class="est" id="est" aria-labelledby="eh">
+  <div class="wrap">
+    <h2 id="eh">Damage estimator</h2>
+    <div class="eg">
+      <div class="car">
+        <svg id="cv" viewBox="0 0 220 440" role="group" aria-label="Car from above, tap panels that are damaged"></svg>
+        <p class="hint">Front of the car is at the top. Tap or press Enter on a panel.</p>
+      </div>
+      <div class="side">
+        <h3>Damaged panels</h3>
+        <ul class="pl" id="pl" aria-live="polite"><li class="none">No panels chosen yet.</li></ul>
+        <label class="pt-l">Paint<select id="paint"><option value="1">Standard colour</option><option value="1.18">Pearl or three-stage</option></select></label>
+        <div class="sum" aria-live="polite">
+          <p class="sum-k">Repair range</p>
+          <p class="sum-t" id="sr">$0</p>
+          <p class="sum-m" id="sd">Choose a panel</p>
+        </div>
+        <label class="pt-l">Your insurance deductible<select id="ded"><option value="250">$250</option><option value="500" selected>$500</option><option value="1000">$1,000</option><option value="2000">$2,000</option></select></label>
+        <p class="adv" id="adv"></p>
+        <h4>Bring to the first visit</h4>
+        <ul class="ck"><li>Photos of the damage from four sides</li><li>Claim number, if you have filed</li><li>Insurance card and driver licence</li><li>Spare key and any dash camera clip</li></ul>
+        <button class="btn dark" id="bk" type="button">Send this estimate</button>
+        <p class="fine">Planning range only. We write the real price after inspecting the car.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Request an inspection</h2>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Car<input name="car" placeholder="2019 Ford F-150"></label>
+      <label>Insurance company<input name="ins" placeholder="Or: paying myself"></label>
+      <label class="wide">Notes<textarea name="note" rows="5"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Send request</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, paint and materials included</caption>
+    <thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap"><h2>In the shop</h2></div>
+  <div class="acc">
+    <figure><img loading="lazy" src="https://unsplash.com/photos/XP8o9_Arwqg/download?force=true&w=900" alt="Mechanic working under the hood of a car in a bright workshop"><figcaption>Bay one</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/rU_bvNfr8pQ/download?force=true&w=900" alt="Car on a lift with its hood open"><figcaption>Frame and underside check</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/oPAkkdkQMGg/download?force=true&w=900" alt="Steering wheel and dash of a classic car"><figcaption>Classics restored</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/2fdLc96HE5E/download?force=true&w=900" alt="Garage tool wall lit in blue and purple"><figcaption>Tool wall</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Custom paint and restorations</h2>
+    <p>A colour match on a faded classic, a two-tone truck, a wrap removal. Send photos and the colour code if you know it, and we reply with a plan and a price.</p>
+    <a class="btn dark" href="mailto:estimates@fenderlinecollision.example?subject=Custom%20paint">Send photos</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send photos</b><span>The panel, the whole car, and the paint code plate.</span></li>
+    <li><b>We match a sample</b><span>A test card is sprayed and checked in daylight.</span></li>
+    <li><b>You approve the colour</b><span>Paint starts only after you say yes.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+16025550144">602 555 0144</a></p>
+      <p>3310 E Van Buren St, Phoenix, AZ 85008<br>estimates@fenderlinecollision.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Monday to Friday</dt><dd>7:30 am to 5:30 pm</dd></div>
+      <div><dt>Saturday</dt><dd>By appointment</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Fenderline Collision</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
