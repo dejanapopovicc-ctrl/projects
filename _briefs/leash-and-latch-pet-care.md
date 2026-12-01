@@ -30,3 +30,6 @@ Palette (snow, ink, leash orange against sand and agave, teal and coral, van blu
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns.
+
+## Makeover note
+Visitor worry: a stranger holds my house key. Added #keys: Jonah Eklund (text only), background checks, key handed over at the meet and greet, returned and signed for within a week, sample walk log with key out and key back times. Hero already starts For owners who work away from home.
