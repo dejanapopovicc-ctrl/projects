@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larkspur Senior Moves | Downsizing and moving help in Portland, OR</title>
+<meta name="description" content="Larkspur Senior Moves sorts, packs and moves family homes in Portland. Size the work room by room and see the visits, the move-day hours and the price before you book.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Larkspur Senior Moves","telephone":"+1-503-555-0138","address":{"@type":"PostalAddress","streetAddress":"1820 NE Alberta St","addressLocality":"Portland","addressRegion":"OR","postalCode":"97211"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Larkspur Senior Moves, home"><svg viewBox="0 0 30 34" width="26" height="30" aria-hidden="true"><path d="M15 33V12" stroke="#F6F0E8" stroke-width="2.4" stroke-linecap="round"/><path d="M15 12c-5 0-7-4-6-9 5 0 7 4 6 9zM15 18c5 0 8-3 8-8-5 0-8 3-8 8zM15 25c-5 0-8-3-8-8 5 0 8 3 8 8z" fill="#F0D9A0"/></svg>Larkspur<span>Senior Moves</span></a>
+  <nav aria-label="Main"><a href="#planner">Room sorter</a><a href="#how">How it goes</a><a href="#prices">Rates</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+15035550138">503 555 0138</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <figure class="arch"><img src="https://images.unsplash.com/photo-1726090401458-7abb00f7450c?w=1000&q=75&fm=jpg&auto=format" alt="Warm living room with curtains, a sofa and an armchair in afternoon light" width="1000" height="1250" fetchpriority="high"></figure>
+  <div class="hero-t">
+    <h1>Fewer rooms. Every favorite thing.</h1>
+    <p>We sort, pack and move a family home into a smaller one. Start with the room sorter and see the visits, the move-day hours and the price before you call anyone.</p>
+    <p class="hbtn"><a class="bigcall" href="tel:+15035550138"><span>Call us, Mon to Sat</span>503 555 0138</a><a class="btn ghost" href="#planner">Size the move</a></p>
+  </div>
+</section>
+
+<section class="plan" id="planner" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph">Room sorter</h2>
+    <p class="lead">Tell us how full each room is and how big the new home is. The new home sets the limit, so the sorter shows what fits and what finds a new place.</p>
+    <div class="pg">
+      <form class="ctl" id="ctl" onsubmit="return false">
+        <div id="rooms"></div>
+        <fieldset class="chips"><legend>The new home</legend>
+          <label><input type="radio" name="nh" value="0"><span>1 bedroom apartment</span></label>
+          <label><input type="radio" name="nh" value="1" checked><span>2 bedroom apartment</span></label>
+          <label><input type="radio" name="nh" value="2"><span>Small house</span></label>
+        </fieldset>
+        <fieldset class="chips"><legend>How much do you want to keep</legend>
+          <label><input type="radio" name="kp" value="0"><span>A little</span></label>
+          <label><input type="radio" name="kp" value="1" checked><span>About half</span></label>
+          <label><input type="radio" name="kp" value="2"><span>Most of it</span></label>
+        </fieldset>
+      </form>
+      <div class="res" aria-live="polite">
+        <div class="panel">
+          <p class="big" id="r-tot">$0 to $0</p>
+          <p id="r-sub">Sorting, donation pickup and move day</p>
+          <div class="bar2" aria-hidden="true"><i id="b-keep"></i><i id="b-go"></i></div>
+          <p class="legend"><span><b id="n-keep">0</b> boxes go with you</span><span><b id="n-go">0</b> boxes find a new place</span></p>
+          <p class="fit" id="fit"></p>
+        </div>
+        <dl class="brk" id="brk"></dl>
+        <ol class="stages" id="stages"></ol>
+        <p class="go"><a class="btn" href="#book">Book a free walk-through</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="bh">
+  <div class="book-t">
+    <h2 id="bh">Book a free walk-through</h2>
+    <p>A coordinator visits for about an hour, goes room by room with you and writes the plan and the price on paper. You decide nothing that day.</p>
+    <p class="step">Step 2 of 2. Step 1 was the room sorter above.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Move-out date<input type="date" name="date"></label>
+    <label>Home ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="97211"></label>
+    <label class="wide">About the move<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">How the weeks go</h2>
+  <ol class="count">
+    <li><b>10 weeks before</b><span>The walk-through. We go through every room, measure the new home and write the plan.</span></li>
+    <li><b>8 weeks before</b><span>Sorting visits begin. One room per visit, three hours each, at your pace. Nothing leaves without your yes.</span></li>
+    <li><b>3 weeks before</b><span>Donation pickup and the pieces for family. We label what is going to whom.</span></li>
+    <li><b>Move day</b><span>A crew of three wraps, loads and drives. Packing is done by the crew the same morning.</span></li>
+    <li><b>The day after</b><span>The crew returns to unpack, hang pictures and make the bed so the first night feels like home.</span></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Rates</h2>
+  <dl class="rows">
+    <div><dt>Sorting coordinator</dt><dd>$70 per hour, in three-hour visits</dd></div>
+    <div><dt>Move-day crew of three</dt><dd>$210 per hour, three-hour minimum</dd></div>
+    <div><dt>Donation pickup</dt><dd>$140, one truck, one stop</dd></div>
+    <div><dt>Packing materials</dt><dd>At cost, shown on the ticket</dd></div>
+    <div><dt>Unpacking in the new home</dt><dd>Included in the crew hours</dd></div>
+    <div><dt>Walk-through</dt><dd>Free, about one hour</dd></div>
+  </dl>
+  <p class="small">The price on the written plan is the most you pay for the rooms we walked through.</p>
+</section>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Rooms we have set up</h2>
+  <ul class="strip">
+    <li><figure><img src="https://images.unsplash.com/photo-1757792859308-b8d2115a0010?w=900&q=75&fm=jpg&auto=format" alt="Living room with a grey sofa, cushions and a low wooden table by a window" width="900" height="1125" loading="lazy"><figcaption>A living room with the favorite sofa</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?w=900&q=75&fm=jpg&auto=format" alt="Leather sofa under a wall of framed pictures" width="900" height="1125" loading="lazy"><figcaption>Pictures hung on the first day</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1649511134921-67afc567280c?w=900&q=75&fm=jpg&auto=format" alt="Cream armchair with a yellow cushion beside a small table in a sunny room" width="900" height="1125" loading="lazy"><figcaption>The reading chair, moved last and placed first</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1624137527136-66e631bdaa0e?w=900&q=75&fm=jpg&auto=format" alt="Cardboard boxes stacked against a warm wall" width="900" height="1125" loading="lazy"><figcaption>Boxes labeled by room</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">Why families choose us</h2>
+    <ul class="ruled">
+      <li><b>We size the work before we price it.</b> The sorter above is the same list we use at the walk-through.</li>
+      <li><b>The new home sets the limit.</b> We measure it first, so nothing is packed that has no place to go.</li>
+      <li><b>One room per visit.</b> Three hours is long enough to finish a room and short enough to stay kind.</li>
+      <li><b>The same three people on move day.</b> They know the plan, the labels and which chair goes first.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <h2 id="cuh">Handled with extra care</h2>
+  <div class="two-col">
+    <ul class="ruled">
+      <li><b>Photographs and letters.</b> Boxed apart, labeled and carried by the crew lead, not the truck.</li>
+      <li><b>Heirlooms.</b> Wrapped in padding, photographed before loading and listed on the inventory.</li>
+      <li><b>Medication and papers.</b> They stay with the family. We pack nothing from the medicine cabinet.</li>
+    </ul>
+    <ul class="ruled">
+      <li><b>Pianos and safes.</b> Moved by a specialist crew with a ramp and a quote in advance.</li>
+      <li><b>Photo digitizing.</b> We scan albums and slides to a drive, so every print can stay or go.</li>
+      <li><b>Standing furniture.</b> Beds, shelves and tables are taken apart and put back together in the new room.</li>
+    </ul>
+  </div>
+  <p class="hbtn"><a class="btn" href="mailto:ops@larkspurmoves.example?subject=Piano%2C%20safe%20or%20photo%20digitizing">Email us about a special item</a></p>
+</section>
+
+<section class="family wrap" id="family" aria-labelledby="fmh">
+  <h2 id="fmh">If you are helping a parent</h2>
+  <table class="pt">
+    <caption>Who does what, from the first call to the first night.</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">You</th><th scope="col">We</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-l="Step">Choose</th><td data-l="You">Pick the keep pile with your parent</td><td data-l="We">Hold everything else until you say yes</td></tr>
+      <tr><th scope="row" data-l="Step">Sort</th><td data-l="You">Sit in on the first visit if you like</td><td data-l="We">Empty one room per visit and label every box</td></tr>
+      <tr><th scope="row" data-l="Step">Move</th><td data-l="You">Meet the crew at the new home</td><td data-l="We">Load, drive and set rooms the way the plan shows</td></tr>
+      <tr><th scope="row" data-l="Step">Settle</th><td data-l="You">Stay for the first dinner</td><td data-l="We">Unpack, hang pictures and take the boxes away</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="letgo wrap" id="letgo" aria-labelledby="lgh">
+  <h2 id="lgh">Where the rest goes</h2>
+  <ul class="ruled">
+    <li><b>Donated.</b> Furniture and household goods go to Portland charities that take pickups, with a receipt for your taxes.</li>
+    <li><b>Given to family.</b> Boxes with a name on them are delivered or held for the next visit.</li>
+    <li><b>Sold.</b> Pieces worth selling are photographed and listed. You keep what they bring.</li>
+    <li><b>Recycled or hauled.</b> Paint, electronics and broken items go to the right drop-off, not the curb.</li>
+  </ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>How early should we call?</summary><p>Ten weeks before the move-out date is comfortable. We have finished a house in four weeks, and the plan changes only in how many visits happen each week.</p></details>
+  <details><summary>Does my parent have to be there?</summary><p>No. Many people prefer to be present for the first room and the last. A coordinator works from your labels when you are away.</p></details>
+  <details><summary>What if we cannot decide?</summary><p>Use the maybe pile. We box it, label it and store it for 30 days at no charge. You decide after the move.</p></details>
+  <details><summary>Can you work with the senior community staff?</summary><p>Yes. We book the elevator, send a certificate of insurance and ask for the delivery hours before we schedule move day.</p></details>
+  <details><summary>How do you set up the new home?</summary><p>We bring the floor plan from the walk-through. Furniture goes where the plan shows, and beds and lamps are ready by evening.</p></details>
+  <details><summary>How do I pay?</summary><p>A deposit holds the dates. Sorting visits are billed after each visit and the move is billed on move day. Cards, checks and transfers are accepted.</p></details>
+  <details><summary>What if something breaks?</summary><p>Tell the crew lead on the day or call within 30 days. We repair, replace or pay the current value of the item.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call us first</h2>
+      <p class="phone"><a href="tel:+15035550138">503 555 0138</a></p>
+      <p id="open">Mon to Fri 8 am to 5 pm, Sat 9 am to 1 pm, Pacific time</p>
+    </div>
+    <div>
+      <p><b>Office</b><br>1820 NE Alberta St<br>Portland, OR 97211</p>
+      <p><b>Email</b><br><a href="mailto:ops@larkspurmoves.example">ops@larkspurmoves.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Larkspur Senior Moves</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
