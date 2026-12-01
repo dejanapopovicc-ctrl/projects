@@ -106,7 +106,7 @@ function Cake(canvas,opt){
   this.frame(0,0);E.start();
   canvas.addEventListener('click',function(){if(E.moved>6)return;if(me.onTap)me.onTap();});
 }
-Cake.prototype.free=function(){var gl=this.E.gl,fr=function(m){if(m){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}};
+Cake.prototype.free=function(){var E=this.E,gl=E.gl,fr=function(m){if(m){if(E.disposeMesh){E.disposeMesh(m);}else{gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}}};
   this.tm.forEach(function(r){r.forEach(fr);});fr(this.center);this.tm=[];this.center=null;};
 Cake.prototype.build=function(){
   var c=this.cfg,E=this.E,dims=TIERS[c.tiers],LY=function(i){return c.layers[i]||c.layers[0];};
