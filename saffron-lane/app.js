@@ -326,11 +326,12 @@ function sync(){
   var price=CK.BASE[c.tiers]+(c.drip?8:0)+(c.topper==='Plain'?0:12);
   document.getElementById('price').textContent='$'+price;document.getElementById('serves').textContent='Serves about '+CK.SERVES[c.tiers];
   var body='Cake: '+c.tiers+' tier(s): '+LAB[c.tiers].map(function(n,i){return n+' '+c.layers[i].flavor+' sponge with '+c.layers[i].frost+' frosting';}).join('; ')+'; '+c.topper+' topper, glaze drip '+(c.drip?'yes':'no')+'\nEstimated price: $'+price;
+  var nt=document.querySelector('#bf textarea[name=note]');if(nt&&!nt.dataset.dirty)nt.value=body+'\nDate and guests: ';
   document.getElementById('order').href='mailto:orders@saffronlane.example?subject='+encodeURIComponent('Cake order')+'&body='+encodeURIComponent(body);
 }
 C.cfg.tiers=2;C.cfg.layers=[{flavor:'Strawberry',frost:'Rose'},{flavor:'Vanilla',frost:'Rose'},{flavor:'Vanilla',frost:'Ivory'}];C.cfg.topper='Berries';C.cfg.drip=true;C.build();sync();
-var f=document.getElementById('f');
+var f=document.getElementById('bf');var nz=document.querySelector('#bf textarea[name=note]');if(nz)nz.addEventListener('input',function(){nz.dataset.dirty='1';});
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
-  location.href='mailto:orders@saffronlane.example?subject='+encodeURIComponent('Order enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('msg')||''));});
+  location.href='mailto:orders@saffronlane.example?subject='+encodeURIComponent('Order enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('note')||''));});
 })();
 

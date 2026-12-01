@@ -10,23 +10,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=26">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Saffron Lane Patisserie","description":"Celebration cakes, tarts and pastries in Providence, Rhode Island.","telephone":"+1-401-555-0133","email":"orders@saffronlane.example","areaServed":"Providence, Rhode Island"}
+{"@context":"https://schema.org","@type":"Bakery","name":"Saffron Lane Patisserie","description":"Celebration cakes, tarts and pastries in Providence, Rhode Island.","telephone":"+1-401-555-0133","email":"orders@saffronlane.example","areaServed":"Providence, Rhode Island","address":{"@type":"PostalAddress","addressLocality":"Providence","addressRegion":"RI","addressCountry":"US"}}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The bakery, its people and prices are fictional. Photographs are illustrative.</p>
 <header class="bar"><div class="bar-in">
   <a class="logo" href="#top" aria-label="Saffron Lane Patisserie, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 26h24M7 26V16h18v10M10 16v-5h12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="7" r="2" fill="currentColor"/></svg><span>Saffron Lane</span></a>
-  <nav aria-label="Main"><a href="#design">Design a cake</a><a href="#gallery">Gallery</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <nav aria-label="Main"><a href="#design">Design a cake</a><a href="#trust">Before you order</a><a href="#gallery">Gallery</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
   <a class="btn" href="#design">Order a cake</a>
 </div></header>
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-txt">
     <h1>Cakes built slowly and eaten quickly.</h1>
-    <p>A Providence patisserie for celebration cakes, tarts and morning pastries. Everything is baked in small batches, layer by layer.</p>
+    <p>For Providence families and hosts planning a birthday, a wedding or a Sunday table. Celebration cakes, tarts and morning pastries, baked in small batches, layer by layer.</p>
+    <ul class="hchips"><li>Baked the day before you collect</li><li>Allergen-aware kitchen</li><li>Price shown before you order</li></ul>
     <div class="acts"><button class="btn gold" id="slice" type="button">Take a slice</button><a class="btn line" href="#design">Design your own</a></div>
     <p class="left" id="left" aria-live="polite"></p>
   </div>
@@ -34,7 +36,7 @@
 </section>
 
 <section class="design" id="design">
-  <div class="wrap design-in">
+  <div class="wrap design-in" id="custom">
     <div class="stage">
       <canvas id="cfgCanvas" role="img" aria-label="Your cake in 3D. Drag sideways to turn it."></canvas>
       <span class="hint">Drag to turn</span>
@@ -56,9 +58,26 @@
   </div>
 </section>
 
+<section class="trust" id="trust" aria-labelledby="th">
+  <div class="wrap trust-in">
+    <div class="baker">
+      <h2 id="th">Before you order a cake</h2>
+      <p class="bq">I bake every cake myself, and I answer every order by hand. Tell me the date and the guests, and I tell you what is possible.</p>
+      <p class="bn">Maren Holt, head baker. 14 years in pastry, trained in Copenhagen.</p>
+    </div>
+    <ul class="slip">
+      <li><b>Allergies</b><span>We bake nut-free and egg-free cakes on request, on cleaned equipment. We cannot promise a nut-free kitchen, and we tell you so before you pay.</span></li>
+      <li><b>Freshness</b><span>Sponges are baked the day before pickup and frosted that morning. Nothing comes out of a freezer.</span></li>
+      <li><b>Deposit and changes</b><span>A 30% deposit holds your date. Flavours and the message can change up to 5 days before pickup.</span></li>
+      <li><b>Pickup and delivery</b><span>Pickup on Lane Street, Wednesday to Sunday. Delivery in Providence is $25, and tiered cakes ride flat in a cooled van.</span></li>
+      <li><b>Lead time</b><span>Celebration cakes need 3 days notice. Wedding cakes need 3 weeks, with a tasting box included.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="gal" id="gallery">
  <div class="wrap"><h2>Cakes we have made</h2><p class="gnote">Photos are illustrative examples of our work.</p></div>
- <div class="strip">
+ <div class="strip" id="work">
   <figure class="f3d"><div class="v3d" id="cakeV" role="img" aria-label="Strawberry chocolate cake, 3D scan"></div><figcaption><h3>Strawberry chocolate</h3><p>A 3D scan you can turn. Model by Kuutti Siitonen via Poly Haven (CC0).</p></figcaption></figure>
   <figure><img src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093934_143b070c-e48b-451c-a71b-6ee8a7e0a585.png&amp;w=700&amp;output=webp&amp;q=72" srcset="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093934_143b070c-e48b-451c-a71b-6ee8a7e0a585.png&amp;w=420&amp;output=webp&amp;q=72 420w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093934_143b070c-e48b-451c-a71b-6ee8a7e0a585.png&amp;w=700&amp;output=webp&amp;q=72 700w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093934_143b070c-e48b-451c-a71b-6ee8a7e0a585.png&amp;w=1000&amp;output=webp&amp;q=72 1000w" sizes="(max-width:700px) 80vw, 300px" width="600" height="800" loading="lazy" alt="Three tier ivory wedding cake with white roses"><figcaption><h3>Ivory wedding tower</h3><p>Vanilla sponge, ivory buttercream, garden roses</p></figcaption></figure>
   <figure><img src="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093933_7d9b54ba-2359-4952-9daa-7167f759abe9.png&amp;w=700&amp;output=webp&amp;q=72" srcset="https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093933_7d9b54ba-2359-4952-9daa-7167f759abe9.png&amp;w=420&amp;output=webp&amp;q=72 420w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093933_7d9b54ba-2359-4952-9daa-7167f759abe9.png&amp;w=700&amp;output=webp&amp;q=72 700w, https://wsrv.nl/?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3JVJYgOyfeESnaacGGPFdJYvyqQ%2Fhf_20261201_093933_7d9b54ba-2359-4952-9daa-7167f759abe9.png&amp;w=1000&amp;output=webp&amp;q=72 1000w" sizes="(max-width:700px) 80vw, 300px" width="600" height="800" loading="lazy" alt="Two tier chocolate drip cake with raspberries"><figcaption><h3>Midnight cocoa</h3><p>Dark chocolate, raspberries and gold leaf</p></figcaption></figure>
@@ -69,7 +88,7 @@
 
 <section class="menu wrap" id="menu">
   <h2>On the counter</h2>
-  <ul>
+  <ul id="prices">
     <li><h3>Butter croissant</h3><span>$4.50</span><p>Laminated overnight, baked until the layers shatter.</p></li>
     <li><h3>Pistachio tart</h3><span>$7.25</span><p>Pistachio cream in a buttery shell with a raspberry centre.</p></li>
     <li><h3>Saffron bun</h3><span>$4.25</span><p>Soft, golden and lightly spiced, with a pearl sugar top.</p></li>
@@ -80,16 +99,16 @@
 </section>
 
 <section class="visit" id="visit">
-  <div class="wrap visit-in">
+  <div class="wrap visit-in" id="find">
     <div>
       <h2>Come by, or place an order.</h2>
       <p>Celebration cakes need three days notice, wedding cakes need three weeks. Tell us the date and the number of guests.</p>
       <p><a class="tel" href="tel:+14015550133">(401) 555-0133</a></p>
       <p>orders@saffronlane.example<br>Wed to Sun, 7 am to 4 pm<br>Providence, Rhode Island</p>
     </div>
-    <form id="f"><label>Name<input name="name" autocomplete="name" required></label>
+    <form id="bf"><label>Name<input name="name" autocomplete="name" required></label>
       <label>Email<input type="email" name="email" autocomplete="email" required></label>
-      <label>Date and guests<textarea name="msg" rows="4"></textarea></label>
+      <label>Date and guests<textarea name="note" rows="4"></textarea></label>
       <button class="btn" type="submit">Send</button></form>
   </div>
 </section>
@@ -100,6 +119,6 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js"}}</script>
 <script type="module" src="gl3.js?v=22"></script>
 <script type="module" src="viewer.js?v=24"></script>
-<script src="app.js?v=22" defer></script>
+<script src="app.js?v=23" defer></script>
 </body>
 </html>
