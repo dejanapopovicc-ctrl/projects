@@ -108,4 +108,19 @@
     confirmBtn.disabled = true;
     resetBtn.hidden = true;
   });
+
+  /* first-step finder: two answers give a suggested first step */
+  (function(){
+    var q1=document.querySelectorAll('#fq1 .chip'),q2=document.querySelectorAll('#fq2 .chip'),res=document.getElementById('fres');
+    if(!res)return;var a1=null,a2=null;var nt=document.getElementById('bf-note');if(nt)nt.addEventListener('input',function(){nt.dataset.dirty='1'});
+    function mark(list,b){list.forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')})}
+    function show(){if(!a1||!a2)return;
+      var t='Start with the free 20-minute chat, so we can talk about '+a1+'. Then a 50-minute individual session, '+a2+'.';
+      if(a1==='your relationship')t+=' If you both want to come, a couples session is 80 minutes.';
+      res.querySelector('.rt').textContent=t;res.hidden=false;
+      var note=document.getElementById('bf-note');
+      if(note&&!note.dataset.dirty){note.value='I would like to talk about '+a1+'. I prefer to meet '+a2+'.'}}
+    q1.forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){a1=b.dataset.v;mark(q1,b);show()})});
+    q2.forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){a2=b.dataset.v;mark(q2,b);show()})});
+  })();
 })();

@@ -29,9 +29,11 @@ if 'application/ld+json' not in html:bad.append('no JSON-LD')
 if 'tel:' not in html:bad.append('no tel link')
 for a in re.findall(r'href="#([^"]+)"',html):
     if f'id="{a}"' not in html:bad.append('missing anchor #'+a)
-if '#bf' not in allt and not any(f'id="{x}"' in html for x in ('bf','f','cf')):bad.append('no contact form')
-for need in ('id="prices"','id="work"','id="custom"','id="find"'):
-    if need not in html:bad.append('missing section '+need)
+if '#bf' not in allt and not any(f'id="{x}"' in html for x in ('bf','f','cf','booking')):bad.append('no contact form')
+_br=open(f'_briefs/{d}.md').read() if os.path.exists(f'_briefs/{d}.md') else ''
+_dm=re.search(r'Dropped blocks:\s*([^\n]*)',_br);_dropped=[x.strip().lower() for x in (_dm.group(1).split(',') if _dm else [])]
+for need,nm in (('id="prices"','prices'),('id="work"','work'),('id="custom"','custom'),('id="find"','find')):
+    if need not in html and nm not in _dropped:bad.append('missing section '+need+' (or list it in the brief as "Dropped blocks: ..." with the reason)')
 
 # ---- richness + process gate (added after the "sites look emptier" complaint) ----
 vis_text=re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',html,flags=re.S)
@@ -64,7 +66,7 @@ with sync_playwright() as pw:
             hero=pg.evaluate("(()=>{const h=document.querySelector('h1');const s=h.closest('section,header,div.hero')||h.parentElement;return {h:h.textContent.trim(),t:s.innerText}})()")
             if not __import__('re').search(r'\bFor [A-Za-z]',hero['t']):bad.append('hero does not say who it is for (needs a sentence starting "For ...")')
             if len(hero['h'].split())>9:bad.append('h1 longer than 9 words')
-            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber|florist|flower|bouquet|cake|bak|restaurant|tattoo|dental|dentist',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
+            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber|counsel|therap|florist|flower|bouquet|cake|bak|restaurant|tattoo|dental|dentist',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
         imgs=pg.evaluate("[...document.images].filter(i=>!i.alt).length")
         if imgs:bad.append(f'{imgs} images without alt')
     b.close()

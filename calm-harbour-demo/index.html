@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Calm Harbour Counselling (demo site)</title>
+<title>Calm Harbour Counselling | Counselling in Portland, ME (demo site)</title>
 <meta name="description" content="Demo site: a calm, bookable website for a counselling practice. Fictional practice, built as a sample.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Calm Harbour Counselling","telephone":"+1-555-010-0123","email":"hello@calmharbour.example","address":{"@type":"PostalAddress","addressLocality":"Portland","addressRegion":"ME","addressCountry":"US"}},
+{"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What happens in the first session?","acceptedAnswer":{"@type":"Answer","text":"We talk about what brings you here and what you would like to change. There is no pressure to share more than you want to, and you decide whether we continue."}},
 {"@type":"Question","name":"Is what I say confidential?","acceptedAnswer":{"@type":"Answer","text":"Sessions are private. In your first session we explain the few exceptions, such as when someone's safety is at risk."}},
 {"@type":"Question","name":"How many sessions will I need?","acceptedAnswer":{"@type":"Answer","text":"It depends on what you want to work on. Many people start weekly or every two weeks and review together after a few sessions."}},
 {"@type":"Question","name":"Can I cancel or reschedule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the link in your confirmation message to move or cancel your session up to 24 hours before it starts."}},
 {"@type":"Question","name":"Are sessions online or in person?","acceptedAnswer":{"@type":"Answer","text":"Both are possible. You choose when you book."}}
-]}
+]}]}
 </script>
 </head>
 <body>
 <a class="skip" href="#booking">Skip to booking</a>
+  <p class="demo">Demo concept. The practice, prices and people are fictional.</p>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Calm Harbour Counselling, home">Calm Harbour</a>
   <nav class="nav" aria-label="Main">
     <a href="#about">About</a>
-    <a href="#support">Support</a>
+    <a href="#support">Support</a> <a href="#start">First step</a>
     <a href="#sessions">Sessions &amp; fees</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
@@ -39,12 +41,12 @@
 <main id="top">
 
   <section class="hero" aria-labelledby="h1">
-    <div class="orb" aria-hidden="true"></div>
+    <svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 C60 130 100 160 160 145 S280 130 400 150 V220 H0Z" fill="#2C7A8C" opacity=".55"/><path d="M0 175 C70 155 120 185 190 170 S320 160 400 178 V220 H0Z" fill="#2C7A8C"/><path d="M0 200 C80 185 140 208 220 196 S340 188 400 202 V220 H0Z" fill="#DCEBEA"/></svg>
+    <svg class="sky" viewBox="0 0 400 220" aria-hidden="true"><circle class="sun" cx="290" cy="70" r="34" fill="#E4624B"/><g class="boat"><path d="M140 148 L190 148 L180 160 L150 160Z" fill="#F5EDE0"/><path d="M165 146 V104 L190 144Z" fill="#F5EDE0"/><path d="M162 146 V114 L146 144Z" fill="#DCEBEA"/></g></svg>
     <div class="hero-inner">
-      <p class="eyebrow">Counselling for adults, online or in person</p>
-      <h1 id="h1">Therapy that fits your week</h1>
-      <p class="sub">Warm, practical support for anxiety, burnout and life changes. Book a time that works for you and get a reminder on the day.</p>
-      <a class="btn" href="#booking">Book a free 20-min consultation</a>
+      <h1 id="h1">Counselling in Portland, Maine, on your schedule.</h1>
+    <p class="sub">For adults dealing with anxiety, burnout or a big change. Book a free 20-minute chat, pick a time, and get a text reminder on the day.</p>
+      <a class="btn" href="#booking">Book a free chat</a>
       <ul class="trust" aria-label="At a glance">
         <li>Free first chat</li>
         <li>Evenings available</li>
@@ -56,7 +58,6 @@
 
   <section class="section" id="support" aria-labelledby="h-support">
     <div class="wrap">
-      <p class="eyebrow">Support</p>
       <h2 id="h-support">What we can work on together</h2>
       <p class="lead">You do not need a diagnosis or a crisis to start. Most people come because something feels heavier than it should.</p>
       <ul class="topics">
@@ -74,7 +75,6 @@
     <div class="wrap about">
       <div class="portrait" role="img" aria-label="Placeholder for the therapist portrait"><span>E</span></div>
       <div>
-        <p class="eyebrow">About</p>
         <h2 id="h-about">Hi, I'm Elena</h2>
         <p>I work with adults who feel stretched thin and want a space to slow down and think clearly. My approach is warm, practical and collaborative: we agree on what you want to change, and we go at your pace.</p>
         <p>You will not be asked to share more than you are ready to. Sessions are a steady place to try things out, talk things through and leave with something useful for the week ahead.</p>
@@ -85,7 +85,6 @@
 
   <section class="section" aria-labelledby="h-how">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
       <h2 id="h-how">Getting started is simple</h2>
       <ol class="steps">
         <li><span class="num">1</span><h3>Book a free chat</h3><p>Twenty minutes, no commitment, to see if we are a good fit.</p></li>
@@ -97,9 +96,8 @@
 
   <section class="section tint" id="sessions" aria-labelledby="h-services">
     <div class="wrap">
-      <p class="eyebrow">Sessions &amp; fees</p>
       <h2 id="h-services">Choose what feels right</h2>
-      <div class="cards">
+      <div class="cards" id="prices">
         <article class="card">
           <svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><rect x="12" y="14" width="62" height="40" rx="18" fill="#FFFFFF"/><rect x="46" y="34" width="62" height="40" rx="18" fill="#6B8FD6"/><path d="M60 70l-10 14 20-6z" fill="#6B8FD6"/></svg>
           <h3>Initial consultation</h3>
@@ -135,7 +133,6 @@
   <section class="section" id="receives" aria-labelledby="h-receives">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Booking, step by step</p>
         <h2 id="h-receives">See how booking feels</h2>
         <p class="lead">Three taps, then watch the messages arrive. This is a simulation for this demo. The real booking is further down.</p>
 
@@ -178,9 +175,21 @@
     </div>
   </section>
 
+  <section class="section" id="start" aria-labelledby="h-start">
+    <div class="wrap narrow">
+      <h2 id="h-start">Not sure where to start?</h2>
+      <p class="lead">Answer two questions. You get a suggested first step, not a diagnosis.</p>
+      <fieldset class="finder" id="finder"><legend>What brings you here?</legend>
+        <div class="chips" id="fq1"><button class="chip" type="button" data-v="work stress and burnout">Work stress</button><button class="chip" type="button" data-v="anxiety and overthinking">Anxiety</button><button class="chip" type="button" data-v="a big life change">A big change</button><button class="chip" type="button" data-v="your relationship">Relationship</button></div>
+        <legend class="legend2">How would you like to meet?</legend>
+        <div class="chips" id="fq2"><button class="chip" type="button" data-v="online, by private video">Online</button><button class="chip" type="button" data-v="in person, at our studio">In person</button></div>
+      </fieldset>
+      <div class="result" id="fres" aria-live="polite" hidden><p class="rt"></p><a class="btn" href="#booking">Book the free chat</a></div>
+    </div>
+  </section>
+
   <section class="section tint" id="booking" aria-labelledby="h-booking">
     <div class="wrap">
-      <p class="eyebrow">Booking</p>
       <h2 id="h-booking">Book your session</h2>
       <p class="lead">Choose a service and a time. You will get a text and email confirmation straight away and a reminder on the day. Please do not enter health details when booking.</p>
       <div class="embed">
@@ -192,7 +201,6 @@
 
   <section class="section" id="faq" aria-labelledby="h-faq">
     <div class="wrap narrow">
-      <p class="eyebrow">FAQ</p>
       <h2 id="h-faq">Good to know</h2>
       <details><summary>What happens in the first session?</summary><p>We talk about what brings you here and what you would like to change. There is no pressure to share more than you want to, and you decide whether we continue.</p></details>
       <details><summary>Is what I say confidential?</summary><p>Sessions are private. In your first session we explain the few exceptions, such as when someone's safety is at risk.</p></details>
@@ -203,17 +211,23 @@
   </section>
 
   <section class="section tint" id="contact" aria-labelledby="h-contact">
-    <div class="wrap contact">
+    <div class="wrap contact" id="find">
       <div>
-        <p class="eyebrow">Contact</p>
         <h2 id="h-contact">Questions before you book?</h2>
         <p class="lead">Send a message and you will get a reply within one working day.</p>
         <ul class="contact-list">
           <li><strong>Email</strong> <a href="mailto:hello@calmharbour.example">hello@calmharbour.example</a></li>
-          <li><strong>Phone</strong> (555) 010-0123</li>
+          <li><strong>Phone</strong> <a href="tel:+15550100123">(555) 010-0123</a></li>
           <li><strong>Where</strong> Online by private video, or in person at our studio (address sent with your confirmation)</li>
         </ul>
         <p class="note">Demo contact details for a fictional practice.</p>
+        <form class="bf" id="bf" action="#" onsubmit="return false" novalidate>
+          <label for="bf-name">Your first name</label><input id="bf-name" name="name" autocomplete="given-name">
+          <label for="bf-email">Email</label><input id="bf-email" name="email" type="email" autocomplete="email">
+          <label for="bf-note">What would you like help with? (keep it general)</label><textarea id="bf-note" name="note" rows="4"></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <p class="note">Demo form. Nothing is sent.</p>
+        </form>
       </div>
       <aside class="crisis" aria-labelledby="h-crisis">
         <h3 id="h-crisis">If you need help right now</h3>
@@ -231,6 +245,6 @@
 
 <a class="sticky-cta btn" id="stickyCta" href="#booking">Book a free consultation</a>
 
-<script src="script.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
