@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeline Auto Care | Car repair in Denver, CO</title>
+<meta name="description" content="Ridgeline Auto Care is an independent repair shop in Denver. Tap the dashboard light that came on and see how urgent it is, what it usually costs and what to do next.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Ridgeline Auto Care","telephone":"+1-303-555-0168","address":{"@type":"PostalAddress","streetAddress":"4820 Brighton Blvd","addressLocality":"Denver","addressRegion":"CO"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The shop, staff and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Ridgeline Auto Care, home"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M1 27 15 5l7 11 5-7 12 18z" fill="currentColor"/></svg><span>Ridgeline<small>Auto Care</small></span></a>
+  <nav aria-label="Main"><a href="#decoder">Dashboard lights</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Special jobs</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+13035550168">303 555 0168</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <img fetchpriority="high" src="https://unsplash.com/photos/XP8o9_Arwqg/download?force=true&w=1600" alt="Mechanic leaning over the open hood of a car in a bright workshop">
+  <div class="hero-t">
+    <h1>A light came on.<br>Here is what it means.</h1>
+    <p>Tap the symbol on your dashboard. We tell you whether to pull over, what it usually costs and when we can see you.</p>
+    <a class="btn" href="#decoder">Find my light</a>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="dec" id="decoder" aria-labelledby="dh">
+  <div class="wrap">
+    <h2 id="dh">Dashboard light decoder</h2>
+    <div class="flt" role="group" aria-label="Filter by colour">
+      <button class="fb on" data-f="all" aria-pressed="true">All lights</button>
+      <button class="fb" data-f="red" aria-pressed="false">Red</button>
+      <button class="fb" data-f="amber" aria-pressed="false">Amber</button>
+    </div>
+    <div class="dg">
+      <div class="cluster" id="cl" role="group" aria-label="Dashboard lights"></div>
+      <article class="res" id="res" aria-live="polite" tabindex="-1">
+        <p class="pick">Pick a light on the left to see what it means.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Book a diagnosis</h2>
+    <p class="sub">Tell us about the car. If you picked a light above, it is already in the note.</p>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Car (year, make, model)<input name="car" placeholder="2016 Subaru Outback"></label>
+      <label>Day<select name="day"><option>As soon as possible</option><option>This week</option><option>Next week</option></select></label>
+      <label class="wide">Note<textarea name="note" rows="4"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn dark" type="submit">Send request</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, parts and tax extra where noted</caption>
+    <thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap"><h2>From the bays</h2></div>
+  <div class="strip" tabindex="0" aria-label="Photo gallery, scroll sideways">
+    <figure><img loading="lazy" src="https://unsplash.com/photos/rU_bvNfr8pQ/download?force=true&w=700" alt="Silver hatchback raised on a lift with the hood open"><figcaption>Under-car check on the lift.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/jL9zfzTVSwY/download?force=true&w=700" alt="Mechanic checking the oil dipstick under a car"><figcaption>Oil level and condition, every visit.</figcaption></figure>
+    <figure class="land"><img loading="lazy" src="https://unsplash.com/photos/1lVBS3PbTog/download?force=true&w=1000" alt="Black and white photo of a vintage car with its hood open"><figcaption>Older cars welcome.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/oPAkkdkQMGg/download?force=true&w=700" alt="Steering wheel and dashboard of a retro car"><figcaption>Dash and gauge faults.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/2fdLc96HE5E/download?force=true&w=800" alt="Tool wall in a garage lit with blue light"><figcaption>The tool wall.</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Odd jobs, old cars</h2>
+    <p>Chasing an electrical fault, a classic that needs a gentle hand, a lift kit for the mountains. Describe it and we reply with a plan and a price.</p>
+    <a class="btn dark" href="mailto:bays@ridgelineautocare.example?subject=Special%20job">Describe the job</a>
+  </div>
+  <ol class="cs">
+    <li><b>You describe it</b><span>Car, symptoms, what you have already tried.</span></li>
+    <li><b>We look it over</b><span>A short call or a visit, then a written estimate.</span></li>
+    <li><b>You decide</b><span>Nothing starts until you say yes.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+13035550168">303 555 0168</a></p>
+      <p>4820 Brighton Blvd, Denver, CO 80216<br>bays@ridgelineautocare.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Monday to Friday</dt><dd>7:30 am to 6 pm</dd></div>
+      <div><dt>Saturday</dt><dd>8 am to 1 pm</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Ridgeline Auto Care</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

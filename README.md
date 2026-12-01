@@ -23,6 +23,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `halden-hair-lab/` izmišljen frizerski salon, Portland OR, kviz o kosi koji predlaže tretman i zakazivanje (EN, noindex)
 - `tally-barber-club/` izmišljen barbershop, Chicago IL, zakazivanje po berberinu i trajanju usluge, čekanje bez termina (EN, noindex)
 - `coil-and-crown/` izmišljen studio za kovrdžavu kosu, Atlanta GA, crtanje uvojka i nedeljni plan nege (EN, noindex)
+- `ridgeline-auto-care/` izmišljena auto radionica, Denver CO, dekoder lampica na instrument tabli sa hitnošću i procenom cene (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.
