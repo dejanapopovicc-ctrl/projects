@@ -37,10 +37,14 @@
   if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){nl.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(function(s){so.observe(s)})}
   nl.forEach(function(a){a.addEventListener('click',function(){var l=document.getElementById('links');if(l)l.classList.remove('open')})});
 
-  var chips=document.querySelectorAll('.chips button'),ans=document.querySelectorAll('.ans');
+  var chips=document.querySelectorAll('.chips:not(.grp) button'),ans=document.querySelectorAll('.ans');
   chips.forEach(function(b){b.addEventListener('click',function(){
     chips.forEach(function(x){x.classList.toggle('on',x===b)});
     ans.forEach(function(p){p.classList.toggle('on',p.dataset.k===b.dataset.k)});
     if(b.dataset.k==='sada'){var st=document.getElementById('status'),na=document.querySelector('#nowans');if(st&&na){na.querySelector('.sr').textContent=st.dataset.txtSr;na.querySelector('.en').textContent=st.dataset.txtEn}}
   })});
+  var gb=document.querySelectorAll('.grp button'),cg=document.getElementById('callgrp');
+  function setGrp(){var l=document.documentElement.lang==='en'?'en':'sr';if(!cg)return;cg.querySelector('.lbl').textContent=cg.getAttribute('data-l'+l)}
+  gb.forEach(function(b){b.addEventListener('click',function(){gb.forEach(function(x){x.classList.toggle('on',x===b)});cg.querySelector('.n').textContent=b.textContent})});
+  setGrp();document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(setGrp,0)})});
 })();

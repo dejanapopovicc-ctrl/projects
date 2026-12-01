@@ -1,0 +1,8 @@
+# 21st get_inspiration "restaurant tavern menu board hours chalkboard polaroid gallery mobile" (run 2026-12-01), 6 results, metadata only, no code retrieved
+1. LSD Chalkboard (53%) https://21st.dev/@porterlaforce/components/lsd-chalkboard
+2. PhotoBox (52%) https://21st.dev/@abushaidislam7/components/photo-box
+3. Hanging Polaroid Image Carousel (52%) https://21st.dev/@kedhareswer/components/polaroid-line-carousel
+4. Metrics Board (52%)
+5. Restaurant Menu Block (51%) https://21st.dev/@olewandowski1/components/menu-1
+6. Globe Polaroids (51%)
+Taken: the chalkboard and polaroid ideas, built by hand in CSS. Rejected: menu block (no verified menu), globe.
