@@ -50,7 +50,7 @@ class Bouquet {
     opt = opt || {};
     this.items = []; this.wrap = 'Lilac'; this.ribbon = 'Pink'; this.auto = opt.auto === undefined ? .3 : opt.auto;
     let r;
-    try { r = this.r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); } catch (e) { this.fail = true; return; }
+    try { r = this.r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: !opt.bg}); if (opt.bg) r.setClearColor(opt.bg, 1); } catch (e) { this.fail = true; return; }
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .82;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -73,8 +73,8 @@ class Bouquet {
     canvas.addEventListener('pointerup', () => { drag = false; });
     canvas.addEventListener('pointercancel', () => { drag = false; });
     canvas.addEventListener('pointermove', (e) => { if (!drag) return; me.yaw -= (e.clientX - lx) * .008; lx = e.clientX; });
-    const size = () => { const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300; r.setSize(w, h, false); me.cam.aspect = w / h; me.cam.updateProjectionMatrix(); me.k = Math.max(1, .8 / (w / h)); };
-    this.size = size; size(); if (window.ResizeObserver) new ResizeObserver(size).observe(canvas); else addEventListener('resize', size);
+    const size = () => { const w = opt.fixed ? opt.fixed[0] : (canvas.clientWidth || 300), h = opt.fixed ? opt.fixed[1] : (canvas.clientHeight || 300); r.setSize(w, h, false); me.cam.aspect = w / h; me.cam.updateProjectionMatrix(); me.k = Math.max(1, .8 / (w / h)); };
+    this.size = size; size(); if (opt.fixed) { this.k = 1; return; } if (window.ResizeObserver) new ResizeObserver(size).observe(canvas); else addEventListener('resize', size);
     let vis = true; if (window.IntersectionObserver) new IntersectionObserver((en) => { vis = en[0].isIntersecting; }).observe(canvas);
     let last = performance.now();
     const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; if (!vis) return; if (!drag && !REDUCE) me.yaw += dt * me.auto; me.frame(); };
@@ -128,9 +128,17 @@ class Bouquet {
     const useVase = this.wrap === 'Vase' && !!this.vase;
     this.cone.visible = !useVase; this.bow.visible = !useVase; if (this.vase) this.vase.visible = useVase;
   }
+  async snap(p) {
+    this.items.forEach((it) => { this.scene.remove(it.g); it.g.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }); this.items = [];
+    this.setStyle(p.wrap, p.ribbon || 'Pink');
+    p.stems.forEach((s) => { for (let i = 0; i < (s[2] || 1); i++) this.add(s[0], s[1], true); });
+    if (p.wrap === 'Vase') { for (let i = 0; i < 60 && !this.vase; i++) await new Promise((r) => setTimeout(r, 150)); this.showStyle(); }
+    this.yaw = p.yaw || .5; this.frame();
+    return this.r.domElement.toDataURL('image/jpeg', .9);
+  }
   place(type, slot) {
     const T = TYPES[type], ga = 2.39996;
-    if (!T.green) { const r = .2 * Math.sqrt(slot + .35), an = slot * ga, y = 2.28 - .5 * r * r - T.drop; return [Math.cos(an) * r, y, Math.sin(an) * r]; }
+    if (!T.green) { const r = .27 * Math.sqrt(slot + .45), an = slot * ga, y = 2.28 - .5 * r * r - T.drop; return [Math.cos(an) * r, y, Math.sin(an) * r]; }
     const an2 = slot * ga + .6, r2 = .78 + (slot % 3) * .1, y2 = 1.35 + (slot % 2) * .18; return [Math.cos(an2) * r2, y2, Math.sin(an2) * r2];
   }
   slotFor(green) { const used = {}; this.items.forEach((it) => { if (it.green === green && !it.dead) used[it.slot] = 1; }); let s = 0; while (used[s]) s++; return s; }
@@ -174,6 +182,7 @@ class Bouquet {
     this.r.render(this.scene, c);
   }
 }
+Bouquet.ready = () => loadHDR();
 window.Bouquet = Bouquet; window.BQ = {TYPES, ORDER, WRAPS, RIBBONS};
 
 (function(){
@@ -236,4 +245,45 @@ var f=document.getElementById('f');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
   location.href='mailto:hello@marlowebloom.example?subject='+encodeURIComponent('Flower enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('msg')||''));});
 
+
+/* ---- gallery, price list, custom form ---- */
+const PRESETS = [
+  {name:'Garden morning',wrap:'Lilac',ribbon:'Pink',yaw:.5,stems:[['peony','Pink',2],['rose','Blush',2],['tulip','Pink',2],['daisy','White',2],['lav','Purple',2],['euc','Silver',3],['fern','Green',2]]},
+  {name:'Wedding cream',wrap:'Blush',ribbon:'White',yaw:-.3,stems:[['rose','Cream',4],['peony','Pink',2],['daisy','White',2],['euc','Silver',3],['fern','Green',1]]},
+  {name:'Midnight plum',wrap:'Ink',ribbon:'Gold',yaw:.9,stems:[['tulip','Plum',4],['rose','Red',3],['fern','Green',3],['euc','Silver',1]]},
+  {name:'Sunny tulips',wrap:'Kraft',ribbon:'Green',yaw:-.6,stems:[['tulip','Yellow',4],['daisy','Peach',3],['daisy','White',2],['fern','Green',2],['lav','Purple',1]]},
+  {name:'Lavender porch',wrap:'Kraft',ribbon:'White',yaw:.2,stems:[['lav','Purple',6],['daisy','White',3],['euc','Silver',3],['rose','Cream',1]]},
+  {name:'Vase classic',wrap:'Vase',ribbon:'Pink',yaw:.6,stems:[['peony','Coral',3],['rose','Red',2],['tulip','Pink',2],['euc','Silver',3],['fern','Green',2]]}
+];
+const flat = (p) => { const o = []; p.stems.forEach((s) => { for (let i = 0; i < s[2]; i++) o.push([s[0], s[1]]); }); return o; };
+const cost = (p) => flat(p).reduce((s, x) => s + TYPES[x[0]].price, 0) + 8;
+const sp = document.getElementById('stemPrices');
+if (sp) ORDER.forEach((k) => { const d = document.createElement('div'); d.innerHTML = '<dt>' + TYPES[k].name + '</dt><dd>$' + TYPES[k].price.toFixed(2) + '</dd>'; sp.appendChild(d); });
+const gal = document.getElementById('gal');
+if (gal) {
+  PRESETS.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<figure><div class="ph"><img alt="' + p.name + ' bouquet" width="720" height="840" hidden></div><figcaption><b>' + p.name + '</b><span>' + flat(p).length + ' stems, $' + cost(p).toFixed(2) + '</span></figcaption></figure><button class="btn line" type="button">Start from this</button>';
+    li.querySelector('button').addEventListener('click', () => {
+      const bw = document.querySelector('#wraps .sw[data-n="' + p.wrap + '"]'), br = document.querySelector('#ribbons .sw[data-n="' + p.ribbon + '"]');
+      if (br) br.click(); if (bw) bw.click(); B.clear();
+      flat(p).forEach((s, n) => setTimeout(() => { B.add(s[0], s[1]); sync(); }, 200 + n * 70)); sync();
+      document.getElementById('build').scrollIntoView();
+    });
+    gal.appendChild(li);
+  });
+  const start = async () => {
+    try {
+      const c = document.createElement('canvas'), S = new Bouquet(c, {fixed: [720, 840], bg: 0xf1eaf6, dist: 7.0});
+      if (S.fail) return; await Bouquet.ready();
+      const imgs = gal.querySelectorAll('img');
+      for (let i = 0; i < PRESETS.length; i++) { const u = await S.snap(PRESETS[i]); imgs[i].src = u; imgs[i].hidden = false; await new Promise((r) => setTimeout(r, 30)); }
+      S.r.dispose();
+    } catch (e) {}
+  };
+  if ('IntersectionObserver' in window) new IntersectionObserver((en, ob) => { if (en.some((x) => x.isIntersecting)) { ob.disconnect(); start(); } }, {rootMargin: '400px'}).observe(gal); else start();
+}
+const cf = document.getElementById('cf');
+if (cf) cf.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(cf);
+  location.href = 'mailto:hello@marlowebloom.example?subject=' + encodeURIComponent('Custom order: ' + d.get('occ')) + '&body=' + encodeURIComponent('Name: ' + d.get('name') + '\nEmail: ' + d.get('email') + '\nFor: ' + d.get('occ') + '\nDate: ' + (d.get('date') || 'open') + '\nBudget: ' + d.get('budget') + '\nColours and flowers: ' + (d.get('colours') || '-') + '\nDelivery or pickup: ' + d.get('how') + '\n\n' + (d.get('msg') || '')); });
 })();
