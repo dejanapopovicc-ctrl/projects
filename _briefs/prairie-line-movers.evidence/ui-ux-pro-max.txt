@@ -63,3 +63,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43, trust block)
+Query: long distance moving binding estimate trust
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Prairie Line Movers - RECOMMENDED DESIGN SYSTEM                                ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Hero + Features + CTA                                                            │
+│     Conversion: Deep CTA placement. For CTA label text, verify at least 4.5:1 against   │
+│     the button fill; use 7:1 only when the product explicitly targets AAA normal-text   │
+│     contrast. Keep focus and compo
+Takeaway: kept own paper/green palette, rejected tool default; added a visible sample estimate so the buyer sees the not-to-exceed price.

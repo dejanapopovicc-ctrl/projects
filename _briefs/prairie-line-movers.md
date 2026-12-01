@@ -35,3 +35,6 @@ Palette hue (forest green and route orange against kraft and red, mustard, teal)
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover note
+Visitor doubt: will the bill grow after loading? Added #owner: Hank Lindqvist named owner, three rules (heavier, lighter, damage) and a sample written estimate card with 5,000 lb x 0.68 = 3,400 and scale cases 5,420 and 4,700 lb. Hero already starts For households moving out of state from Denver.

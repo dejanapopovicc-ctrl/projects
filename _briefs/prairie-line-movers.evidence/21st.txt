@@ -1,2 +1,5 @@
 # 21st get_inspiration "long distance move calculator by destination and home size" (saved 2026-12-01)
 0 results: No grounded inspiration found. The tool was run and returned nothing, so the planner was designed from scratch with no reference component.
+
+## Makeover run (rule 43)
+Query: shipment tracking milestones timeline with guarantee long distance moving. Results: Order Tracking, Delivery progress, Milestone Timeline, Milestone Timeline Feature, Card, Order History. Takeaway: ideas only; a milestone list is generic, so the proof is a line-by-line sample estimate card (surveyed weight, rate, not-to-exceed total, scale heavier and lighter cases) built by hand.
