@@ -11,16 +11,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"GeneralContractor","name":"Harrow & Finch Builders","description":"Custom homes, additions and kitchen remodels in Buncombe County, North Carolina.","telephone":"+1-828-555-0142","email":"hello@harrowfinch.example","areaServed":"Buncombe County, North Carolina","priceRange":"$$$"}
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"Harrow & Finch Builders","description":"Custom homes, additions and kitchen remodels in Buncombe County, North Carolina.","telephone":"+1-828-555-0142","email":"hello@harrowfinch.example","areaServed":"Buncombe County, North Carolina","address":{"@type":"PostalAddress","addressLocality":"Asheville","addressRegion":"NC","addressCountry":"US"},"priceRange":"$$$"}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, its people and its projects are fictional. Photographs are illustrative.</p>
 <header class="bar" id="top">
   <nav class="bar-in" aria-label="Main">
     <ul class="l">
+      <li><a href="#builder">Builder</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#planner">Planner</a></li>
@@ -41,9 +43,9 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <h1>Houses that fit the hillside they stand on.</h1>
+    <h1>Building in Asheville? Houses that fit the hillside.</h1>
     <div class="hero-sub">
-      <p>Custom homes, additions and kitchens in Buncombe County. One small crew, one lead builder, from the first walk of the lot to the final punch list.</p>
+      <p>For families building or remodeling in Asheville and Buncombe County. Custom homes, additions and kitchens, with one small crew and one lead builder from the first walk of the lot to the final punch list.</p>
       <a class="btn" href="#contact">Talk about your project</a>
       <a class="tel" href="tel:+18285550142">(828) 555-0142</a>
     </div>
@@ -61,6 +63,27 @@
   <div class="cols">
     <p>Harrow &amp; Finch is a design-build team working in Asheville and the towns around it. We take on new homes, second-story and rear additions, and whole-kitchen remodels.</p>
     <p>Mountain lots are steep, wet and full of surprises. We walk every site before we draw anything, and we write down what we find so the plan matches the ground.</p>
+  </div>
+</section>
+
+<section class="lead" id="builder" aria-labelledby="lh">
+  <div class="wrap lead-in">
+    <div class="lead-t">
+      <h2 id="lh">Tom Harrow builds your house himself.</h2>
+      <p class="lead-q">I am on site every day, I answer my own phone, and I send you photos every Friday. If something goes wrong, you hear it from me first.</p>
+      <p class="lead-n">Tom Harrow, lead builder. 22 years in framing and finish carpentry.</p>
+      <div class="fri" aria-label="Sample Friday update">
+        <b>Friday update, week 9</b>
+        <span>Second-floor deck framed. Roof trusses set Tuesday. Window delivery moved to Monday, no change to the finish date. 14 photos attached.</span>
+      </div>
+    </div>
+    <ul class="lead-f">
+      <li><b>Licensed and insured</b><span>North Carolina licensed general contractor, unlimited. $2 million liability cover.</span></li>
+      <li><b>38 homes and additions since 2009</b><span>We take 4 to 6 projects a year, so you get Tom, not a project manager.</span></li>
+      <li><b>One fixed price</b><span>Set when the drawings are done. Allowances are written line by line, and overruns we cause are ours.</span></li>
+      <li><b>10-year structural warranty</b><span>Plus one year on fit and finish, with a walk-through at month 11.</span></li>
+      <li><b>Talk to past clients</b><span>We give you three names and numbers. Call them before you call us back.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -148,7 +171,7 @@
 </section>
 
 <section class="contact wrap" id="contact">
-  <div>
+  <div id="find">
     <h2>Tell us about the place and what you want to build.</h2>
     <p>Share a few lines and we will reply to set up a site walk. We take on a limited number of projects at a time, so earlier is better.</p>
     <ul class="info">
@@ -158,7 +181,7 @@
       <li>Mon to Fri, 8 am to 5 pm</li>
     </ul>
   </div>
-  <form id="f" action="mailto:hello@harrowfinch.example" method="post" enctype="text/plain">
+  <form id="bf" action="mailto:hello@harrowfinch.example" method="post" enctype="text/plain">
     <fieldset><legend>Project type</legend>
       <label class="chip"><input type="radio" name="type" value="New home" checked><span>New home</span></label>
       <label class="chip"><input type="radio" name="type" value="Addition"><span>Addition</span></label>
@@ -167,7 +190,7 @@
     </fieldset>
     <label>Your name<input name="name" autocomplete="name" required></label>
     <label>Email<input type="email" name="email" autocomplete="email" required></label>
-    <label>About the project<textarea name="msg" rows="4"></textarea></label>
+    <label>About the project<textarea name="note" rows="4"></textarea></label>
     <button class="btn" type="submit">Send request</button>
   </form>
 </section>
@@ -181,7 +204,7 @@
   </div>
 </footer>
 <a class="fab" href="tel:+18285550142" aria-label="Call Harrow and Finch"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
-<script src="planner.js?v=1" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="planner.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>

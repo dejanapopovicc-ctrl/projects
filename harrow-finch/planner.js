@@ -200,10 +200,10 @@
   $('#pl-beds-minus').addEventListener('click', function () { S.beds = Math.max(2, S.beds - 1); controls(); update(); });
   $('#pl-beds-plus').addEventListener('click', function () { S.beds = Math.min(6, S.beds + 1); controls(); update(); });
   $('#pl-send').addEventListener('click', function (e) {
-    var f = document.getElementById('f'); if (!f) return;
+    var f = document.getElementById('bf'); if (!f) return;
     var map = {home: 'New home', add: 'Addition', kit: 'Kitchen or bath', porch: 'Outdoor'};
     var rad = f.querySelector('input[name=type][value="' + map[S.type] + '"]'); if (rad) rad.checked = true;
-    var ta = f.querySelector('textarea'); ta.value = 'My plan from the planner: ' + S.line + '\n\n';
+    var ta = f.querySelector('textarea'); if (!ta.dataset.dirty) ta.value = 'My plan from the planner: ' + S.line + '\n\n';
   });
   controls(); update();
 })();

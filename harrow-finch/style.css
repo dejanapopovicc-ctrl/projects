@@ -167,3 +167,16 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px}
 
 /* mobile table caption fix */
 @media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}
+.demo{margin:0;background:var(--oak);color:#fff;text-align:center;font:600 14px/1.4 var(--sans);padding:7px 12px}
+.lead{background:var(--ink);color:#fff;padding:90px 0}.lead-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.lead h2{font:600 clamp(32px,4vw,52px)/1.08 var(--serif);margin:0 0 22px;color:#fff;max-width:14ch}.lead-q{font:italic 400 clamp(20px,2.2vw,26px)/1.4 var(--serif);margin:0 0 16px;color:#E8E4D6}.lead-n{margin:0 0 26px;color:#BFC9BB;font-weight:600}
+.fri{border-left:4px solid var(--oak);background:#24373c;padding:16px 20px}.fri b{display:block;margin-bottom:4px}.fri span{color:#CBD3C8;font-size:16px}
+.lead-f{list-style:none;margin:0;padding:0;border-top:2px solid var(--oak)}.lead-f li{padding:18px 0;border-bottom:1px solid #35484d}.lead-f b{display:block;font:600 21px var(--serif);margin-bottom:4px}.lead-f span{color:#C4CEC1}
+@media(max-width:860px){.lead{padding:56px 0}.lead-in{grid-template-columns:minmax(0,1fr);gap:30px}}
+.bar li a:not(.btn){min-height:0;padding:13px 10px;line-height:1.3;white-space:nowrap}
+.btn{min-height:0;padding:14px 24px;line-height:1.3;white-space:nowrap}
+@media(max-width:1100px){.bar li a:not(.btn){padding:13px 7px;font-size:14px}.bar .btn{padding:12px 16px}.bar-in{gap:8px}}
+.btn.sm{min-height:0;padding:11px 18px;font-size:15px;line-height:1.3;white-space:nowrap}
+@media(max-width:860px){.lead-in>*,.lead-t,.lead-f li{min-width:0}.lead h2{max-width:none;font-size:30px}.lead-q{font-size:19px}.fri,.lead-f span,.lead-f b{overflow-wrap:anywhere}.bar .btn{padding:10px 12px;font-size:14px}.logo{font-size:18px}}
+@media(max-width:360px){.bar-in{width:calc(100% - 28px)}.logo{font-size:16px}.bar .btn{padding:9px 10px;font-size:13px}}
+@media(max-width:360px){.logo{font-size:15px;gap:6px;min-height:0;padding:12px 0;line-height:1.3}.bar .btn{padding:9px 8px;font-size:12.5px}.bar-in{gap:6px}}
