@@ -1,171 +1,194 @@
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {RGBELoader} from './vendor/RGBELoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import * as F from './flowers.js';
+
+const HDRI = 'https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr';
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hx = (h) => new THREE.Color(h);
+
+const TYPES = {
+  rose:{name:'Rose',price:5.5,green:false,drop:0,colors:{Red:['#6E0620','#C92C45'],Blush:['#C45C73','#F2B8C6'],Cream:['#CDAE6C','#F6E4B8']},make:F.rose,leaves:true},
+  tulip:{name:'Tulip',price:3.5,green:false,drop:.1,colors:{Pink:['#C42E66','#F7A8C2'],Yellow:['#D49A12','#F8DD7A'],Plum:['#4A1C58','#A765B5']},make:F.tulip,leaves:true,long:true},
+  peony:{name:'Peony',price:7,green:false,drop:.05,colors:{Pink:['#C94F7E','#F4A9C4'],Coral:['#E06C4E','#FAC2A8']},make:F.peony,leaves:true},
+  daisy:{name:'Daisy',price:2.5,green:false,drop:.15,colors:{White:['#E4E4DC','#FFFFFF'],Peach:['#EE9466','#FFD9BD']},make:F.daisy},
+  lav:{name:'Lavender',price:3,green:false,drop:.05,colors:{Purple:['#5A3B94','#B79BE0']},make:F.lav,sprig:true},
+  euc:{name:'Eucalyptus',price:2.5,green:true,drop:0,colors:{Silver:['#5F8776','#A9C4B6']},make:F.euc,sprig:true},
+  fern:{name:'Ruscus',price:2,green:true,drop:0,colors:{Green:['#17472F','#3A7F5A']},make:F.fern,sprig:true}
+};
+const ORDER = ['rose','peony','tulip','daisy','lav','euc','fern'];
+const WRAPS = {Kraft:['#C89F6B','#E8CFA6'],Lilac:['#9E86C9','#D9CCF0'],Ink:['#2B2540','#5A5178'],Blush:['#E8B7C4','#F9E2E8'],Vase:['#E9E4DC','#E9E4DC']};
+const RIBBONS = {Pink:'#C2255C',Green:'#2F6B4F',Gold:'#D4A63C',White:'#F6F3F0'};
+
+/* shared environment light, loaded once */
+let hdrP = null;
+const loadHDR = () => hdrP || (hdrP = new Promise((res) => { try { new RGBELoader().load(HDRI, (t) => { t.mapping = THREE.EquirectangularReflectionMapping; res(t); }, undefined, () => res(null)); } catch (e) { res(null); } }));
+
+/* Poly Haven (CC0) model by id, resolved through their file manifest */
+const phCache = {};
+function loadPH(id) {
+  return phCache[id] || (phCache[id] = (async () => {
+    const f = await (await fetch('https://api.polyhaven.com/files/' + id)).json();
+    const g = f.gltf['1k'].gltf, map = {};
+    for (const v of Object.entries(g.include)) map[v[0]] = v[1].url;
+    const mgr = new THREE.LoadingManager();
+    mgr.setURLModifier((u) => { const n = decodeURIComponent(u.split('/').pop().split('?')[0]); return map[n] || map['textures/' + n] || u; });
+    return await new Promise((res, rej) => new GLTFLoader(mgr).load(g.url, (x) => res(x.scene), undefined, rej));
+  })());
+}
+
+const paperBump = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#808080'; x.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 70; i++) { x.strokeStyle = 'rgba(' + (Math.random() > .5 ? '255,255,255' : '0,0,0') + ',.07)'; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(Math.random() * 128, Math.random() * 128); x.lineTo(Math.random() * 128, Math.random() * 128); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 3); return t;
+})();
+
+class Bouquet {
+  constructor(canvas, opt) {
+    opt = opt || {};
+    this.items = []; this.wrap = 'Lilac'; this.ribbon = 'Pink'; this.auto = opt.auto === undefined ? .3 : opt.auto;
+    let r;
+    try { r = this.r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); } catch (e) { this.fail = true; return; }
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .82;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+    const sc = this.scene = new THREE.Scene();
+    const pm = this.pm = new THREE.PMREMGenerator(r);
+    sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .65;
+    loadHDR().then((t) => { if (t) { sc.environment = pm.fromEquirectangular(t).texture; sc.environmentIntensity = .7; } });
+    const key = new THREE.DirectionalLight(0xfff1e0, 2.1); key.position.set(1.6, 8, 3); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); const sh = key.shadow.camera; sh.left = -2.6; sh.right = 2.6; sh.top = 4; sh.bottom = -2; sh.near = 1; sh.far = 16; key.shadow.bias = -.0006; key.shadow.radius = 5;
+    sc.add(key); sc.add(new THREE.HemisphereLight(0xffffff, 0xd8cde8, .35));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({opacity: .24}));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -.36; ground.receiveShadow = true; sc.add(ground);
+    this.cam = new THREE.PerspectiveCamera(35, 1, .1, 60);
+    this.yaw = .4; this.pitch = .2; this.dist = opt.dist || 7.4; this.tgt = new THREE.Vector3(0, 1.3, 0);
+    this.buildStatic();
+    this.setStyle();
+    const me = this; let drag = false, lx = 0;
+    canvas.style.touchAction = 'pan-y';
+    canvas.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointerup', () => { drag = false; });
+    canvas.addEventListener('pointercancel', () => { drag = false; });
+    canvas.addEventListener('pointermove', (e) => { if (!drag) return; me.yaw -= (e.clientX - lx) * .008; lx = e.clientX; });
+    const size = () => { const w = canvas.clientWidth || 300, h = canvas.clientHeight || 300; r.setSize(w, h, false); me.cam.aspect = w / h; me.cam.updateProjectionMatrix(); me.k = Math.max(1, .8 / (w / h)); };
+    this.size = size; size(); if (window.ResizeObserver) new ResizeObserver(size).observe(canvas); else addEventListener('resize', size);
+    let vis = true; if (window.IntersectionObserver) new IntersectionObserver((en) => { vis = en[0].isIntersecting; }).observe(canvas);
+    let last = performance.now();
+    const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; if (!vis) return; if (!drag && !REDUCE) me.yaw += dt * me.auto; me.frame(); };
+    requestAnimationFrame(loop);
+  }
+  buildStatic() {
+    const prof = [[.05,-.35],[.3,.45],[.55,.95],[.74,1.18],[.7,1.19],[.52,.93],[.27,.44],[.03,-.33]];
+    const geo = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p[0], p[1])), 56);
+    const pos = geo.attributes.position, n = prof.length;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), a = Math.atan2(z, x), f = 1 + .05 * Math.sin(a * 7 + y * 2.2) * ((y + .35) / 1.55) + .02 * Math.sin(a * 13 - y * 3);
+      pos.setX(i, x * f); pos.setZ(i, z * f);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.count * 3), 3));
+    geo.computeVertexNormals(); geo.userData.n = n;
+    this.paperGeo = geo;
+    this.paperMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .9, side: THREE.DoubleSide, bumpMap: paperBump, bumpScale: 1.4});
+    this.cone = new THREE.Mesh(geo, this.paperMat); this.cone.castShadow = true; this.cone.receiveShadow = true; this.scene.add(this.cone);
+    this.ribMat = new THREE.MeshPhysicalMaterial({color: 0xc2255c, roughness: .28, sheen: 1, sheenColor: new THREE.Color(1, .8, .85), sheenRoughness: .4});
+    const bow = this.bow = new THREE.Group(), ry = .3, rr = .05 + (ry + .35) * .3 + .01, M = this.ribMat;
+    const add = (g, x, y, z, rz, sx, sy, sz) => { const m = new THREE.Mesh(g, M); m.position.set(x, y, z); m.rotation.z = rz || 0; m.scale.set(sx || 1, sy || 1, sz || 1); m.castShadow = true; bow.add(m); };
+    const tor = new THREE.Mesh(new THREE.TorusGeometry(rr + .02, .04, 10, 56), M); tor.rotation.x = Math.PI / 2; tor.position.y = ry; tor.castShadow = true; bow.add(tor);
+    const ball = new THREE.SphereGeometry(1, 16, 12);
+    add(ball, 0, ry, rr + .07, 0, .07, .07, .07);
+    add(ball, -.15, ry, rr + .1, .45, .15, .06, .035); add(ball, .15, ry, rr + .1, -.45, .15, .06, .035);
+    add(ball, -.05, ry - .2, rr + .09, .15, .025, .13, .02); add(ball, .05, ry - .2, rr + .09, -.15, .025, .13, .02);
+    this.scene.add(bow);
+  }
+  paint(c0, c1) {
+    const prof_n = 8, g = this.paperGeo, col = g.attributes.color, pos = g.attributes.position, a = hx(c0), b = hx(c1), t = new THREE.Color();
+    const n = prof_n;
+    for (let i = 0; i < pos.count; i++) { const ring = i % n, inner = ring >= 4; t.copy(a).lerp(b, inner ? .5 : .1 + Math.max(0, pos.getY(i)) * .22); col.setXYZ(i, t.r, t.g, t.b); }
+    col.needsUpdate = true;
+  }
+  setStyle(wrap, ribbon) {
+    if (wrap) this.wrap = wrap; if (ribbon) this.ribbon = ribbon;
+    const w = WRAPS[this.wrap === 'Vase' ? 'Lilac' : this.wrap];
+    this.paint(w[0], w[1]); this.ribMat.color.set(RIBBONS[this.ribbon]);
+    if (this.wrap === 'Vase' && !this.vase && !this.vaseTried) {
+      this.vaseTried = true;
+      loadPH('ceramic_vase_02').then((o) => {
+        const bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3()), k = 1.45 / sz.y, g = new THREE.Group();
+        o.scale.setScalar(k); o.position.set(-(bb.min.x + sz.x / 2) * k, -bb.min.y * k - .35, -(bb.min.z + sz.z / 2) * k);
+        o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+        g.add(o); this.vase = g; this.scene.add(g); this.showStyle();
+      }).catch(() => {});
+    }
+    this.showStyle();
+  }
+  showStyle() {
+    const useVase = this.wrap === 'Vase' && !!this.vase;
+    this.cone.visible = !useVase; this.bow.visible = !useVase; if (this.vase) this.vase.visible = useVase;
+  }
+  place(type, slot) {
+    const T = TYPES[type], ga = 2.39996;
+    if (!T.green) { const r = .2 * Math.sqrt(slot + .35), an = slot * ga, y = 2.28 - .5 * r * r - T.drop; return [Math.cos(an) * r, y, Math.sin(an) * r]; }
+    const an2 = slot * ga + .6, r2 = .78 + (slot % 3) * .1, y2 = 1.35 + (slot % 2) * .18; return [Math.cos(an2) * r2, y2, Math.sin(an2) * r2];
+  }
+  slotFor(green) { const used = {}; this.items.forEach((it) => { if (it.green === green && !it.dead) used[it.slot] = 1; }); let s = 0; while (used[s]) s++; return s; }
+  buildItem(type, color, slot) {
+    const T = TYPES[type], H = this.place(type, slot), col = T.colors[color] || T.colors[Object.keys(T.colors)[0]];
+    const ctrl = [H[0] * .12, H[1] * .5, H[2] * .12], pts = [];
+    for (let i = 0; i <= 8; i++) { const t = i / 8, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t; pts.push([ctrl[0] * b + H[0] * c, ctrl[1] * b + H[1] * c, ctrl[2] * b + H[2] * c]); }
+    const grp = new THREE.Group();
+    const st = F.taperedTube(pts, T.green ? .026 : .03, T.green ? .018 : .02, 6);
+    const sm = new THREE.Mesh(st.geo, T.green ? F.stemMatDark : F.stemMat); sm.castShadow = true; grp.add(sm);
+    if (T.leaves) {
+      const lg = F.leavesAlong(st.curve, 2, .38, .58, () => F.leafGeo(), .9, slot * 1.7);
+      const lm = new THREE.Mesh(lg, F.leafMaterial()); lm.castShadow = true; grp.add(lm);
+    }
+    const d = new THREE.Vector3(H[0] - ctrl[0], H[1] - ctrl[1], H[2] - ctrl[2]).normalize();
+    const head = T.make(col[0], col[1]); head.position.set(H[0], H[1], H[2]);
+    head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); head.rotateY(slot * 2.1); head.scale.setScalar(T.sprig ? 1.35 : (T.long ? 1.2 : 1.35));
+    grp.add(head); return grp;
+  }
+  add(type, color, instant) {
+    const T = TYPES[type]; if (!T || this.items.length >= 30) return false;
+    const slot = this.slotFor(T.green), g = this.buildItem(type, color, slot); g.scale.setScalar(.001); this.scene.add(g);
+    this.items.push({type, color, green: T.green, slot, g, born: instant ? -9 : performance.now() / 1000, dead: 0});
+    if (instant) g.scale.setScalar(1); return true;
+  }
+  removeLast(type) { for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; if (it.type === type && !it.dead) { it.dead = performance.now() / 1000; return true; } } return false; }
+  count(type) { let n = 0; this.items.forEach((it) => { if (it.type === type && !it.dead) n++; }); return n; }
+  clear() { this.items.forEach((it) => { if (!it.dead) it.dead = performance.now() / 1000; }); }
+  total() { let s = 0, n = 0; this.items.forEach((it) => { if (!it.dead) { s += TYPES[it.type].price; n++; } }); return {stems: n, price: s + (n ? 8 : 0)}; }
+  frame() {
+    const now = performance.now() / 1000, back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    const live = [];
+    for (const it of this.items) {
+      let s = Math.min(1, (now - it.born) / .7); s = s <= 0 ? .001 : back(s);
+      if (it.dead) { const k = Math.min(1, (now - it.dead) / .35); s *= 1 - k; if (k >= 1) { this.scene.remove(it.g); it.g.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); continue; } }
+      live.push(it); it.g.scale.setScalar(Math.max(.001, s));
+    }
+    this.items = live;
+    const d = this.dist * this.k, c = this.cam, cp = Math.cos(this.pitch);
+    c.position.set(this.tgt.x + Math.sin(this.yaw) * cp * d, this.tgt.y + Math.sin(this.pitch) * d, this.tgt.z + Math.cos(this.yaw) * cp * d); c.lookAt(this.tgt);
+    this.r.render(this.scene, c);
+  }
+}
+window.Bouquet = Bouquet; window.BQ = {TYPES, ORDER, WRAPS, RIBBONS};
+
 (function(){
-'use strict';
-var G=GL,M=G.M,Geo=G.Geo,hx=G.hex,mixc=G.mixc;
-var STEM=hx('#3C7A4F');
-
-/* petal: base at origin, grows along +Y, curls toward +Z */
-function petal(L,W,curl,cup,c0,c1){
-  return G.grid(4,6,function(u,v){var s=(v-.5)*2,w=W*Math.sin(Math.PI*Math.pow(u,.7));
-    return [s*w,u*L,curl*u*u*L+cup*s*s*w*.7];},function(u){return mixc(c0,c1,u);});
-}
-function ring(g,n,L,W,tilt,curl,cup,r0,c0,c1,off){
-  for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(off||0);
-    g.add(petal(L,W,curl,cup,c0,c1),M.C(M.RY(a),M.T(0,0,r0),M.RX(tilt)));}
-}
-function rose(a,b){var c0=hx(a),c1=hx(b),g=new Geo();
-  g.add(G.sphere(.075,8,STEM),M.T(0,.0,0));
-  ring(g,5,.30,.13,.12,-.5,.5,.015,mixc(c0,[0,0,0],.15),c0,0);
-  ring(g,6,.36,.16,.42,-.25,.5,.03,c0,mixc(c0,c1,.4),.5);
-  ring(g,7,.40,.19,.80,.0,.4,.05,c0,mixc(c0,c1,.7),.2);
-  ring(g,8,.42,.21,1.15,.25,.3,.07,mixc(c0,c1,.2),c1,.4);
-  return g;}
-function tulip(a,b){var c0=hx(a),c1=hx(b),g=new Geo();
-  g.add(G.sphere(.05,8,STEM),M.T(0,.0,0));
-  ring(g,3,.62,.2,.2,-.12,.7,.02,c0,mixc(c0,c1,.8),0);
-  ring(g,3,.62,.2,.32,-.12,.7,.02,c0,c1,Math.PI/3);
-  return g;}
-function daisy(a,b){var c0=hx(a),c1=hx(b),g=new Geo();
-  g.add(G.sphere(.05,8,STEM),M.T(0,-.01,0));
-  ring(g,16,.34,.055,1.38,.1,0,.05,c0,c1,0);
-  ring(g,14,.30,.05,1.30,.1,0,.05,c0,c1,.2);
-  g.add(G.sphere(.1,10,hx('#E8B71F'),1,.55,1),M.T(0,.04,0));
-  return g;}
-function peony(a,b){var c0=hx(a),c1=hx(b),g=new Geo();
-  g.add(G.sphere(.09,8,STEM),M.T(0,.0,0));
-  var rings=[[5,.24,.12,.05,-.4],[6,.30,.16,.3,-.3],[7,.36,.2,.6,-.1],[8,.40,.23,.9,.1],[9,.42,.24,1.2,.2],[10,.42,.24,1.4,.25]];
-  rings.forEach(function(r,i){ring(g,r[0],r[1],r[2],r[3],r[4],.4,.03+i*.012,mixc(c0,[1,1,1],i*.03),mixc(c1,c0,.2*i/5),i*.4);});
-  return g;}
-function lav(a,b){var c0=hx(a),c1=hx(b),g=new Geo(),pts=[];
-  for(var i=0;i<=6;i++)pts.push([0,i*.11,0]);
-  g.add(G.tube(pts,function(){return .014;},5,hx('#5E8A57')));
-  for(var k=0;k<22;k++){var y=.22+k*.022,an=k*2.4;
-    g.add(G.sphere(.036,6,mixc(c0,c1,k/22)),M.T(Math.cos(an)*.038,y,Math.sin(an)*.038));}
-  g.add(G.sphere(.03,6,c1),M.T(0,.7,0));
-  return g;}
-function euc(a,b){var c0=hx(a),c1=hx(b),g=new Geo(),pts=[];
-  for(var i=0;i<=8;i++)pts.push([0,i*.1,Math.sin(i*.5)*.03]);
-  g.add(G.tube(pts,function(t){return .016*(1-t*.6);},5,hx('#5F8570')));
-  for(var k=0;k<11;k++){var y=.15+k*.075,an=k*2.5;
-    g.add(G.sphere(.1,8,mixc(c0,c1,(k%3)/3),1,.1,.8),M.C(M.T(0,y,0),M.RY(an),M.T(0,0,.1),M.RX(-.45)));}
-  g.add(G.sphere(.09,8,c1,1,.1,.8),M.C(M.T(0,.95,0),M.RX(-1.2)));
-  return g;}
-function fern(a,b){var c0=hx(a),c1=hx(b),g=new Geo();
-  for(var k=0;k<9;k++){var an=k*2.4,t=k/9;
-    g.add(petal(.55-.02*k,.1,.35,.2,c0,c1),M.C(M.RY(an),M.T(0,.08+t*.35,.0),M.RX(.5+t*.5)));}
-  g.add(petal(.6,.1,.0,.2,c0,c1),M.T(0,0,0));
-  return g;}
-
-var TYPES={
-  rose:{name:'Rose',price:5.5,green:false,drop:0,colors:{Red:['#A80F2C','#E04A5F'],Blush:['#E3909F','#F8D3DC'],Cream:['#E7CF98','#FFF3D6']},make:rose},
-  tulip:{name:'Tulip',price:3.5,green:false,drop:.1,colors:{Pink:['#D63A74','#F7A8C2'],Yellow:['#E0A81A','#F8DD7A'],Plum:['#5F2670','#A765B5']},make:tulip},
-  peony:{name:'Peony',price:7,green:false,drop:.05,colors:{Pink:['#E0709A','#F9C6D8'],Coral:['#EC7E60','#FAC2A8']},make:peony},
-  daisy:{name:'Daisy',price:2.5,green:false,drop:.15,colors:{White:['#ECECE6','#FFFFFF'],Peach:['#F2A57A','#FFD9BD']},make:daisy},
-  lav:{name:'Lavender',price:3,green:false,drop:.05,colors:{Purple:['#6F4BAA','#B79BE0']},make:lav},
-  euc:{name:'Eucalyptus',price:2.5,green:true,drop:0,colors:{Silver:['#7DA190','#B9D0C3']},make:euc},
-  fern:{name:'Ruscus',price:2,green:true,drop:0,colors:{Green:['#2D6A4A','#56A07A']},make:fern}
-};
-var ORDER=['rose','peony','tulip','daisy','lav','euc','fern'];
-var WRAPS={Kraft:['#C89F6B','#E8CFA6'],Lilac:['#9E86C9','#D9CCF0'],Ink:['#2B2540','#5A5178'],Blush:['#E8B7C4','#F9E2E8']};
-var RIBBONS={Pink:'#C2255C',Green:'#2F6B4F',Gold:'#D4A63C',White:'#F6F3F0'};
-
-function Bouquet(canvas,opt){
-  opt=opt||{};
-  var E=this.E=G.create(canvas,{auto:opt.auto===undefined?.3:opt.auto});
-  if(!E){this.fail=true;return;}
-  E.cam.dist=opt.dist||7.4;E.cam.target=[0,1.3,0];E.cam.pitch=.2;E.cam.fov=.62;
-  E.fit=1.0;
-  this.items=[];this.wrap='Lilac';this.ribbon='Pink';this.shadow=null;this.wrapMesh=null;this.bowMesh=null;
-  this.buildStatic();
-  var me=this;
-  E.onFrame=function(dt,t){me.frame(dt,t);};
-  this.frame(0,0);E.start();
-}
-Bouquet.prototype.buildStatic=function(){
-  var E=this.E,w=WRAPS[this.wrap],c0=hx(w[0]),c1=hx(w[1]);
-  var sh=G.lathe([[0,-.36],[1.15,-.36]],36,[.15,.1,.2]);this.shadow=E.mesh(sh);
-  var cone=G.lathe([[.05,-.35],[.3,.45],[.55,.95],[.74,1.18,1],[.7,1.19],[.52,.93],[.27,.44],[.03,-.33]],40,function(r,y,i){return mixc(c0,c1,i>=3?.55:.1+Math.max(0,y)*.2);});
-  this.wrapMesh=E.mesh(cone);
-  var rb=hx(RIBBONS[this.ribbon]),bow=new Geo();
-  var ry=.3,rr=.05+(ry+.35)*.3+.01;
-  bow.add(G.lathe([[rr+.03,ry-.07,1],[rr+.03,ry+.07,1],[rr,ry+.07]],40,rb));
-  bow.add(G.lathe([[rr+.03,ry-.07],[rr+.03,ry+.07]],40,rb));
-  bow.add(G.sphere(.07,8,rb),M.T(0,ry,rr+.07));
-  bow.add(G.sphere(.14,8,rb,1,.55,.45),M.C(M.T(-.14,ry,rr+.1),M.RZ(.5)));
-  bow.add(G.sphere(.14,8,rb,1,.55,.45),M.C(M.T(.14,ry,rr+.1),M.RZ(-.5)));
-  bow.add(G.sphere(.05,6,rb,.5,2.6,.5),M.C(M.T(-.05,ry-.2,rr+.09),M.RZ(.15)));
-  bow.add(G.sphere(.05,6,rb,.5,2.6,.5),M.C(M.T(.05,ry-.2,rr+.09),M.RZ(-.15)));
-  this.bowMesh=E.mesh(bow);
-};
-Bouquet.prototype.setStyle=function(wrap,ribbon){
-  if(wrap)this.wrap=wrap;if(ribbon)this.ribbon=ribbon;
-  var E=this.E,gl=E.gl;[this.wrapMesh,this.bowMesh,this.shadow].forEach(function(m){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);});
-  this.buildStatic();
-};
-Bouquet.prototype.slotFor=function(green){
-  var used={};this.items.forEach(function(it){if(it.green===green)used[it.slot]=1;});
-  var s=0;while(used[s])s++;return s;
-};
-Bouquet.prototype.place=function(type,slot){
-  var T=TYPES[type],g=T.green,ga=2.39996,H;
-  if(!g){var r=.2*Math.sqrt(slot+.35),an=slot*ga,y=2.28-.5*r*r-T.drop;H=[Math.cos(an)*r,y,Math.sin(an)*r];}
-  else{var an2=slot*ga+.6,r2=.78+(slot%3)*.1,y2=1.35+(slot%2)*.18;H=[Math.cos(an2)*r2,y2,Math.sin(an2)*r2];}
-  return H;
-};
-Bouquet.prototype.buildItem=function(type,color,slot){
-  var T=TYPES[type],H=this.place(type,slot),col=T.colors[color]||T.colors[Object.keys(T.colors)[0]];
-  var ctrl=[H[0]*.12,H[1]*.5,H[2]*.12],pts=[];
-  for(var i=0;i<=14;i++){var t=i/14,a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;
-    pts.push([ctrl[0]*b+H[0]*c,ctrl[1]*b+H[1]*c,ctrl[2]*b+H[2]*c]);}
-  var d=[H[0]-ctrl[0],H[1]-ctrl[1],H[2]-ctrl[2]],l=Math.hypot(d[0],d[1],d[2]);d=[d[0]/l,d[1]/l,d[2]/l];
-  var pitch=Math.acos(Math.max(-1,Math.min(1,d[1]))),az=Math.atan2(d[0],d[2]);
-  var geo=new Geo();
-  if(!T.green&&type!=='lav'||false)geo.add(G.tube(pts,function(t){return .03-.008*t;},6,STEM));
-  else geo.add(G.tube(pts,function(t){return .026-.008*t;},6,type==='lav'?hx('#5E8A57'):hx('#4F7A62')));
-  geo.add(T.make(col[0],col[1]),M.C(M.T(H[0],H[1],H[2]),M.RY(az),M.RX(pitch),M.S(1.35)));
-  return geo;
-};
-Bouquet.prototype.add=function(type,color,instant){
-  var T=TYPES[type];if(!T||this.items.length>=30)return false;
-  var slot=this.slotFor(T.green),geo=this.buildItem(type,color,slot);
-  this.items.push({type:type,color:color,green:T.green,slot:slot,mesh:this.E.mesh(geo),born:instant?-9:performance.now()/1000,dead:0});
-  return true;
-};
-Bouquet.prototype.removeLast=function(type){
-  for(var i=this.items.length-1;i>=0;i--){var it=this.items[i];if(it.type===type&&!it.dead){it.dead=performance.now()/1000;return true;}}
-  return false;
-};
-Bouquet.prototype.count=function(type){var n=0;this.items.forEach(function(it){if(it.type===type&&!it.dead)n++;});return n;};
-Bouquet.prototype.clear=function(){var me=this;this.items.forEach(function(it){if(!it.dead)it.dead=performance.now()/1000;});};
-Bouquet.prototype.total=function(){var s=0,n=0;this.items.forEach(function(it){if(!it.dead){s+=TYPES[it.type].price;n++;}});return {stems:n,price:s+(n?8:0)};};
-Bouquet.prototype.frame=function(dt,t){
-  var E=this.E,gl=E.gl,now=performance.now()/1000;
-  E.begin();
-  E.draw(this.shadow,M.id(),{alpha:.18,flat:true,spec:0});
-  var back=function(x){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
-  var live=[];
-  for(var i=0;i<this.items.length;i++){var it=this.items[i];
-    var s=Math.min(1,(now-it.born)/.7);s=s<=0?0:back(s);
-    if(it.dead){var k=Math.min(1,(now-it.dead)/.35);s*=1-k;if(k>=1){gl.deleteBuffer(it.mesh.vb);gl.deleteBuffer(it.mesh.ib);continue;}}
-    live.push(it);
-    if(s>.001)E.draw(it.mesh,M.S(s,s,s));}
-  this.items=live;
-  E.draw(this.wrapMesh,M.id(),{spec:.08});
-  E.draw(this.bowMesh,M.id(),{spec:.3});
-};
-window.Bouquet=Bouquet;window.BQ={TYPES:TYPES,ORDER:ORDER,WRAPS:WRAPS,RIBBONS:RIBBONS};
-
 /* ------- page wiring ------- */
 function seed(b){
   [['peony','Pink'],['peony','Pink'],['rose','Blush'],['rose','Blush'],['rose','Cream'],['tulip','Pink'],['tulip','Pink'],['tulip','Plum'],
    ['daisy','White'],['daisy','White'],['lav','Purple'],['lav','Purple'],['euc','Silver'],['euc','Silver'],['euc','Silver'],['fern','Green'],['fern','Green']]
    .forEach(function(p){b.add(p[0],p[1],true);});
 }
-var hero=document.getElementById('heroCanvas');
-if(hero){var hb=new Bouquet(hero,{dist:7.4,auto:.28});if(!hb.fail){seed(hb);window.__hero=hb;}else hero.hidden=true;}
+const hero=document.getElementById('heroCanvas');
+if(hero){const hb=new Bouquet(hero,{dist:7.4,auto:.28});if(!hb.fail){seed(hb);window.__hero=hb;}else hero.hidden=true;}
 
-var cv=document.getElementById('buildCanvas');
+const cv=document.getElementById('buildCanvas');
 if(!cv)return;
-var B=new Bouquet(cv,{dist:7.4,auto:.2});
+const B=new Bouquet(cv,{dist:7.4,auto:.2});
 if(B.fail){document.getElementById('nogl').hidden=false;cv.hidden=true;return;}
 window.__bq=B;
 var sel={};var rows=document.getElementById('rows');
@@ -212,4 +235,5 @@ sync();
 var f=document.getElementById('f');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
   location.href='mailto:hello@marlowebloom.example?subject='+encodeURIComponent('Flower enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('msg')||''));});
+
 })();
