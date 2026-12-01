@@ -20,6 +20,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `norquist-vale/` izmišljeni komercijalni izvođač, Columbus OH (EN, noindex)
 
 - `marlowe-bloom/` izmišljena cvećara, Savannah GA, 3D sastavljanje bukieta (EN, noindex)
+- `halden-hair-lab/` izmišljen frizerski salon, Portland OR, kviz o kosi koji predlaže tretman i zakazivanje (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.
