@@ -66,3 +66,6 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+Makeover run 2026-12-01: search.py "moving company damage claim insurance licence trust ticket" --domain ux
+Result: one accessibility guideline about status announcements for live badges. Not relevant to a trust section, no applicable rule found. The trust block is therefore decided by rule 43 and the existing waybill look.

@@ -4,3 +4,7 @@
 3. ROI Pricing Calculator (55%) https://21st.dev/@diarmuradi/components/pricing-12
 4. Container Loader (54%) https://21st.dev/@aashirzayd/components/container-loader
 Metadata only, component code was not retrieved.
+
+Makeover run 2026-12-01, query: receipt ticket card with line items and signature
+1 Ticket Confirmation Card 63% | 2 Local Search Ticket 60% | 3 Admit One Ticket 59% | 4 Thermal Printer 58% | 5 Ticket Card 57% | 6 Kokonut UI Receipt Printer 57%
+Takeaway: event ticket and receipt printer widgets. Idea kept, code not copied: the move-day ticket the customer signs, drawn by hand as a kraft paper card with line items.

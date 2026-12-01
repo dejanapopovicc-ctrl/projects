@@ -35,3 +35,6 @@ Palette hue (kraft and red against mustard, teal, lemon); fonts Barlow plus Sour
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover 2026-12-01 (rule 43)
+Visitor question added: will they break my things and what happens if they do. Before this the page proved price (hours and rate on the ticket) but not licence, insurance or a damage process. The "What you can count on" band now carries a named owner, Missouri registered and insured line with cargo cover, a damage rule (written on the ticket before the crew leaves, a manager answers the same day), and a sample move-day ticket card in the waybill style showing rate, minimum, mileage, the total and the signature line. 21st and ui-ux-pro-max were run again, see the evidence files. Differs from other trust blocks of this week by being a signed ticket, not a gauge, a list pair or an estimate card.

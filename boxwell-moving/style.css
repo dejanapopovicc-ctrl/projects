@@ -111,3 +111,8 @@ summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:28px;c
 .bigcall{display:flex;flex-direction:column;background:var(--rd);color:#fff;text-decoration:none;font:800 1.9rem/1.1 Barlow,sans-serif;padding:.9rem 1.4rem;border-radius:6px}.bigcall span{font:500 .88rem Barlow,sans-serif;margin-bottom:.25rem}@media (max-width:430px){.bigcall{font-size:1.5rem}}
 .btn{white-space:nowrap}.hbtn .bigcall,.hbtn .btn{flex:0 0 auto}
 .hbtn{align-items:center}
+.why .own{font-size:19px;margin:0 0 16px;color:#fff}
+.tk{margin:0 0 28px;background:var(--cr);color:var(--ink);border:2px dashed var(--kd);padding:20px;font-family:ui-monospace,Menlo,Consolas,monospace;min-width:0}
+.tk figcaption{font:800 14px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--kd);margin-bottom:8px}
+.tk dl{margin:0}.tk dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--kr);font-size:15px}.tk dt,.tk dd{margin:0;min-width:0}.tk dd{white-space:nowrap}.tk .tt{font-weight:800;border-bottom:3px double var(--ink);font-size:17px}
+.why .tk p{margin:10px 0 0;color:var(--mut);font-size:14px}
