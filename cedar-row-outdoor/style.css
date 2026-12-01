@@ -191,3 +191,13 @@ input[type=range]{display:block;width:100%;margin-top:10px;accent-color:var(--ce
  .slab{padding:26px 18px 30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.bd-t p{max-width:58ch}
+.pay{list-style:none;margin:0;padding:0;counter-reset:pay;background:var(--card);border:2px solid var(--blue);padding:8px 24px}
+.pay li{counter-increment:pay;padding:18px 0 18px 48px;border-top:1px dashed var(--joint);position:relative}
+.pay li:first-child{border-top:0}
+.pay li:before{content:counter(pay);position:absolute;left:0;top:18px;width:32px;height:32px;background:var(--cedar);color:#fff;font:700 16px/32px var(--h);text-align:center}
+.pay b{display:block;font:700 17px/1.3 var(--h);color:var(--blue)}
+.pay span{display:block;margin-top:4px;font:400 16px/1.5 var(--b)}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr);gap:24px}}

@@ -31,3 +31,6 @@ Palette (bluestone, paper stone and cedar against plum, road-sign green and turf
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover note
+Visitor worry: a large bill and a torn-up yard. Added #builder: Mateo Reyes named, Idaho Contractors Board registration and insurance (no invented numbers), Idaho 811 locate, 5-year base warranty, three-payment ladder matching the FAQ. Hero already starts For Boise homeowners.

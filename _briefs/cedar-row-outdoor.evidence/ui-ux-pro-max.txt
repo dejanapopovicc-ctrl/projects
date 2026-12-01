@@ -63,3 +63,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: patio hardscape contractor trust large project payment schedule
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Cedar Row Outdoor Living - RECOMMENDED DESIGN SYSTEM                           ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Trust & Authority + Conversion                                                   │
+│     Conversion: Security badges. Case studies. Transparent pricing. Low-friction form.  │
+│     Provide pause/stop and stop the logo carousel on focus, hover, and reduced motion.  │
+│     Previous/next controls provide
+Takeaway: palette stays hand-chosen slate blue and cedar; the contractor guideline points to proof of process, so the payment schedule is tied to what the homeowner receives.

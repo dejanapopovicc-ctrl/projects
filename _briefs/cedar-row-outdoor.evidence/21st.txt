@@ -5,3 +5,6 @@
 4. Usage Slider Pricing Comparison Table (55%) https://21st.dev/@dhxwhy/components/usage-slider-pricing-table
 5. PricingSlider Loops (54%) https://21st.dev/@radu/components/pricing-slider-loops
 Metadata only, component code was not retrieved.
+
+## Makeover run (rule 43)
+Query: payment milestones numbered steps card project stages. Results: ProjectProgressCard, Steps, Step Card, Task Progress Card, Card, Bento Card Payment. Takeaway: progress cards show status; here each payment is paired with what the buyer receives or checks, a hand-built numbered ladder.
