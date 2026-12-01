@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Tally Barber Club","telephone":"+1-312-555-0193","address":{"@type":"PostalAddress","streetAddress":"2711 N Milwaukee Ave","addressLocality":"Chicago","addressRegion":"IL"}}</script>
 </head>
 <body>
@@ -17,18 +17,35 @@
 <p class="demo">Demo concept. The shop, barbers and prices are fictional. Photographs are stock images.</p>
 <header class="bar">
   <a class="logo" href="#top" aria-label="Tally Barber Club, home"><b>TALLY</b><span>Barber Club</span></a>
-  <nav aria-label="Main"><a href="#book">Book</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Custom</a><a href="#find">Find us</a></nav>
+  <nav aria-label="Main"><a href="#barbers">Barbers</a><a href="#book">Book</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Custom</a><a href="#find">Find us</a></nav>
   <a class="call" href="tel:+13125550193">312 555 0193</a>
 </header>
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-l">
-    <h1>Fades by appointment.<br>Walk-ins until six.</h1>
-    <p>Three barbers, six chairs, no hard sell. Pick who cuts, choose what you need, and see which times are really free.</p>
+    <h1>Chicago barbers.<br>Fades by appointment, walk-ins until six.</h1>
+    <p>For Logan Square and the rest of Chicago. Three licensed barbers, six chairs, no hard sell. Pick who cuts, choose what you need, and see which times are really free.</p>
     <div class="wait" id="wait" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="wait-t">Checking the chairs</span></div>
     <a class="btn" href="#book">Book a chair</a>
   </div>
   <div class="hero-r"><img fetchpriority="high" src="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?w=1000&q=75&fm=jpg&auto=format" alt="Barber trimming the side of a client's head with clippers, steam rising"></div>
+</section>
+
+<section class="who" id="barbers" aria-labelledby="wh">
+  <div class="wrap">
+    <h2 id="wh">Know who cuts before you book</h2>
+    <ul class="bcs">
+      <li><b>Marcus</b><em>14 years, Illinois licensed barber</em><span>Skin fades and tapers. Books out two weeks on Saturdays.</span></li>
+      <li><b>Dee</b><em>11 years, Illinois licensed barber</em><span>Colour and grey blends. Will tell you if a shade will not work on your hair.</span></li>
+      <li><b>Tomasz</b><em>9 years, Illinois licensed barber</em><span>Beards and hot towel shaves with a straight razor.</span></li>
+    </ul>
+    <ul class="prm">
+      <li><b>Clean tools</b><span>Combs and clippers are disinfected between every client.</span></li>
+      <li><b>In the chair on time</b><span>Seated within 10 minutes of your booked time, or your line up is free.</span></li>
+      <li><b>A 7-day fix</b><span>If a fade is not right, come back within 7 days and we adjust it at no charge.</span></li>
+      <li><b>Price you saw</b><span>The total in the builder below is what you pay, before tip.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="book" id="book" aria-labelledby="bh">
@@ -56,6 +73,7 @@
         <form id="bf" novalidate>
           <label>Name<input name="name" autocomplete="name" required></label>
           <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Note for the barber<textarea name="note" rows="2"></textarea></label>
           <p class="err" id="err" role="alert"></p>
           <button class="btn" type="submit">Request this chair</button>
         </form>
@@ -110,6 +128,6 @@
 </section>
 </main>
 <footer class="foot"><span>&copy; 2026 Tally Barber Club</span><span>Demo concept, fictional business</span></footer>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

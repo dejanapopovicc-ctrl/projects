@@ -31,29 +31,29 @@
     if(!S.sv.length){$('sum-t').textContent='Pick a service';$('sum-m').textContent='';return}
     $('sum-t').textContent='$'+money();
     $('sum-m').textContent=S.sv.map(function(i){return find(SV,i).n}).join(' + ')+', about '+need()+' min with '+find(BARBERS,S.b).n;
+    var nt=document.querySelector('#bf textarea[name=note]');
+    if(nt&&!nt.dataset.dirty)nt.value='I would like: '+S.sv.map(function(i){return find(SV,i).n}).join(' + ')+' with '+find(BARBERS,S.b).n+'.';
   }
   function drawWeek(){
-    var m=need(),slots=Math.max(1,Math.ceil(m/30)),b=S.b,html='';
-    days().forEach(function(d,di){
-      var hr=hours(d),open=[];
-      for(var t=hr[0];t+slots*.5<=hr[1];t+=.5){
-        var ok=true;for(var k=0;k<slots;k++){if(taken(b,d,t+k*.5)){ok=false;break}}
-        open.push([t,ok]);
-      }
-      html+='<div class="dc"><p class="dh">'+d.toLocaleDateString('en-US',{weekday:'short'})+'<span>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</span></p><div class="dsl">';
-      open.forEach(function(o){
-        var key=d.toDateString()+'|'+o[0], on=S.pick===key;
-        html+= o[1]?'<button type="button" class="t" data-k="'+key+'" aria-pressed="'+on+'">'+fmtH(o[0])+'</button>':'<span class="t x" aria-label="'+fmtH(o[0])+' taken">'+fmtH(o[0])+'</span>';
-      });
-      html+='</div></div>';
+    var m=need(),slots=Math.max(1,Math.ceil(m/30)),b=S.b,ds=days(),tabs='',html='';
+    if(S.day==null||S.day>=ds.length)S.day=0;
+    ds.forEach(function(d,di){
+      tabs+='<button type="button" class="dtab" data-di="'+di+'" aria-pressed="'+(di===S.day)+'">'+d.toLocaleDateString('en-US',{weekday:'short'})+'<span>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</span></button>';
     });
-    $('wk').innerHTML=html;
+    var d=ds[S.day],hr=hours(d);
+    for(var t=hr[0];t+slots*.5<=hr[1];t+=.5){
+      var ok=true;for(var k=0;k<slots;k++){if(taken(b,d,t+k*.5)){ok=false;break}}
+      var key=d.toDateString()+'|'+t,on=S.pick===key;
+      html+= ok?'<button type="button" class="t" data-k="'+key+'" aria-pressed="'+on+'">'+fmtH(t)+'</button>':'<span class="t x" aria-label="'+fmtH(t)+' taken">'+fmtH(t)+'</span>';
+    }
+    $('wk').innerHTML='<div class="dtabs" role="group" aria-label="Day">'+tabs+'</div><div class="dsl">'+html+'</div>';
   }
   function all(){drawBarbers();drawServices();drawSummary();drawWeek()}
   document.addEventListener('click',function(e){
     var t=e.target.closest('button');if(!t)return;
     if(t.classList.contains('bb')){S.b=t.dataset.b;var b=find(BARBERS,S.b);S.sv=S.sv.filter(function(i){return b.sk.indexOf(i)>-1});if(!S.sv.length)S.sv=['cut'];S.pick=null;all();}
     else if(t.classList.contains('sb')){var i=S.sv.indexOf(t.dataset.s);if(i>-1)S.sv.splice(i,1);else S.sv.push(t.dataset.s);S.pick=null;drawServices();drawSummary();drawWeek();}
+    else if(t.classList.contains('dtab')){S.day=+t.dataset.di;drawWeek();}
     else if(t.classList.contains('t')){S.pick=t.dataset.k;document.querySelectorAll('.t[aria-pressed]').forEach(function(x){x.setAttribute('aria-pressed',x===t)});}
   });
   $('bf').addEventListener('submit',function(e){
@@ -63,7 +63,7 @@
     if(!d.get('name')||!d.get('phone')){er.textContent='Add your name and phone.';return}
     er.textContent='';
     var p=S.pick.split('|'),dt=new Date(p[0]),b=find(BARBERS,S.b);
-    var body=['Chair request','','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Barber: '+b.n,'When: '+dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', '+fmtH(+p[1]),'Services: '+S.sv.map(function(i){return find(SV,i).n}).join(', '),'Total: $'+money()+', about '+need()+' min'].join('\n');
+    var body=['Chair request','','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Barber: '+b.n,'When: '+dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+', '+fmtH(+p[1]),'Services: '+S.sv.map(function(i){return find(SV,i).n}).join(', '),'Total: $'+money()+', about '+need()+' min','','Note: '+(d.get('note')||'-')].join('\n');
     location.href='mailto:chairs@tallybarberclub.example?subject='+encodeURIComponent('Chair request '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+fmtH(+p[1]))+'&body='+encodeURIComponent(body);
   });
   // prices table
@@ -80,5 +80,6 @@
     tx.textContent='Walk-in wait right now: about '+mins+' min';
   }
   wait();setInterval(wait,60000);
+  var nt0=document.querySelector('#bf textarea[name=note]');if(nt0)nt0.addEventListener('input',function(){nt0.dataset.dirty='1';});
   all();
 })();
