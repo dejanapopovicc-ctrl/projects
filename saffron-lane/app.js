@@ -34,11 +34,17 @@ function candle(c){var g=new Geo(),col=hx(c);
   for(var i=0;i<4;i++)g.add(G.lathe([[.0345,i*.1],[.0345,i*.1+.04]],10,hx('#FFFFFF')));
   g.add(G.sphere(.03,6,hx('#3A2A20'),.4,1.4,.4),M.T(0,.43,0));
   g.add(G.sphere(.045,8,hx('#FFB52E'),.85,2.0,.85),M.T(0,.52,0));g.add(G.sphere(.025,6,hx('#FFF0A0'),.8,1.8,.8),M.T(0,.51,0));return g;}
-function bloom(c){var g=new Geo(),col=hx(c);
-  for(var i=0;i<6;i++)g.add(G.sphere(.075,8,mixc(col,[1,1,1],.15),1,.25,1.5),M.C(M.RY(i*1.047),M.T(.075,i%2*.012,0)));
-  for(var i2=0;i2<5;i2++)g.add(G.sphere(.06,8,col,1,.28,1.4),M.C(M.RY(i2*1.2566+.4),M.T(.05,.02,0)));
-  g.add(G.sphere(.045,8,hx('#F2B31C'),1,.8,1),M.T(0,.03,0));return g;}
-function leaf(){return G.sphere(.06,8,hx('#4B8F58'),1.9,.2,.8);}
+function bloom(c){var g=new Geo(),col=hx(c),N=16;
+  for(var k=0;k<N;k++){var t=k/(N-1),rk=.06*(1-t)+.006,h=.06+.05*t,w=.135-.07*t,lean=.5*Math.pow(1-t,1.3)-.16,bul=.024+.012*(1-t),fl=.02*(1-t),th=k*2.4,y0=.004+.014*t;
+    g.add(G.grid(9,6,function(u,v){var e=2*u-1,x=bul*v*(1-e*e)+fl*v*v*v,y=v*h-.006*e*e*v,z=e*.5*w*(1-.25*v);return [x,y,z];},
+      function(u,v){var e=2*u-1,hi=Math.pow(Math.abs(e),3)*.12*v;return mixc(mixc(col,[0,0,0],.07*(1-v)),[1,1,1],Math.min(.35,.06+.18*v*v+hi));}),
+      M.C(M.RY(th),M.T(rk,y0,0),M.RZ(-lean)));}
+  g.add(G.sphere(.032,8,mixc(col,[1,1,1],.08),1,1.1,1),M.T(0,.045,0));g.add(G.sphere(.075,10,mixc(col,[0,0,0],.08),1,.45,1),M.T(0,.02,0));
+  return g;}
+function leaf(){var g=new Geo(),gc=hx('#4B8F58');
+  g.add(G.grid(8,8,function(u,v){var e=2*u-1,wd=.5*.11*Math.pow(Math.sin(Math.PI*Math.min(1,v*.97+.015)),.75),x=v*.24,y=.045*Math.sin(v*2.1)-.012*e*e*(0.4+v)-.035*v*v,z=e*wd;return [x,y,z];},
+    function(u,v){var e=Math.abs(2*u-1),rib=Math.max(0,1-e*8)*.25;return mixc(mixc(gc,[0,0,0],.15*(1-v)),[1,1,1],rib+.1*v);}));
+  return g;}
 function rosette(c){var g=new Geo(),col=hx(c);
   for(var i=0;i<4;i++)g.add(G.sphere(.13-.028*i,10,mixc(col,[1,1,1],.1*i),1,.5,1),M.C(M.T(0,.04+.065*i,0),M.RY(i*.8)));
   return g;}
@@ -200,9 +206,10 @@ Cake.prototype.build=function(){
     cg.add(candle('#B3174F'),M.T(0,yt,0));
   }else if(tp==='Flowers'&&!(this.E.three&&AS.rose)){
     var fcs=['#FFFFFF','#F7B8CF','#E9D3FF'];
-    ring(9,Rt-.22,function(j,an,r){put2(bloom(fcs[j%3]),an,r,.01,M.RY(j));});
+    ring(8,Rt-.3,function(j,an,r){put2(bloom(fcs[j%3]),an,r,.0,M.C(M.RY(j*1.9),M.S(.85+.25*hash(j,3))));});
+    ring(16,Rt-.1,function(j,an,r){put2(G.sphere(.022,6,hx('#FFFFFF')),an,r,.02+.02*hash(j,6));});
     ring(9,Rt-.22,function(j,an,r){put2(leaf(),an+.2,r+.02,.0,M.RY(-an));});
-    cg.add(bloom('#FFFFFF'),M.C(M.T(0,yt+.01,0),M.S(1.4)));cg.add(bloom('#F7B8CF'),M.T(.2,yt+.01,.12));cg.add(bloom('#E9D3FF'),M.T(-.18,yt+.01,.1));
+    cg.add(bloom('#F7B8CF'),M.C(M.T(0,yt,0),M.S(1.55)));cg.add(bloom('#FFFFFF'),M.C(M.T(.3,yt,.14),M.RY(1),M.S(1.05)));cg.add(bloom('#E9D3FF'),M.C(M.T(-.27,yt,.12),M.RY(2),M.S(1.0)));cg.add(bloom('#FFF3E6'),M.C(M.T(.02,yt,-.3),M.RY(3),M.S(.9)));
   }
   this.makeProps();
   this.tm=geos.map(function(row){return row.map(function(g){return E.mesh(g);});});
