@@ -105,3 +105,8 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px}
   .hero{padding-top:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;display:grid;place-items:center;background:#4F6B4A;color:#fff;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none}
+.fab:hover{filter:brightness(.88)}
+.fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #101820}
+.foot{padding-bottom:88px}
