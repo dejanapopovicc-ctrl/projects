@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenway Commercial Cleaning | Office cleaning in Raleigh, NC</title>
+<meta name="description" content="Greenway Commercial Cleaning serves offices, clinics and shops in Raleigh. Set your space and how often you want us, and see the monthly cost, the crew and which night each task is done.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Greenway Commercial Cleaning","telephone":"+1-919-555-0119","address":{"@type":"PostalAddress","streetAddress":"610 W Hargett St","addressLocality":"Raleigh","addressRegion":"NC"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Greenway Commercial Cleaning, home"><svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><path d="M3 24 15 4l12 20z" fill="#F26B21"/><path d="M9 24l6-10 6 10z" fill="#0B3D3A"/></svg>Greenway<small>Commercial Cleaning</small></a>
+  <nav aria-label="Main"><a href="#plan">Plan and cost</a><a href="#prices">Prices</a><a href="#work">Spaces</a><a href="#custom">Special jobs</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+19195550119">919 555 0119</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-t">
+    <h1>Your office, cleaned every night. Priced before you call.</h1>
+    <p>Set the size of your space and how often we come. See the monthly cost and which night each job gets done.</p>
+    <a class="btn" href="#plan">Build my plan</a>
+  </div>
+  <div class="hero-i">
+    <img fetchpriority="high" src="https://unsplash.com/photos/CVcIMnH_7so/download?force=true&w=900" alt="Cleaner in yellow gloves vacuuming the carpet of a glass-walled office">
+    <img src="https://unsplash.com/photos/mg29fmIYng0/download?force=true&w=600" alt="Person cleaning a shop door window with a squeegee">
+  </div>
+</section>
+<div class="facts" role="list"><span role="listitem">Evening crews, 6 pm to midnight</span><span role="listitem">Supplies and equipment included</span><span role="listitem">One written scope, one monthly price</span></div>
+
+<section class="pl" id="plan" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph">Build your cleaning plan</h2>
+    <div class="pg">
+      <form class="ctl" id="ctl" onsubmit="return false">
+        <label>Space size <output id="o-sq">8,000 sq ft</output><input type="range" id="sq" min="1000" max="50000" step="500" value="8000"></label>
+        <div class="two">
+          <label>Restrooms<select id="rr"></select></label>
+          <label>Floors<select id="fl"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        </div>
+        <fieldset class="ch"><legend>Type of space</legend>
+          <label><input type="radio" name="ty" value="1" checked><span>Office</span></label>
+          <label><input type="radio" name="ty" value="1.6"><span>Clinic</span></label>
+          <label><input type="radio" name="ty" value="0.9"><span>Shop</span></label>
+          <label><input type="radio" name="ty" value="1.4"><span>Gym or studio</span></label>
+        </fieldset>
+        <fieldset class="ch"><legend>Visits per week</legend>
+          <label><input type="radio" name="vw" value="1"><span>1</span></label><label><input type="radio" name="vw" value="2"><span>2</span></label><label><input type="radio" name="vw" value="3" checked><span>3</span></label><label><input type="radio" name="vw" value="4"><span>4</span></label><label><input type="radio" name="vw" value="5"><span>5</span></label><label><input type="radio" name="vw" value="6"><span>6</span></label><label><input type="radio" name="vw" value="7"><span>7</span></label>
+        </fieldset>
+        <fieldset class="ch"><legend>Extras</legend>
+          <label><input type="checkbox" class="ex" value="w"><span>Inside windows, monthly</span></label>
+          <label><input type="checkbox" class="ex" value="c"><span>Carpet extraction, quarterly</span></label>
+          <label><input type="checkbox" class="ex" value="s"><span>Strip and wax floors, twice a year</span></label>
+          <label><input type="checkbox" class="ex" value="p"><span>Restroom paper and soap supplied</span></label>
+        </fieldset>
+      </form>
+      <article class="out" id="out" aria-live="polite"></article>
+    </div>
+    <div class="mx" id="mx"></div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Ask for a walk-through</h2>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label class="wide">Company and address<input name="addr" autocomplete="organization"></label>
+      <label class="wide">What you want<textarea name="note" rows="5"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn dk" type="submit">Request a walk-through</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, supplies and equipment included</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>Spaces we clean</h2>
+  <div class="alt">
+    <article><img loading="lazy" src="https://unsplash.com/photos/PkFdlMAl85Q/download?force=true&w=900" alt="Glass lobby doors with a yellow mop bucket and a wet floor sign"><div><h3>Lobbies and entrances</h3><p>Glass, hard floors and mats done last, so the morning starts clean.</p></div></article>
+    <article><img loading="lazy" src="https://unsplash.com/photos/TpNA_02AzXY/download?force=true&w=900" alt="Cleaner in blue coveralls mopping a white corridor floor"><div><h3>Clinics and corridors</h3><p>Colour-coded cloths and a disinfecting round on every touch point.</p></div></article>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>One-off and after-build cleans</h2>
+    <p>A new fit-out, a flood clean-up, a move between offices or a deep clean before an inspection. Send photos and a date, and we reply with a crew size and a fixed price.</p>
+    <a class="btn dk" href="mailto:bids@greenwaycleaning.example?subject=One-off%20clean">Send photos and a date</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send the details</b><span>Size, access times and photos.</span></li>
+    <li><b>We walk the space</b><span>Free for any job over four hours.</span></li>
+    <li><b>You get a fixed bid</b><span>With crew, hours and a finish time.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Contact</h2>
+      <p class="big"><a href="tel:+19195550119">919 555 0119</a></p>
+      <p>610 W Hargett St, Raleigh, NC 27603<br>bids@greenwaycleaning.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Office</dt><dd>Mon to Fri, 8 am to 5 pm</dd></div>
+      <div><dt>Crews</dt><dd>Every evening</dd></div>
+      <div><dt>Problem with a clean</dt><dd>Call, we return the same night</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Greenway Commercial Cleaning</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
