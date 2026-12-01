@@ -91,7 +91,7 @@ function Cake(canvas,opt){
   if(!E){this.fail=true;return;}
   E.cam.dist=opt.dist||8.4;E.cam.target=[0,opt.ty===undefined?.7:opt.ty,0];E.cam.pitch=.3;E.cam.fov=.62;
   E.fit=.8;
-  this.cfg={tiers:3,flavor:'Vanilla',frost:'Ivory',topper:'Berries',drip:true};
+  this.cfg={tiers:3,layers:[{flavor:'Vanilla',frost:'Ivory'},{flavor:'Vanilla',frost:'Ivory'},{flavor:'Vanilla',frost:'Ivory'}],topper:'Berries',drip:true};
   this.precut=!!opt.precut;this.tm=[];this.center=null;this.slices={};this.removed=0;this.born=performance.now()/1000;
   var me=this;
   this.pshadow=E.mesh(G.lathe([[0,-.6],[1.05,-.6]],28,[.12,.04,.08]));
@@ -109,14 +109,14 @@ function Cake(canvas,opt){
 Cake.prototype.free=function(){var gl=this.E.gl,fr=function(m){if(m){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}};
   this.tm.forEach(function(r){r.forEach(fr);});fr(this.center);this.tm=[];this.center=null;};
 Cake.prototype.build=function(){
-  var c=this.cfg,E=this.E,dims=TIERS[c.tiers],fl=FLAV[c.flavor],fc=hx(FROST[c.frost]),gz=hx(GLAZE[c.frost]);
+  var c=this.cfg,E=this.E,dims=TIERS[c.tiers],LY=function(i){return c.layers[i]||c.layers[0];};
   this.free();
   var y=0,tiers=[];
   dims.forEach(function(d){tiers.push({R:d[0],H:d[1],y0:y});y+=d[1];});
   var topT=tiers[tiers.length-1],yt=topT.y0+topT.H,Rt=topT.R;
   var ns=tiers.map(function(t){return Math.round(t.R*7.5);}),geos=tiers.map(function(t,i){var a=[];for(var k=0;k<ns[i];k++)a.push(new Geo());return a;});
-  var light=mixc(fc,[1,1,1],.25);
   tiers.forEach(function(t,i){
+    var fl=FLAV[LY(i).flavor],fc=hx(FROST[LY(i).frost]),gz=hx(GLAZE[LY(i).frost]),light=mixc(fc,[1,1,1],.25);
     var topc=c.drip?gz:mixc(fc,[1,1,1],.3),nextR=tiers[i+1]?tiers[i+1].R:0;
     for(var k=0;k<ns[i];k++)geos[i][k].add(sectorGeo(t.R,t.y0,t.H,k,fc,topc,hx(fl[0]),hx(fl[1]),nextR,i,ns[i]));
     var put=function(arr,sec){arr.forEach(function(b){geos[i][sectorOf(b.an,ns[i])].add(beadGeo(b.c),b.m);});};
@@ -133,7 +133,7 @@ Cake.prototype.build=function(){
   var cg=new Geo(),topGeo=geos[geos.length-1];
   var put2=function(g,ang,r,pos,m){var gx=Math.cos(ang)*r,gz2=Math.sin(ang)*r;topGeo[sectorOf(ang,ns[ns.length-1])].add(g,M.C(M.T(gx,yt+(pos||0),gz2),m||M.id()));};
   var ring=function(n,r,fn){for(var j=0;j<n;j++){var an=j*2*PI/n+.2;fn(j,an,r);}};
-  var tp=c.topper,cr=FROST[c.frost];
+  var tp=c.topper,cr=FROST[LY(tiers.length-1).frost];
   if(tp==='Berries'){
     ring(9,Rt-.2,function(j,an,r){put2(j%2?berry():strawberry(),an,r,j%2?.06:.1,j%2?M.RY(j):M.C(M.RY(j*1.7),M.RZ(1.25+.25*hash(j,4)),M.T(-.1,-.02,0),M.S(.75+.2*hash(j,5))));});
     cg.add(rosette(cr),M.T(0,yt,0));
@@ -225,34 +225,39 @@ if(!cv)return;
 var C=new Cake(cv,{dist:8.6,auto:.2,precut:true});
 if(C.fail){document.getElementById('nogl').hidden=false;cv.hidden=true;return;}
 window.__cfg=C;
+var SEL=0;
 function chips(id,map,key,fmt){
   var box=document.getElementById(id);
   Object.keys(map).forEach(function(n){
     var b=document.createElement('button');b.type='button';b.className='sw';b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.title=n;b.dataset.v=n;
     b.style.setProperty('--c',fmt(map[n]));
-    b.addEventListener('click',function(){C.cfg[key]=n;C.build();sync();});box.appendChild(b);});
+    b.addEventListener('click',function(){C.cfg.layers[SEL][key]=n;C.build();sync();});box.appendChild(b);});
 }
 chips('flav',FLAV,'flavor',function(v){return v[0];});
 chips('frost',FROST,'frost',function(v){return v;});
-function tierBtns(){document.querySelectorAll('#tiers button').forEach(function(b){b.addEventListener('click',function(){C.cfg.tiers=+b.dataset.v;C.build();sync();});});}
+function tierBtns(){document.querySelectorAll('#tiers button').forEach(function(b){b.addEventListener('click',function(){C.cfg.tiers=+b.dataset.v;SEL=Math.min(SEL,C.cfg.tiers-1);C.build();sync();});});}
 function topBtns(){var box=document.getElementById('topper');TOP.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('role','radio');b.textContent=n;b.dataset.v=n;b.addEventListener('click',function(){C.cfg.topper=n;C.build();sync();});box.appendChild(b);});}
 tierBtns();topBtns();
+var LAB={1:['Whole cake'],2:['Bottom','Top'],3:['Bottom','Middle','Top']};
+function layerBtns(){var box=document.getElementById('layers');box.textContent='';LAB[C.cfg.tiers].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='pill';b.setAttribute('role','radio');b.textContent=n;b.dataset.v=i;b.addEventListener('click',function(){SEL=i;sync();});box.appendChild(b);});}
+document.getElementById('match').addEventListener('click',function(){var l=C.cfg.layers[SEL];for(var i=0;i<3;i++)C.cfg.layers[i]={flavor:l.flavor,frost:l.frost};C.build();sync();});
 document.getElementById('drip').addEventListener('click',function(){C.cfg.drip=!C.cfg.drip;C.build();sync();});
-var PRE={'Pistachio rose':{tiers:3,flavor:'Pistachio',frost:'Rose',topper:'Flowers',drip:false},'Midnight cocoa':{tiers:2,flavor:'Chocolate',frost:'Cocoa',topper:'Berries',drip:true},'Lemon berry':{tiers:2,flavor:'Lemon',frost:'Ivory',topper:'Berries',drip:false},'Strawberry cloud':{tiers:3,flavor:'Strawberry',frost:'Rose',topper:'Macarons',drip:true},'Lilac candles':{tiers:1,flavor:'Vanilla',frost:'Lilac',topper:'Candles',drip:false}};
+var PRE={'Pistachio rose':{tiers:3,L:[['Pistachio','Rose'],['Vanilla','Rose'],['Pistachio','Ivory']],topper:'Flowers',drip:false},'Midnight cocoa':{tiers:2,L:[['Chocolate','Cocoa'],['Chocolate','Cocoa']],topper:'Berries',drip:true},'Lemon berry':{tiers:2,L:[['Lemon','Ivory'],['Lemon','Ivory']],topper:'Berries',drip:false},'Strawberry cloud':{tiers:3,L:[['Strawberry','Rose'],['Vanilla','Rose'],['Strawberry','Ivory']],topper:'Macarons',drip:true},'Lilac candles':{tiers:1,L:[['Vanilla','Lilac']],topper:'Candles',drip:false}};
 var pb=document.getElementById('presets');
-Object.keys(PRE).forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pill alt';b.textContent=n;b.addEventListener('click',function(){Object.assign(C.cfg,PRE[n]);C.build();sync();});pb.appendChild(b);});
+Object.keys(PRE).forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pill alt';b.textContent=n;b.addEventListener('click',function(){var p=PRE[n];C.cfg.tiers=p.tiers;C.cfg.topper=p.topper;C.cfg.drip=p.drip;p.L.forEach(function(l,i){C.cfg.layers[i]={flavor:l[0],frost:l[1]};});SEL=Math.min(SEL,p.tiers-1);C.build();sync();});pb.appendChild(b);});
 function sync(){
   var c=C.cfg;
   var mark=function(sel,test){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-checked',test(b)?'true':'false');});};
-  mark('#flav .sw',function(b){return b.dataset.v===c.flavor;});mark('#frost .sw',function(b){return b.dataset.v===c.frost;});
+  layerBtns();var ly=c.layers[SEL];mark('#layers .pill',function(b){return +b.dataset.v===SEL;});document.getElementById('match').hidden=c.tiers<2;document.getElementById('layerwrap').hidden=c.tiers<2;
+  mark('#flav .sw',function(b){return b.dataset.v===ly.flavor;});mark('#frost .sw',function(b){return b.dataset.v===ly.frost;});
   mark('#tiers button',function(b){return +b.dataset.v===c.tiers;});mark('#topper .pill',function(b){return b.dataset.v===c.topper;});
   var dr=document.getElementById('drip');dr.setAttribute('aria-pressed',c.drip?'true':'false');dr.textContent=c.drip?'Glaze drip: on':'Glaze drip: off';
   var price=CK.BASE[c.tiers]+(c.drip?8:0)+(c.topper==='Plain'?0:12);
   document.getElementById('price').textContent='$'+price;document.getElementById('serves').textContent='Serves about '+CK.SERVES[c.tiers];
-  var body='Cake: '+c.tiers+' tier(s), '+c.flavor+' sponge, '+c.frost+' frosting, '+c.topper+' topper, glaze drip '+(c.drip?'yes':'no')+'\nEstimated price: $'+price;
+  var body='Cake: '+c.tiers+' tier(s): '+LAB[c.tiers].map(function(n,i){return n+' '+c.layers[i].flavor+' sponge with '+c.layers[i].frost+' frosting';}).join('; ')+'; '+c.topper+' topper, glaze drip '+(c.drip?'yes':'no')+'\nEstimated price: $'+price;
   document.getElementById('order').href='mailto:orders@saffronlane.example?subject='+encodeURIComponent('Cake order')+'&body='+encodeURIComponent(body);
 }
-C.cfg.tiers=2;C.cfg.flavor='Strawberry';C.cfg.frost='Rose';C.cfg.topper='Berries';C.cfg.drip=true;C.build();sync();
+C.cfg.tiers=2;C.cfg.layers=[{flavor:'Strawberry',frost:'Rose'},{flavor:'Vanilla',frost:'Rose'},{flavor:'Vanilla',frost:'Ivory'}];C.cfg.topper='Berries';C.cfg.drip=true;C.build();sync();
 var f=document.getElementById('f');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
   location.href='mailto:orders@saffronlane.example?subject='+encodeURIComponent('Order enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('msg')||''));});
