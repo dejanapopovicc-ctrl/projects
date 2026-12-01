@@ -30,3 +30,6 @@ Palette (blue, butter yellow and mint against bluestone and cedar, sand and agav
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns.
+
+## Makeover note
+Visitor worry: a stranger alone with my dog, and a surprise mat charge. Added #groomer: Priya Nair (text only), mats shown at the door with free visit if declined (FAQ updated to match), harness rule, written note, minute-by-minute sample visit for a 25 lb doodle. Hero already starts For owners who want the groom done at home.

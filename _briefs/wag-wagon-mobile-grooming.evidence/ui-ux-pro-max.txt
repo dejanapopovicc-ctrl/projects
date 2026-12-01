@@ -64,3 +64,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: mobile pet grooming van trust groomer alone with dog
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Wag Wagon - RECOMMENDED DESIGN SYSTEM                                          ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Scroll-Triggered Storytelling                                                    │
+│     Conversion: Keep the narrative understandable without scroll-driven effects. Use    │
+│     progress indicator. Mobile: simplify animations. Keep DOM reading order complete;   │
+│     disable parallax and scroll-sc
+Takeaway: kept paper, blue, yellow palette; the fear is a stranger alone with the dog and a surprise mat charge, so the page shows a minute-by-minute visit and a say-no-and-pay-nothing rule.

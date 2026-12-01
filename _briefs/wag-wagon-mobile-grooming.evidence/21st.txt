@@ -5,3 +5,6 @@
 4. Meeting Booking Calendar (54%) https://21st.dev/@kedhareswer/components/open-slot-booking
 5. Appointment Picker Calendar (54%) https://21st.dev/@shadcnspace/components/calendar-03
 Metadata only, component code was not retrieved.
+
+## Makeover run (rule 43)
+Query: vertical timeline with dots minute by minute process. Results: Process Timeline, Vertical How It Works Timeline, Timeline (two), Milestone Timeline Feature, Project Timeline. Takeaway: ideas only; a plain CSS dot timeline, with times, in place of the generic four-step list.
