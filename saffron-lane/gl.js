@@ -105,7 +105,7 @@ const FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprec
  'vec3 key=vec3(1.,.93,.82)*dif*(.35+.65*sh)*1.25;'+
  'vec3 lit=alb*(sky*amb*.78+key*(sh*.78+.22)+vec3(.9,.8,.85)*d2*.16);'+
  'lit+=alb*vec3(.6,.3,.25)*pow(1.-max(dot(N,V),0.),2.)*.10*sh;'+
- 'vec3 H=normalize(l1+V);float nh=max(dot(N,H),0.);float rg=.6+.8*t0;float s=(pow(nh,20.)*.2+pow(nh,70.)*.5+pow(nh,300.)*gl2*1.6)*(spec+gl2*.9)*rg*sh*step(0.,nl);'+
+ 'vec3 H=normalize(l1+V);float nh=max(dot(N,H),0.);float rg=.6+.8*t0;float s=(pow(nh,20.)*.2+pow(nh,70.)*.5+pow(nh,200.)*gl2*.6)*(spec+gl2*.5)*rg*sh*step(0.,nl);'+
  'float fr=pow(1.-max(dot(N,V),0.),4.)*spec*.35;'+
  'vec3 col=lit+vec3(s+fr);col=col/(1.+col*.55)*1.12;col=pow(col,vec3(.4545));gl_FragColor=vec4(col,alpha);}';
 
