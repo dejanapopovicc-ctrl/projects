@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wag Wagon Mobile Grooming | Dog grooming at your door in Austin, TX</title>
+<meta name="description" content="Wag Wagon grooms dogs in a van at your curb in Austin. Pick your dog's size and coat to see the price and the minutes before you request a window.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PetGroomingService","name":"Wag Wagon Mobile Grooming","telephone":"+1-512-555-0142","areaServed":"Austin, TX","address":{"@type":"PostalAddress","addressLocality":"Austin","addressRegion":"TX","postalCode":"78704"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Wag Wagon, home"><svg viewBox="0 0 40 26" width="40" height="26" aria-hidden="true"><rect x="1" y="3" width="28" height="17" rx="4" fill="#F7C948"/><path d="M29 8h6l4 6v6H29z" fill="#F7C948"/><circle cx="10" cy="22" r="3.4" fill="#14213D" stroke="#FFFBF2" stroke-width="1.5"/><circle cx="32" cy="22" r="3.4" fill="#14213D" stroke="#FFFBF2" stroke-width="1.5"/><rect x="6" y="7" width="9" height="6" rx="2" fill="#1F5FA8"/></svg>Wag Wagon</a>
+  <nav aria-label="Main"><a href="#builder">Build a visit</a><a href="#how">At your curb</a><a href="#prices">Prices</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+15125550142">512 555 0142</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="ht">
+      <h1>The groomer parks at your curb.</h1>
+      <p>Wag Wagon washes, dries and trims your dog in a heated van. Pick the size and coat below and see the price and the minutes first.</p>
+      <p class="hbtn"><a class="bigcall" href="tel:+15125550142"><span>Call, Tuesday to Saturday 8 am to 5 pm</span>512 555 0142</a><a class="btn ghost" href="#builder">Build a visit</a></p>
+    </div>
+    <figure class="port"><img src="https://images.unsplash.com/photo-1611173622933-91942d394b04?w=1000&q=75&fm=jpg&auto=format" alt="A fluffy orange dog wrapped in a pink towel while a groomer's hand holds a comb" width="1000" height="1000" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="bld wrap" id="builder" aria-labelledby="bh">
+  <h2 id="bh">Build your dog's visit</h2>
+  <p class="lead">Step 1 of 3. Choose the size, the coat, the service and any extras. The bar shows how long each part takes.</p>
+  <div class="bg">
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <fieldset class="seg"><legend>Dog size</legend>
+        <label><input type="radio" name="sz" value="0"><span>Small<small>under 25 lb</small></span></label>
+        <label><input type="radio" name="sz" value="1" checked><span>Medium<small>25 to 50 lb</small></span></label>
+        <label><input type="radio" name="sz" value="2"><span>Large<small>51 to 80 lb</small></span></label>
+        <label><input type="radio" name="sz" value="3"><span>Extra large<small>over 80 lb</small></span></label>
+      </fieldset>
+      <fieldset class="seg three"><legend>Coat</legend>
+        <label><input type="radio" name="ct" value="0" checked><span>Short or smooth<small>Lab, pug, beagle</small></span></label>
+        <label><input type="radio" name="ct" value="1"><span>Double coat<small>husky, shepherd, corgi</small></span></label>
+        <label><input type="radio" name="ct" value="2"><span>Curly or long<small>poodle, doodle, shih tzu</small></span></label>
+      </fieldset>
+      <fieldset class="seg two"><legend>Service</legend>
+        <label><input type="radio" name="sv" value="0" checked><span>Bath and tidy<small>wash, dry, brush, light trim</small></span></label>
+        <label><input type="radio" name="sv" value="1"><span>Full groom<small>bath plus a full haircut</small></span></label>
+      </fieldset>
+      <fieldset class="chips"><legend>Extras</legend>
+        <label><input type="checkbox" id="nl"><span>Nail grind</span></label>
+        <label><input type="checkbox" id="th"><span>Teeth brushing</span></label>
+        <label><input type="checkbox" id="er"><span>Ear cleaning</span></label>
+        <label><input type="checkbox" id="mt"><span>Dematting</span></label>
+      </fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <p class="big" id="r-tot">$0</p>
+      <p id="r-sub"></p>
+      <div class="tbar" id="tbar" aria-label="Time split"></div>
+      <ul class="tkey" id="tkey"></ul>
+      <dl class="brk" id="brk"></dl>
+      <p class="go"><a class="btn" href="#book">Request this visit</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="rqh">
+  <div class="book-t">
+    <h2 id="rqh">Request a window</h2>
+    <p>Tell us where to park and when you are free. We reply within one business day with a two-hour arrival window.</p>
+    <p class="step">Step 2 of 3. Step 3 is the van arriving.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Dog's name and breed<input name="dog"></label>
+    <label>Street address and ZIP<input name="addr" autocomplete="street-address"></label>
+    <label class="wide">Your visit<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">What happens at your curb</h2>
+  <ol class="stops">
+    <li><b>1</b><div><h3>The van arrives</h3><p>We text when we are 15 minutes away. We need one parking spot near your door.</p></div></li>
+    <li><b>2</b><div><h3>Wash in warm water</h3><p>The van carries its own water, tub and dryer. Your dog is in a harness the whole time.</p></div></li>
+    <li><b>3</b><div><h3>Dry, brush and trim</h3><p>One dog at a time, one groomer. Nothing waits in a crate.</p></div></li>
+    <li><b>4</b><div><h3>Hand-off at the door</h3><p>You pay by card and get a note on skin and coat for next time.</p></div></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Prices by dog size</h2>
+  <table class="pt">
+    <caption>Double coats add $20 and curly or long coats add $25. Dematting adds $30. A second dog at the same address is $15 off.</caption>
+    <thead><tr><th scope="col">Size</th><th scope="col">Bath and tidy</th><th scope="col">Full groom</th><th scope="col">Time, tidy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-l="Size">Small, under 25 lb</th><td data-l="Bath and tidy">$89</td><td data-l="Full groom">$114</td><td data-l="Time, tidy">60 min</td></tr>
+      <tr><th scope="row" data-l="Size">Medium, 25 to 50 lb</th><td data-l="Bath and tidy">$109</td><td data-l="Full groom">$134</td><td data-l="Time, tidy">75 min</td></tr>
+      <tr><th scope="row" data-l="Size">Large, 51 to 80 lb</th><td data-l="Bath and tidy">$129</td><td data-l="Full groom">$154</td><td data-l="Time, tidy">90 min</td></tr>
+      <tr><th scope="row" data-l="Size">Extra large, over 80 lb</th><td data-l="Bath and tidy">$149</td><td data-l="Full groom">$174</td><td data-l="Time, tidy">105 min</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Extras: nail grind $15, teeth brushing $10, ear cleaning $10. A full groom adds 30 minutes.</p>
+</section>
+
+<figure class="band"><img src="https://images.unsplash.com/photo-1789846958246-58f7bc46dec1?w=1800&q=75&fm=jpg&auto=format" alt="A white poodle with a neat trim standing on a green lawn under trees" width="1800" height="700" loading="lazy"></figure>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Fresh from the van</h2>
+  <ul class="prints">
+    <li><figure><img src="https://images.unsplash.com/photo-1719464454959-9cf304ef4774?w=900&q=75&fm=jpg&auto=format" alt="A white toy poodle held still while scissors trim its face" width="900" height="900" loading="lazy"><figcaption>Face trim on a toy poodle</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1694372550345-9149dddc390f?w=900&q=75&fm=jpg&auto=format" alt="A shaggy cream terrier mix looking up while a clipper works behind it" width="900" height="900" loading="lazy"><figcaption>Tidy for a wiry coat</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1794123879942-8b472d993cca?w=900&q=75&fm=jpg&auto=format" alt="A golden retriever lying on its side with a deshedding comb on its coat" width="900" height="900" loading="lazy"><figcaption>De-shedding a golden</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1583534778255-5d67d3dcf95d?w=900&q=75&fm=jpg&auto=format" alt="A dachshund standing in a white bathtub looking up" width="900" height="900" loading="lazy"><figcaption>Bath time for a dachshund</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1769523371421-1524a2c74ba3?w=900&q=75&fm=jpg&auto=format" alt="A small curly brown poodle puppy walking across a wood floor" width="900" height="900" loading="lazy"><figcaption>A puppy's first groom</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1513189643435-49f97650b367?w=900&q=75&fm=jpg&auto=format" alt="A curly white dog sitting upright against a pale grey wall" width="900" height="900" loading="lazy"><figcaption>Curly coat, finished</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">What is in the van</h2>
+    <ul class="ruled">
+      <li><b>Heated and cooled.</b> The van stays between 68 and 75 degrees, which matters in an Austin August.</li>
+      <li><b>Own water and power.</b> We never ask to use your hose or your outlet.</li>
+      <li><b>One dog at a time.</b> No cages, no waiting and no dog next to a dryer that is not its own.</li>
+      <li><b>Stress stops the clock.</b> If a dog is stressed, we stop, let it rest and finish when it is ready.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="coats wrap" id="coats" aria-labelledby="cth">
+  <h2 id="cth">Coat guide</h2>
+  <div class="four">
+    <div><h3>Short and smooth</h3><p>Labs, pugs, beagles. A wash, a rubber brush and a blow-out. The quickest visit.</p></div>
+    <div><h3>Double coat</h3><p>Huskies, shepherds, corgis. A de-shedding rinse and a long blow-out to lift the undercoat. Plus $20.</p></div>
+    <div><h3>Curly or long</h3><p>Poodles, doodles, shih tzus. More drying and scissor time. Plus $25. Book every 6 weeks.</p></div>
+    <div><h3>Matted</h3><p>We work out light mats in 20 minutes. Heavy mats are shaved short, for the dog's comfort. Plus $30.</p></div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <figure class="cphoto"><img src="https://images.unsplash.com/photo-1583987303344-1f553edc7f11?w=1000&q=75&fm=jpg&auto=format" alt="A fluffy apricot poodle with a rounded topknot in warm light" width="1000" height="700" loading="lazy"></figure>
+  <div>
+    <h2 id="cuh">Special handling</h2>
+    <ul class="ruled">
+      <li><b>Nervous dogs.</b> A slow start with the van door open, treats and a first visit of bath only. No extra charge.</li>
+      <li><b>Senior dogs.</b> A non-slip mat, short standing time and a lift for the tub. $10 extra.</li>
+      <li><b>Puppies, 12 to 20 weeks.</b> A short intro groom after the second round of shots. $15 less than the tidy price.</li>
+      <li><b>Show or breed cuts.</b> Send a photo and we quote the time before the visit.</li>
+    </ul>
+    <p class="hbtn"><a class="btn" href="mailto:groom@wagwagon.example?subject=Special%20handling%20for%20my%20dog">Email us about your dog</a></p>
+  </div>
+</section>
+
+<section class="area wrap" id="area" aria-labelledby="ah">
+  <h2 id="ah">Where the van goes</h2>
+  <p class="lead">Austin and the towns around it. Outside the first ring, a $20 travel fee applies.</p>
+  <ul class="cols"><li>Austin, no fee</li><li>Zilker and South Congress</li><li>Mueller and Hyde Park</li><li>Round Rock, no fee</li><li>Cedar Park, no fee</li><li>Pflugerville, $20</li><li>Lakeway, $20</li><li>Buda and Kyle, $20</li></ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>Where does the van park?</summary><p>On the street or in a driveway, within about 30 feet of your door. We need a spot about the length of a large pickup.</p></details>
+  <details><summary>Do I need to stay home?</summary><p>You need to be there at the start and the end. In between you can stay home or step out within sight of the van.</p></details>
+  <details><summary>How often should my dog be groomed?</summary><p>Every 4 to 6 weeks for curly coats, every 8 weeks for double coats and every 8 to 12 weeks for short coats.</p></details>
+  <details><summary>What about hot or rainy days?</summary><p>The van is climate controlled, so rain and heat do not move a visit. Lightning does, and we text you to rebook.</p></details>
+  <details><summary>What shots does my dog need?</summary><p>Rabies is required. Puppies need two rounds of shots before the first visit.</p></details>
+  <details><summary>How do I pay and how do I cancel?</summary><p>Card at the end of the visit. Cancel up to 24 hours before for no charge.</p></details>
+  <details><summary>Is the price firm?</summary><p>The price you build here is the price at the curb, unless the coat is much more matted than your photo showed.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call Wag Wagon</h2>
+      <p class="phone"><a href="tel:+15125550142">512 555 0142</a></p>
+      <p id="open">Tue to Sat 8 am to 5 pm, closed Sun and Mon, Central time</p>
+    </div>
+    <div>
+      <p><b>Based in</b><br>South Austin, TX 78704</p>
+      <p><b>Email</b><br><a href="mailto:groom@wagwagon.example">groom@wagwagon.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Wag Wagon Mobile Grooming</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
