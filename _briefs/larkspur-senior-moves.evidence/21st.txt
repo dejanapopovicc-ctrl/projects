@@ -5,3 +5,6 @@
 4. Feature Comparison Table (53%) https://21st.dev/@olewandowski1/components/comparison-3
 5. Comparison Table (53%) https://21st.dev/@mohammadshehadeh/components/comparison-02
 Metadata only, component code was not retrieved.
+
+## Makeover run (rule 43)
+Query: team member profile card with portrait and promises, trust section. Results: Team Section with Glow Cards, Team Member Card, Team Member Cards, Creative Team Showcase, Team Section with Duotone Portraits, Profile Card. Takeaway: all are grids of equal team cards; one person is the point here, so a single arched portrait beside four promises, built by hand.

@@ -65,3 +65,16 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: senior downsizing mover trust older adults family
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Larkspur Senior Moves - RECOMMENDED DESIGN SYSTEM                              ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Trust & Authority + Conversion                                                   │
+│     Conversion: Security badges. Case studies. Transparent pricing. Low-friction form.  │
+│     Provide pause/stop and stop the logo carousel on focus, hover, and reduced motion.  │
+│     Previous/next controls provide
+Takeaway: palette stays hand-chosen linen/plum/sage; the guideline trust-and-authority pattern is met by a named founder with a face and screening promises.

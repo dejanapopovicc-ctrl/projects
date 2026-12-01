@@ -34,3 +34,6 @@ Palette hue (plum, sage and butter against green and orange, kraft and red, must
 
 ## 30 signs checklist (run before publish)
 No pill badge, no eyebrow caps, no em dash, no gradient text, no purple gradient, no glass, no glow, no bento, no emoji, no icon-in-box rows, no invented reviews or metrics, no logo strip, hero not centred, not three-card rows, logo is a drawn mark, footer links all work, sections mix lists, tables, strips and columns. Ticked at publish time in the report.
+
+## Makeover note
+Visitor worry: strangers in my parent's home. Added #people: June Alder (stock portrait ByT3r80omGs, labelled as stock in demo banner), 4 promises (yes before leaving a room, background checks, call after each visit, stop anytime). Hero already starts For older adults and their families.
