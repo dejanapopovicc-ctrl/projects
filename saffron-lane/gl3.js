@@ -28,7 +28,7 @@ function makeMaterial(kind, bite) {
   const U = bite ? {
     bA: {value: Array.from({length: NB}, () => new THREE.Vector4())},
     bB: {value: Array.from({length: NB}, () => new THREE.Vector2())},
-    bTime: {value: 0}, bCol1: {value: new THREE.Color()}, bCol2: {value: new THREE.Color()}, bYH: {value: new THREE.Vector2()}
+    bTime: {value: 0}, bDir: {value: new THREE.Vector3()}, bCol1: {value: new THREE.Color()}, bCol2: {value: new THREE.Color()}, bYH: {value: new THREE.Vector2()}
   } : null;
   m.userData.U = U;
   m.onBeforeCompile = (s) => {
@@ -39,21 +39,29 @@ function makeMaterial(kind, bite) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;vAx=mat3(modelViewMatrix)[0];vAy=mat3(modelViewMatrix)[1];vAz=mat3(modelViewMatrix)[2];');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vAx;varying vec3 vAy;varying vec3 vAz;uniform float bumpK;\n' + NOISE + (U ? `
-uniform vec4 bA[${NB}];uniform vec2 bB[${NB}];uniform float bTime;uniform vec3 bCol1;uniform vec3 bCol2;uniform vec2 bYH;
+uniform vec4 bA[${NB}];uniform vec2 bB[${NB}];uniform float bTime;uniform vec3 bDir;uniform vec3 bCol1;uniform vec3 bCol2;uniform vec2 bYH;
+float bEdge=0.;
 bool biteGone(vec3 p){
+  bEdge=0.;
+  { float rho=p.x*bDir.x+p.z*bDir.y; float fr=bDir.z+(vn(p*5.+3.1)-.5)*.55+(vn(p*14.)-.5)*.12-(p.y-bYH.x-bYH.y*.5)*.25;
+    if(bDir.z>-5.&&rho<fr)return true; bEdge=max(bEdge,1.-smoothstep(0.,.07,rho-fr)); }
   for(int i=0;i<${NB};i++){
     float t=clamp((bTime-bB[i].x)/bB[i].y,0.,1.);
     if(t<=0.)continue;
     float e=1.-pow(1.-t,3.);
-    float d=length(p-bA[i].xyz)+(vn(p*8.+float(i)*3.7)-.5)*.22+(vn(p*21.)-.5)*.06;
+    vec3 q=p-bA[i].xyz;
+    float d=length(vec3(q.x,q.y*.55,q.z))+(vn(p*8.+float(i)*3.7)-.5)*.24+(vn(p*21.)-.5)*.07;
     if(d<bA[i].w*e)return true;
+    bEdge=max(bEdge,1.-smoothstep(0.,.075,d-bA[i].w*e));
   }
   return false;
 }` : ''))
       .replace('void main() {', 'void main() {' + (U ? '\nif(biteGone(vL))discard;\n' : ''))
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${U ? `if(!gl_FrontFacing){float bt_=clamp((vL.y-bYH.x)/bYH.y,0.,1.);float fb_=step(.28,bt_)*(1.-step(.36,bt_))+step(.64,bt_)*(1.-step(.72,bt_));
-          diffuseColor.rgb=mix(bCol1,bCol2,fb_)*(.85+.3*vn(vL*55.));}` : ''}
+          float pore_=smoothstep(.34,.2,vn(vL*34.))*.35+smoothstep(.3,.15,vn(vL*13.+4.))*.25;
+          diffuseColor.rgb=mix(bCol1,bCol2,fb_)*(.85+.3*vn(vL*55.))*(1.-pore_);}
+          else if(bEdge>0.){float cr_=smoothstep(.3,.6,vn(vL*48.));diffuseColor.rgb=mix(diffuseColor.rgb,bCol1*.9,clamp(bEdge*(.55+.45*cr_),0.,1.));}` : ''}
         float mx_=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn_=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));
         float sat_=smoothstep(.2,.55,(mx_-mn_)/(mx_+.0001));
         float lum_=dot(diffuseColor.rgb,vec3(.3,.59,.11));
@@ -181,7 +189,7 @@ function create(canvas, opt) {
           const bm = mats.bite[o.bite.id % mats.bite.length], u = bm.userData.U;
           o.bite.list.forEach((b, i) => { if (i < 16) { u.bA.value[i].set(b.c[0], b.c[1], b.c[2], b.r); u.bB.value[i].set(b.t, b.d); } });
           for (let i = o.bite.list.length; i < 16; i++) u.bB.value[i].set(1e9, 1);
-          u.bTime.value = o.bite.time; u.bYH.value.set(o.bite.y0, o.bite.H);
+          u.bTime.value = o.bite.time; u.bDir.value.set(o.bite.dx, o.bite.dz, o.bite.fr); u.bYH.value.set(o.bite.y0, o.bite.H);
           u.bCol1.value.setRGB(lin(o.bite.c1[0]), lin(o.bite.c1[1]), lin(o.bite.c1[2]));
           u.bCol2.value.setRGB(lin(o.bite.c2[0]), lin(o.bite.c2[1]), lin(o.bite.c2[2]));
           bm.uniformsNeedUpdate = true; m.material = bm; m.castShadow = false;

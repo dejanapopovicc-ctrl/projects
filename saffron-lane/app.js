@@ -108,8 +108,25 @@ function Cake(canvas,opt){
 }
 Cake.prototype.free=function(){var E=this.E,gl=E.gl,fr=function(m){if(m){if(E.disposeMesh){E.disposeMesh(m);}else{gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}}};
   this.tm.forEach(function(r){r.forEach(fr);});fr(this.center);this.tm=[];this.center=null;};
-Cake.prototype.freeProps=function(){var E=this.E;(this.propObjs||[]).forEach(function(o){E.scene.remove(o);});this.propObjs=[];this.props=[];};
+Cake.prototype.freeProps=function(){var E=this.E;this.cr=[];if(this.cm)this.cm.count=0;(this.propObjs||[]).forEach(function(o){E.scene.remove(o);});this.propObjs=[];this.props=[];};
 Cake.prototype.makeProps=function(){var E=this.E,AS=this.AS||{},me=this;this.propObjs=[];(this.props||[]).forEach(function(p){var t=AS[p.a];if(!t||!E.scene)return;var o=t.clone(true);o.matrixAutoUpdate=false;o.visible=false;E.scene.add(o);p.o=o;me.propObjs.push(o);});};
+Cake.prototype.updCrumbs=function(now){var E=this.E,T=E.THREE;if(!E.three||!T)return;var me=this;
+  if(!this.cm){this.cm=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshStandardMaterial({roughness:.95,metalness:0}),360);this.cm.count=0;this.cm.frustumCulled=false;this.cm.castShadow=true;this.cm.receiveShadow=true;E.scene.add(this.cm);this.cr=[];this.tmp=new T.Matrix4();this.tcl=new T.Color();}
+  var cr=this.cr=this.cr||[];
+  for(var key in this.slices){var sl=this.slices[key];if(sl.st||!sl.bites||!sl.pm)continue;var s=now-sl.t0;if(s>sl.end)continue;
+    sl.bites.forEach(function(b){if(b.sp||s<b.t+.12)return;b.sp=1;var m=sl.pm,c=b.c,n=6+Math.floor(5*Math.random()),sp=me.tc[sl.tier];
+      for(var k=0;k<n;k++){var jx=(Math.random()-.5)*b.r*1.2,jy=(Math.random()-.3)*b.r*.9,jz=(Math.random()-.5)*b.r*1.2,x=c[0]+jx,y=c[1]+jy,z=c[2]+jz;
+        var wx=m[0]*x+m[4]*y+m[8]*z+m[12],wy=m[1]*x+m[5]*y+m[9]*z+m[13],wz=m[2]*x+m[6]*y+m[10]*z+m[14];
+        if(cr.length>=340)cr.shift();
+        var frost=Math.random()<.35,hc=frost?'#FBF6EE':sp[0];
+        cr.push({sl:sl,t:now,p:[wx,wy,wz],v:[(Math.random()-.5)*.8,.4+Math.random()*.6,(Math.random()-.5)*.8],s:.022+.04*Math.random()*Math.random()+.01,c:hc,e:s});}});}
+  var n=0,tmp=this.tmp,col=this.tcl,floor=PY+.035;
+  for(var i=0;i<cr.length;i++){var c=cr[i],sl=c.sl,s=now-sl.t0;if(s>sl.end||sl.st)continue;var u=now-c.t,ex=Math.min(u,.5);
+    var x=c.p[0]+c.v[0]*ex,z=c.p[2]+c.v[2]*ex,y=c.p[1]+c.v[1]*u-4.2*u*u,fl=floor+c.s*.5;if(y<fl)y=fl;
+    var k=Math.min(1,Math.max(0,(sl.end-.5-s)/.5)*-1+1);var sc=c.s*(s>sl.end-.5?Math.max(0,(sl.end-s)/.5):1);
+    tmp.makeScale(sc*1.1,sc*.8,sc);tmp.setPosition(x,y,z);this.cm.setMatrixAt(n,tmp);col.set(c.c);this.cm.setColorAt(n,col);n++;if(n>=360)break;}
+  this.cm.count=n;this.cm.instanceMatrix.needsUpdate=true;if(this.cm.instanceColor)this.cm.instanceColor.needsUpdate=true;
+  this.cr=cr.filter(function(c){return !c.sl.st&&(now-c.sl.t0)<=c.sl.end;});};
 Cake.prototype.drawProps=function(now,cakeY,cs,drop){var tl=this.tiers,top=tl.length-1,yt=this.yt,me=this;
   (this.props||[]).forEach(function(p){var o=p.o;if(!o)return;var Pm=null,sc=1;
     if(p.sec<0){if(cs<=.02){o.visible=false;return;}Pm=M.C(M.T(0,cakeY,0),M.S(cs));}
@@ -231,10 +248,10 @@ Cake.prototype.frame=function(dt,t){
       var sx=this.E.three?1:biteScale(s);
       if(sx<.02)continue;
       var m=M.C(M.T(cx*cr,cy+lift+lower+dy,cz*cr),M.RY(-a),M.T(ro,0,0),M.S(sx,1,1),M.T(-ro,0,0),M.RY(a),M.T(-cx*r0,-cy,-cz*r0));sl.pm=m;sl.ps=s;
-      E.draw(this.tm[i][k],m,this.E.three?{spec:.14,bite:{id:i*10+k,time:s,list:sl.bites,y0:T.y0,H:T.H,c1:this.tc[i][0],c2:this.tc[i][1]}}:{spec:.14});
+      E.draw(this.tm[i][k],m,this.E.three?{spec:.14,bite:{id:i*10+k,time:s,dx:cx,dz:cz,fr:(function(){var pr=clamp((s-1.3)/(sl.end-2.0),0,1);pr=pr*pr*(3-2*pr);return pr<=0?-9:-.15+pr*T.R*1.25;})(),list:sl.bites,y0:T.y0,H:T.H,c1:this.tc[i][0],c2:this.tc[i][1]}}:{spec:.14});
     }}
   var cs=this.cutT?Math.max(0,1-(now-this.cutT)*3):1;
-  this.drawProps(now,cakeY,cs,drop);
+  this.drawProps(now,cakeY,cs,drop);this.updCrumbs(now);
   if(cs>.01)E.draw(this.center,M.C(M.T(0,cakeY,0),M.S(cs)),{spec:.2});
   for(var key in this.slices){var s2=this.slices[key];if(s2.st)continue;
     var ENDs=this.E.three?s2.end:END;var u=now-s2.t0;if(u>ENDs)continue;
