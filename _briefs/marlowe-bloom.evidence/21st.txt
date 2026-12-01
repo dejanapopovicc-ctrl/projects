@@ -1,3 +1,6 @@
 # 21st get_inspiration "florist bouquet builder shop hero with 3D product and price list" (run 2026-12-01), 6 results, metadata only
 1. Real Estate 3D Hero (57%) 2. SaaS Hero Section with 3D Sculpture (56%) 3. Hardware Hero (56%) 4. 3D Glass Cube Hero (55%) 5. Liquid Sculpture Hero (54%) 6. 3D Coverflow Carousel (53%)
 Taken: nothing used directly (all SaaS or glass looks, which the 30 signs checklist rejects). The existing hand-built 3D bouquet and builder stay.
+
+## Makeover run (rule 43)
+Query: order timeline same-day delivery steps card florist. Results: Order Tracking, Card, Order Tracking Parallax Card, Order Status Card, Delivery progress, Order History. Takeaway: ideas only; a three-line hand-built timeline card instead of a tracker widget.

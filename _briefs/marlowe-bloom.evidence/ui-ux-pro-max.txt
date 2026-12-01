@@ -63,3 +63,24 @@
 │     [ ] prefers-reduced-motion respected                                                │
 │     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
+
+## Makeover run (rule 43)
+Query: florist flowers custom bouquet same-day delivery trust
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: Marlowe and Bloom - RECOMMENDED DESIGN SYSTEM                                  ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Funnel (3-Step Conversion)                                                       │
+│     Conversion: Progressive disclosure. Show only essential info per step. Use          │
+│     progress indicators. Multiple CTAs.                                                 │
+│     CTA: Each step: mini-CTA. Final: main CTA                                           │
+│     Sections:                                                                           │
+│       1. Hero                                                                           │
+│       2. Step 1 (problem)                                                               │
+│       3. Step 2 (solution)                                                              │
+│       4. Step 3 (action)                                                                │
+│       5. CTA progression                                                                │
+├─── STYLE ───────────────────────────────────────────────────────────────────────────────┤
+│  Name: Organic Biophilic  
+Takeaway: kept hand-chosen lilac, pink and leaf palette; added a proof of match between build and real bouquet plus a timed delivery card.

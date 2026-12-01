@@ -145,3 +145,16 @@ h1 em{font-style:normal}
 .chips{flex-wrap:wrap}
 
 .demo{margin:0;background:#2A1F3D;color:#F3EEF6;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}
+
+.florist{padding-block:clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.fl-t p{max-width:58ch}
+.rl{list-style:none;margin:1rem 0 0;padding:0}
+.rl li{padding:14px 0;border-top:2px solid var(--pink)}
+.rl li:last-child{border-bottom:2px solid var(--pink)}
+.rl b{font-family:var(--sans)}
+.day{list-style:none;margin:0;padding:0;background:var(--surface);border:2px solid var(--leaf);border-radius:16px;padding:8px 24px}
+.day li{padding:16px 0;border-top:1px dashed var(--line)}
+.day li:first-child{border-top:0}
+.day b{display:block;font:700 1.05rem/1.3 var(--sans);color:var(--leaf)}
+.day span{display:block;margin-top:4px;line-height:1.5}
+@media(max-width:900px){.florist{grid-template-columns:minmax(0,1fr);gap:24px}}

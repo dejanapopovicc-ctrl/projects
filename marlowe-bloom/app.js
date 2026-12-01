@@ -212,6 +212,7 @@ ORDER.forEach(function(k){
   li.querySelector('.p').addEventListener('click',function(){B.add(k,sel[k]);sync();});
   li.querySelector('.m').addEventListener('click',function(){B.removeLast(k);sync();});
 });
+var dirty=false;
 function chips(id,map,key){
   var box=document.getElementById(id);
   Object.keys(map).forEach(function(n,i){
@@ -229,6 +230,8 @@ function sync(){
   var body='Bouquet: '+(lines.join(', ')||'empty')+'\nWrap: '+B.wrap+'\nRibbon: '+B.ribbon+'\nEstimated total: $'+t.price.toFixed(2);
   document.getElementById('send').href='mailto:hello@marlowebloom.example?subject='+encodeURIComponent('Bouquet order')+'&body='+encodeURIComponent(body);
   document.getElementById('send').setAttribute('aria-disabled',t.stems?'false':'true');
+  var note=document.querySelector('#bf textarea[name=note]');
+  if(note&&!dirty&&t.stems)note.value=body+'\nDelivery or pickup: ';
 }
 document.getElementById('shuffle').addEventListener('click',function(){
   B.clear();var pool=['rose','rose','peony','tulip','tulip','daisy','lav','euc','euc','fern'];
@@ -241,9 +244,10 @@ document.getElementById('clear').addEventListener('click',function(){B.clear();s
 ['rose','peony','tulip','euc'].forEach(function(k,i){B.add(k,Object.keys(TYPES[k].colors)[0],true);});
 B.add('rose','Blush',true);B.add('daisy','White',true);B.add('fern','Green',true);
 sync();
-var f=document.getElementById('f');
+var f=document.getElementById('bf');
+if(f){var nt=f.querySelector('textarea[name=note]');if(nt)nt.addEventListener('input',function(){dirty=true;});}
 if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
-  location.href='mailto:hello@marlowebloom.example?subject='+encodeURIComponent('Flower enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('msg')||''));});
+  location.href='mailto:hello@marlowebloom.example?subject='+encodeURIComponent('Flower enquiry')+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('note')||''));});
 
 
 /* ---- gallery, price list, custom form ---- */
