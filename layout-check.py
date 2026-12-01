@@ -8,7 +8,7 @@ d=sys.argv[1];shots='--shots' in sys.argv
 JS=r"""
 (()=>{
 const out=[];
-const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>2&&r.height>2&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0};
+const vis=e=>{if(e.closest('details:not([open])')&&!e.closest('summary'))return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>2&&r.height>2&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0};
 const floating=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){const cs=getComputedStyle(n);const p=cs.position;if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+2)return true;if(cs.transform!=='none'&&/matrix\((?!1, 0, 0, 1)/.test(cs.transform))return true;if(p==='fixed'||p==='sticky'||p==='absolute')return true;if(n.hasAttribute('data-overlap-ok'))return true}return false};
 const sel='img,figcaption,h1,h2,h3,h4,p,li,dt,dd,label,button,a,td,th,caption,output,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]),svg';
 const els=[...document.querySelectorAll(sel)].filter(e=>vis(e)&&!floating(e)&&!e.closest('svg:not(:scope)')||e.tagName==='svg'&&vis(e)&&!floating(e));
@@ -37,13 +37,17 @@ for(const e of document.querySelectorAll('body *')){
  if(!vis(e))continue;const c=getComputedStyle(e);
  if(/(hidden|clip)/.test(c.overflow)&&e.children.length===0&&e.textContent.trim()&&!e.closest('svg')&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&c.textOverflow!=='ellipsis'&&!e.closest('[data-overlap-ok]'))out.push('clipped text: '+name(e));
 }
+// header and button labels must stay on one line
+for(const e of document.querySelectorAll('header a,header button,.btn,.call')){if(!vis(e))continue;const cs=getComputedStyle(e);const lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.3;const inner=e.getBoundingClientRect().height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);if(inner>lh*1.6&&e.textContent.trim().length<40)out.push('wrapped label: '+name(e))}
+// table captions must span their table
+for(const c of document.querySelectorAll('caption')){if(!vis(c))continue;const t=c.closest('table').getBoundingClientRect(),r=c.getBoundingClientRect();if(r.width<t.width*0.8&&r.width<innerWidth*0.8)out.push('caption squeezed: '+Math.round(r.width)+'px of '+Math.round(t.width))}
 // horizontal scroll
 if(document.documentElement.scrollWidth>innerWidth)out.push('horizontal scroll '+document.documentElement.scrollWidth);
 // text sticking past viewport
 for(const e of L){const r=e.getBoundingClientRect();if(e.tagName!=='IMG'&&(r.right>innerWidth+1||r.left<-1))out.push('off-screen: '+name(e))}
 // figcaption font must match siblings
-const caps=[...document.querySelectorAll('figcaption')].filter(vis);
-if(caps.length>1){const f=new Set(caps.map(c=>{const s=getComputedStyle(c);return s.fontFamily+s.fontSize+s.fontWeight}));if(f.size>1)out.push('figcaption styles differ');}
+const groups=new Map();[...document.querySelectorAll('figcaption')].filter(vis).forEach(c=>{const g=c.closest('figure').parentElement;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(c)});
+groups.forEach(caps=>{if(caps.length>1){const f=new Set(caps.map(c=>{const s=getComputedStyle(c);return s.fontFamily+s.fontSize+s.fontWeight}));if(f.size>1)out.push('figcaption styles differ in one gallery');}});
 return [...new Set(out)];
 })()
 """

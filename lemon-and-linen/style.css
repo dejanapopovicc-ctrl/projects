@@ -73,3 +73,4 @@ select,input:not([type=range]):not([type=radio]):not([type=checkbox]),textarea{f
 .pt caption{display:block;width:100%;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:380px){.logo{font-size:19px;gap:6px;white-space:nowrap}.logo svg{width:26px;height:auto}.call{font-size:13px;padding:8px 10px}}
