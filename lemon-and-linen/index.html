@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lemon &amp; Linen Cleaning | House cleaning in Austin, TX</title>
+<meta name="description" content="Lemon and Linen is a house cleaning company in Austin. Set your home size, pets and extras, and see the price, the time on site and what is included before you book.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaningService","name":"Lemon & Linen Cleaning","telephone":"+1-512-555-0181","address":{"@type":"PostalAddress","streetAddress":"1308 E 6th St","addressLocality":"Austin","addressRegion":"TX"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Lemon and Linen Cleaning, home"><svg viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><ellipse cx="17" cy="14" rx="14" ry="10" fill="#F6E05E" stroke="#3F5E4A" stroke-width="2.5"/><path d="M29 8l6-3M5 14h24" stroke="#3F5E4A" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span>Lemon &amp; Linen</span></a>
+  <nav aria-label="Main"><a href="#quote">Price and book</a><a href="#prices">Price list</a><a href="#work">Work</a><a href="#custom">Special jobs</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+15125550181">512 555 0181</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-t">
+    <h1>What will it cost to clean your house?</h1>
+    <p>Set your home, your pets and the extras. The price, the hours and what is included update as you go.</p>
+    <a class="btn" href="#quote">Get my price</a>
+  </div>
+  <div class="hero-i"><img fetchpriority="high" src="https://unsplash.com/photos/YWS51jdrfdA/download?force=true&w=1200" alt="Woman with headphones mopping the wooden floor of a bright living room"></div>
+</section>
+
+<section class="qt" id="quote" aria-labelledby="qh">
+  <div class="wrap">
+    <h2 id="qh">Your price</h2>
+    <div class="qg">
+      <form class="ctl" id="ctl" onsubmit="return false">
+        <label>Home size <output id="o-sq">1,500 sq ft</output><input type="range" id="sq" min="500" max="4500" step="100" value="1500"></label>
+        <div class="two">
+          <label>Bedrooms<select id="bd"><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label>Bathrooms<select id="ba"><option value="1">1</option><option value="1.5">1.5</option><option value="2" selected>2</option><option value="2.5">2.5</option><option value="3">3</option><option value="4">4</option></select></label>
+        </div>
+        <fieldset class="ch"><legend>Type of clean</legend>
+          <label><input type="radio" name="ty" value="std" checked><span>Standard</span></label>
+          <label><input type="radio" name="ty" value="deep"><span>Deep clean</span></label>
+          <label><input type="radio" name="ty" value="move"><span>Move-out</span></label>
+        </fieldset>
+        <fieldset class="ch"><legend>How often</legend>
+          <label><input type="radio" name="fr" value="1" checked><span>Once</span></label>
+          <label><input type="radio" name="fr" value="0.9"><span>Monthly</span></label>
+          <label><input type="radio" name="fr" value="0.85"><span>Every 2 weeks</span></label>
+          <label><input type="radio" name="fr" value="0.8"><span>Weekly</span></label>
+        </fieldset>
+        <fieldset class="ch"><legend>Extras</legend>
+          <label><input type="checkbox" id="pet"><span>Pets that shed</span></label>
+          <label><input type="checkbox" class="ex" value="Inside fridge|35"><span>Inside fridge</span></label>
+          <label><input type="checkbox" class="ex" value="Inside oven|35"><span>Inside oven</span></label>
+          <label><input type="checkbox" class="ex" value="Inside windows|85"><span>Inside windows</span></label>
+          <label><input type="checkbox" class="ex" value="Laundry, wash and fold|30"><span>Laundry</span></label>
+          <label><input type="checkbox" class="ex" value="Inside cabinets|45"><span>Inside cabinets</span></label>
+        </fieldset>
+      </form>
+      <article class="out" id="out" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Pick a day</h2>
+    <div class="bg">
+      <div>
+        <div class="days" id="days" role="group" aria-label="Open days"></div>
+        <p class="hint">Struck-through windows are taken.</p>
+      </div>
+      <form id="bf" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Address<input name="addr" autocomplete="street-address" placeholder="Street and ZIP"></label>
+        <label>Note<textarea name="note" rows="5"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn dk" type="submit">Request this clean</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Price list</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, supplies included</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>Done and dusted</h2>
+  <div class="wk">
+    <figure class="big"><img loading="lazy" src="https://unsplash.com/photos/KPKt9et9vJc/download?force=true&w=1100" alt="Woman with headphones cleaning and dancing in a bright living room"><figcaption>Living room reset on a weekly visit.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/SnKfmC1I9fU/download?force=true&w=800" alt="Blue-gloved hand wiping a white counter with a spray bottle"><figcaption>Counters wiped and sanitised.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/duaRPSJzGXU/download?force=true&w=800" alt="Kitchen sink with dishes, glasses and cleaning supplies"><figcaption>Sink and dishes after a party.</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Post-party, post-build, post-move</h2>
+    <p>A house after renovation, a one-off after a big event, a home before the open house. Send photos and the date, and we reply with a plan and a fixed price.</p>
+    <a class="btn dk" href="mailto:hello@lemonandlinen.example?subject=Special%20clean">Send photos and a date</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send photos</b><span>Each room, and anything stubborn.</span></li>
+    <li><b>We write a plan</b><span>Crew size, hours and a fixed price.</span></li>
+    <li><b>You approve</b><span>We bring everything. You do nothing.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+15125550181">512 555 0181</a></p>
+      <p>1308 E 6th St, Austin, TX 78702<br>hello@lemonandlinen.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Monday to Friday</dt><dd>7:30 am to 5 pm</dd></div>
+      <div><dt>Saturday</dt><dd>8 am to 1 pm</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Lemon &amp; Linen Cleaning</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

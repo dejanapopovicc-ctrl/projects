@@ -29,6 +29,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `copperline-plumbing/` izmišljena firma vodoinstalatera, Charlotte NC, trijaža problema sa hitnošću, koracima, ventilom i cenom (EN, noindex)
 - `northfold-heating-air/` izmišljena firma za grejanje i klimu, Minneapolis MN, savetnik za sistem (toplotna pumpa, peć ili popravka) sa cenom, uštedom i povratom (EN, noindex)
 - `sunbelt-cool-air/` izmišljena firma za klimatizaciju, Tampa FL, provera udobnosti po sobama na tlocrtu sa uzrokom, popravkom i cenom (EN, noindex)
+- `lemon-and-linen/` izmišljena firma za čišćenje kuća, Austin TX, kalkulator cene sa satima, ekipom, spiskom šta je uključeno i izborom termina (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.
