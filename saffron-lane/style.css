@@ -100,3 +100,6 @@ form .btn{background:var(--ink)}form .btn:hover{background:#5B2640}
 .strip p{color:#5A3447;font-size:15px}
 
 .lhint{display:block;font-size:14px;color:#5A3447;margin:2px 0 8px}
+
+.v3d{aspect-ratio:3/4;border-radius:6px;background:#EBD9DF center/cover no-repeat;overflow:hidden;position:relative}
+.v3d.on{background-image:none!important}
