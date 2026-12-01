@@ -37,6 +37,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `larkspur-senior-moves/` izmišljena firma za selidbe i smanjivanje doma starijih, Portland OR, sortiranje po sobama: popunjenost soba i veličina novog doma daju kutije koje idu, koje se daju dalje, posete, sate selidbe i cenu (EN, noindex)
 - `straightline-lawn-care/` izmišljena firma za održavanje travnjaka, Columbus OH, planer godine: veličina travnjaka i usluge pune kalendar po mesecima i daju jednu mesečnu cenu (EN, noindex)
 - `cedar-row-outdoor/` izmišljena firma za patio i kamen, Boise ID, planer: crtež dvorišta u razmeri, površina i dodaci daju raspon cene i broj dana (EN, noindex)
+- `dry-wash-native-gardens/` izmišljena firma za domaće pustinjsko bilje, Tucson AZ, planer: izbor biljaka puni kalendar cvetanja po mesecima, imenuje mesece bez cveta i daje cenu i potrošnju vode (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.

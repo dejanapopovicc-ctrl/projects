@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dry Wash Native Gardens | Native desert gardens in Tucson, AZ</title>
+<meta name="description" content="Dry Wash designs and plants native desert gardens in Tucson. Pick your plants and see the twelve-month bloom calendar, the price range and the weekly water use before you book a yard walk.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Dry Wash Native Gardens","telephone":"+1-520-555-0136","address":{"@type":"PostalAddress","streetAddress":"1730 W Prince Rd","addressLocality":"Tucson","addressRegion":"AZ","postalCode":"85705"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Dry Wash Native Gardens, home"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#3F6F5E"/><path d="M15 25V12M15 19c-5 0-6-4-6-8 4 0 6 3 6 8zM15 16c5 0 6-4 6-8-4 0-6 3-6 8z" stroke="#EFE6D4" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Dry Wash<span>Native Gardens</span></a>
+  <nav aria-label="Main"><a href="#planner">Garden planner</a><a href="#how">How it goes</a><a href="#prices">Rates</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+15205550136">520 555 0136</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="ht">
+      <h1>Pick your plants. See your blooms.</h1>
+      <p>Choose native plants for your Tucson yard and watch the bloom calendar fill in, month by month. The price and the weekly water follow.</p>
+      <p class="hbtn"><a class="bigcall" href="tel:+15205550136"><span>Call the nursery, Mon to Sat</span>520 555 0136</a><a class="btn ghost" href="#planner">Pick your plants</a></p>
+    </div>
+    <figure class="tag"><img src="https://images.unsplash.com/photo-1774049992968-99b11796b28b?w=1000&q=75&fm=jpg&auto=format" alt="Yellow wildflowers and a round barrel cactus below tall saguaros" width="1000" height="1250" fetchpriority="high"></figure>
+  </div>
+  <div class="ribbon" aria-hidden="true"><span style="--c:#D8C9AC">J</span><span style="--c:#E58AA8">F</span><span style="--c:#D6457F">M</span><span style="--c:#E3B21B">A</span><span style="--c:#E8803A">M</span><span style="--c:#F4B6C8">J</span><span style="--c:#F0D24A">J</span><span style="--c:#E4572E">A</span><span style="--c:#E4572E">S</span><span style="--c:#F0D24A">O</span><span style="--c:#D8C9AC">N</span><span style="--c:#D8C9AC">D</span></div>
+</section>
+
+<section class="plan wrap" id="planner" aria-labelledby="ph">
+  <h2 id="ph">Garden planner</h2>
+  <p class="lead">Set the size of the bed and tick the plants you like. Every plant here grows wild around Tucson.</p>
+  <form class="ctl" id="ctl" onsubmit="return false">
+    <label class="sz">Bed size <output id="o-a">400 sq ft</output><input type="range" id="a" min="150" max="1000" step="50" value="400"></label>
+    <fieldset class="tags"><legend>Plants: pick up to eight, and a tree if you want one</legend>
+      <div class="tg" id="tg"></div>
+    </fieldset>
+  </form>
+  <div class="out">
+    <div class="calw">
+      <h3>Bloom calendar</h3>
+      <div class="cal" id="cal" role="table" aria-label="Twelve-month bloom calendar"></div>
+      <p class="gap" id="gap"></p>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="ticket">
+        <p class="big" id="r-tot">$0</p>
+        <p id="r-sub"></p>
+      </div>
+      <dl class="brk" id="brk"></dl>
+      <p class="water" id="water"></p>
+      <p class="go"><a class="btn" href="#book">Book a free yard walk</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="bh">
+  <div class="book-t">
+    <h2 id="bh">Book a free yard walk</h2>
+    <p>A designer walks the yard with you, checks the sun, the soil and where roof water runs, and flags the beds with paint. You get a planting plan and a fixed price in three working days.</p>
+    <p class="step">Step 2 of 2. Step 1 was the planner above.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Best day for the walk<input type="date" name="date"></label>
+    <label>Home ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="85705"></label>
+    <label class="wide">Your garden<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">How a garden gets planted</h2>
+  <ol class="rows">
+    <li><b>Day 1</b><span><strong>Yard walk.</strong> We check the sun, the soil and the slope, and flag the bed edges with paint. About 45 minutes.</span></li>
+    <li><b>Within 3 days</b><span><strong>Plan and price.</strong> A planting map, the plant list with bloom months and one fixed price.</span></li>
+    <li><b>Week 2 to 3</b><span><strong>Lawn out, soil ready.</strong> We cut and haul the sod, shape the basins and lay the drip lines.</span></li>
+    <li><b>October to March</b><span><strong>Planting.</strong> Plants go in during the cool months so roots settle before the first summer.</span></li>
+    <li><b>Month 3 and month 12</b><span><strong>Check visits.</strong> We adjust the drip and replace any plant that did not make it, once, at no charge.</span></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Price by bed size</h2>
+  <p class="lead">Install covers sod removal, soil prep, drip line and two inches of decomposed granite. Planting is $8 a plant.</p>
+  <table class="pt">
+    <caption>A starter bed with one plant for every 14 sq ft, at an average of $22 a plant.</caption>
+    <thead><tr><th scope="col">Bed size</th><th scope="col">Plants</th><th scope="col">Install at $12 a sq ft</th><th scope="col">Plants and planting</th><th scope="col">Total</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Bed size">150 sq ft</th><td data-l="Plants">11</td><td data-l="Install">$1,800</td><td data-l="Plants and planting">$330</td><td data-l="Total">$2,130</td></tr><tr><th scope="row" data-l="Bed size">300 sq ft</th><td data-l="Plants">21</td><td data-l="Install">$3,600</td><td data-l="Plants and planting">$630</td><td data-l="Total">$4,230</td></tr><tr><th scope="row" data-l="Bed size">600 sq ft</th><td data-l="Plants">43</td><td data-l="Install">$7,200</td><td data-l="Plants and planting">$1,290</td><td data-l="Total">$8,490</td></tr><tr><th scope="row" data-l="Bed size">1,000 sq ft</th><td data-l="Plants">71</td><td data-l="Install">$12,000</td><td data-l="Plants and planting">$2,130</td><td data-l="Total">$14,130</td></tr></tbody>
+  </table>
+  <p class="small">Trees are extra: a 15 gallon blue palo verde is $300 planted. Rock borders and boulders are priced at the yard walk.</p>
+</section>
+
+<figure class="band"><img src="https://images.unsplash.com/photo-1685980375970-b547ee383ba5?w=1800&q=75&fm=jpg&auto=format" alt="Teddy bear cholla cacti lit from behind at sunrise across a dry desert flat" width="1800" height="700" loading="lazy"></figure>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Gardens like these</h2>
+  <ul class="stag">
+    <li><figure><img src="https://images.unsplash.com/photo-1782141243609-28a334472e4f?w=800&q=75&fm=jpg&auto=format" alt="Round barrel cactus on gravel beside flat stepping pads and low green plants" width="800" height="1000" loading="lazy"><figcaption>Gravel, stone pads and a barrel cactus</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1769881271035-518ca09997ce?w=800&q=75&fm=jpg&auto=format" alt="Aloe with tall yellow flower spikes among white boulders and gravel" width="800" height="1000" loading="lazy"><figcaption>Tall flower spikes above boulders</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1690404946138-f12ca2497d36?w=800&q=75&fm=jpg&auto=format" alt="Dense bed of orange, red and yellow daisy-like flowers with purple verbena behind" width="800" height="1000" loading="lazy"><figcaption>A bed in full bloom</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1781030332057-09f9f3331432?w=800&q=75&fm=jpg&auto=format" alt="Large blue-green agave rosettes on a gravel strip beside a paved path" width="800" height="1000" loading="lazy"><figcaption>Agave rosettes along a path</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">Why we plant natives</h2>
+    <ul class="ruled">
+      <li><b>They know the weather.</b> These plants grow wild within a few miles of your yard, so July heat and January frost are normal.</li>
+      <li><b>Water you can count.</b> Drip emitters on a timer, set per plant, with the weekly gallons written on your plan.</li>
+      <li><b>Color all year, named.</b> The calendar shows the months with flowers and the months without, before you pay.</li>
+      <li><b>One free replacement.</b> A plant that does not make it through the first year is replaced once at no charge.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wat wrap" id="water-plan" aria-labelledby="wh">
+  <h2 id="wh">Watering after planting</h2>
+  <div class="four">
+    <div><h3>Weeks 1 to 4</h3><p>Drip every other day for a few minutes, so the root ball stays damp while new roots reach out.</p></div>
+    <div><h3>Months 2 to 6</h3><p>Twice a week, with longer runs. Roots follow the water down.</p></div>
+    <div><h3>Months 7 to 12</h3><p>Once a week in summer, every two weeks in winter. We adjust at the month 12 visit.</p></div>
+    <div><h3>Year two on</h3><p>Every two to three weeks in summer. Winter and monsoon rain do the rest.</p></div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <figure class="cphoto"><img src="https://images.unsplash.com/photo-1668120758556-f62eafc1f7a8?w=1000&q=75&fm=jpg&auto=format" alt="Tall columnar cacti and round golden barrel cacti on red gravel" width="1000" height="1000" loading="lazy"></figure>
+  <div>
+    <h2 id="cuh">Custom work</h2>
+    <ul class="ruled">
+      <li><b>Rain basins and swales.</b> Shaped to catch roof and driveway runoff and feed the plants. From $1,400.</li>
+      <li><b>Boulders and flagstone paths.</b> Set by hand or with a machine, bedded in gravel. From $220 per boulder.</li>
+      <li><b>Lawn removal.</b> Sod cut, hauled and the soil loosened for planting. From $0.90 per square foot.</li>
+      <li><b>Drip upgrades.</b> New zones, a timer and emitters sized per plant for an existing garden. From $650.</li>
+    </ul>
+    <p class="hbtn"><a class="btn" href="mailto:ops@drywash.example?subject=Custom%20work%20for%20my%20yard">Email us about custom work</a></p>
+  </div>
+</section>
+
+<section class="area wrap" id="area" aria-labelledby="ah">
+  <h2 id="ah">Where we plant</h2>
+  <p class="lead">Tucson and the towns around it, within 30 miles of our nursery on Prince Road.</p>
+  <ul class="cols"><li>Tucson</li><li>Oro Valley</li><li>Marana</li><li>Sahuarita</li><li>Vail</li><li>Catalina Foothills</li><li>Green Valley</li><li>Rita Ranch</li><li>Casas Adobes</li><li>Tanque Verde</li><li>Corona de Tucson</li><li>South Tucson</li></ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>Will it look like a gravel lot?</summary><p>Not if the plants are chosen for the months. The calendar shows what flowers when, and we group plants in drifts so the beds read as gardens.</p></details>
+  <details><summary>When is the best time to plant?</summary><p>October to March. Roots settle in cool weather and carry the plant through its first summer. We book summer jobs for design and site work.</p></details>
+  <details><summary>Do native plants need water at all?</summary><p>Yes, for the first year. After that most of our plants run on drip every two to three weeks in summer and on rain in winter.</p></details>
+  <details><summary>Can I keep my existing trees?</summary><p>Yes. We plan the beds around the trunk and drip line, and we never cut roots over two inches thick.</p></details>
+  <details><summary>Do you remove the lawn?</summary><p>Yes. Sod is cut, hauled away and the soil loosened. Removal is $0.90 a square foot and is listed on your plan.</p></details>
+  <details><summary>Are the plants safe for pets?</summary><p>Most are. Cacti and agave have spines, so we place them away from paths and gates, and we mark them on the plan.</p></details>
+  <details><summary>How do I pay?</summary><p>A third at signing, a third when planting starts and the rest at the walkthrough. Card or check.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call the nursery</h2>
+      <p class="phone"><a href="tel:+15205550136">520 555 0136</a></p>
+      <p id="open">Mon to Fri 7 am to 4 pm, Sat 7 am to noon, Arizona time</p>
+    </div>
+    <div>
+      <p><b>Nursery and office</b><br>1730 W Prince Rd<br>Tucson, AZ 85705</p>
+      <p><b>Email</b><br><a href="mailto:ops@drywash.example">ops@drywash.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Dry Wash Native Gardens</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
