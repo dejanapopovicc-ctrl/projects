@@ -73,3 +73,6 @@ input,textarea{font:400 17px 'DM Sans',sans-serif;padding:12px;border:2px solid 
 .pt thead{display:none}.pt,.pt tbody,.pt tr,.pt th,.pt td{display:block}.pt tr{padding:12px 0;border-bottom:1px dashed #c9a98c}.pt th,.pt td{border:0;padding:0;white-space:normal}.pt td{display:inline;color:var(--mut)}.pt td+td::before{content:" · "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* mobile table caption fix */
+@media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}

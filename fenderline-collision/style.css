@@ -76,3 +76,6 @@ select,input,textarea{font:400 16px 'Plus Jakarta Sans',sans-serif;padding:10px;
 .pt thead{display:none}.pt,.pt tbody,.pt tr,.pt th,.pt td{display:block}.pt tr{padding:12px 16px;border-bottom:1px solid #b9c4cf}.pt th,.pt td{border:0;padding:0;white-space:normal}.pt td{display:inline;color:var(--mut)}.pt td+td::before{content:" · "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.acc figure{transition:none}}
+
+/* mobile table caption fix */
+@media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}

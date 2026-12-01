@@ -109,3 +109,6 @@ h2{font-size:clamp(34px,5vw,64px);margin-bottom:28px;text-transform:uppercase}
 }
 @media (max-width:420px){.logo span{letter-spacing:.2em}.call{padding:0 10px;font-size:16px}.bk-r{padding:16px;box-shadow:5px 5px 0 var(--black)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* mobile table caption fix */
+@media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}

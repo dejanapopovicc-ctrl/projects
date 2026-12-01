@@ -111,3 +111,6 @@ h3{font-size:24px;margin:26px 0 10px}
 }
 @media (max-width:420px){.logo span{font-size:21px}.call{padding:0 14px;font-size:16px}.curls{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* mobile table caption fix */
+@media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}

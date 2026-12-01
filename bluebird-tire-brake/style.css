@@ -72,3 +72,6 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 22px;color:var(--g)
 .pt thead{display:none}.pt,.pt tbody,.pt tr,.pt th,.pt td{display:block}.pt tr{padding:12px 0;border-bottom:1px solid #c9cdc6}.pt th,.pt td{border:0;padding:0}.pt td{display:inline;color:var(--mut)}.pt td+td::before{content:" · "}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* mobile table caption fix */
+@media(max-width:900px){.pt caption{display:block;width:100%;white-space:normal}}
