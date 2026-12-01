@@ -143,3 +143,21 @@
   });
   renderQ();
 })();
+
+(function(){
+  var f=document.getElementById('bf');if(!f)return;
+  var n=f.querySelector('textarea[name=note]'),er=document.getElementById('bf-err');
+  n.addEventListener('input',function(){n.dataset.dirty='1';});
+  var q=document.getElementById('q-main');
+  if(q&&window.MutationObserver){new MutationObserver(function(){
+    var pl=q.dataset.plan;if(!pl||n.dataset.dirty)return;
+    try{var o=JSON.parse(pl);n.value='From my hair quiz plan: '+o.list.join(', ')+'.\n';}catch(e){}
+  }).observe(q,{attributes:true,attributeFilter:['data-plan']});}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var d=new FormData(f);
+    if(!d.get('name')||!d.get('email')){er.textContent='Add your name and email so we can reply.';return;}
+    er.textContent='';
+    var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+(d.get('note')||'');
+    location.href='mailto:hello@haldenhairlab.example?subject='+encodeURIComponent('Custom colour plan')+'&body='+encodeURIComponent(body);
+  });
+})();

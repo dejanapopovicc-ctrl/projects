@@ -1,0 +1,3 @@
+21st get_inspiration, query: hair salon team profile stylists trust guarantee section (run 2026-12-01)
+1 Team Section with Duotone Portraits 55% | 2 Team Section 54% | 3 shadcn-studio Team Section 53% | 4 Testimonial 52% | 5 Testimonials Section 52% | 6 Team 51%
+Takeaway: the team grid pattern fits, but a row of equal portraits would hide the one thing a hair client needs: who does the colour and what happens if it goes wrong. Used the idea of a named person, built by hand as one portrait plus a ruled promise list and a plain text roster. Testimonials rejected (no invented quotes).
