@@ -89,3 +89,12 @@ form .btn{background:var(--ink)}form .btn:hover{background:#5B2640}
 }
 @media (max-width:480px){.logo{font-size:21px}.bar .btn{padding:0 14px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.gal{padding:96px 0 40px}
+.gal .gnote{color:#5A3447;margin-top:8px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px max(24px,calc((100vw - 1160px)/2)) 24px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(300px,80vw);scroll-snap-align:start}
+.strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:#EBD9DF}
+.strip figcaption{padding-top:12px}
+.strip h3{font-size:22px}
+.strip p{color:#5A3447;font-size:15px}
