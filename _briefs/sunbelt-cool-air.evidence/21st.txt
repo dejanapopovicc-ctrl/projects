@@ -1,0 +1,3 @@
+21st get_inspiration, query: decision rule callout card with worked examples (run 2026-12-01)
+1 Tool Call Card 56% | 2 AI Tool Call 55% | 3 Approval Card 54% | 4 Card 54% | 5 Tool Invocation 53% | 6 Run Card 52%
+Takeaway: matches are AI chat tool-call cards, unrelated to a homeowner deciding repair or replace. Not borrowed. Built by hand: a rule written as a sum with two worked examples, in the site's teal, sun yellow and pale blue.

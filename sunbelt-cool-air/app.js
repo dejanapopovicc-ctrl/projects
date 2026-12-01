@@ -44,7 +44,7 @@ function report(){
  h+='<ul class="fx">'+rows+'</ul><p class="rng">'+(sys?'Likely one cause. Start here: ':'Start with the first fixes: ')+'<b>'+money(lo)+' to '+money(hi)+'</b></p><button class="btn dk" id="bk" type="button">Book a comfort visit</button><p class="fine">Planning ranges. The technician measures each room and confirms the price before starting.</p>';
  o.innerHTML=h;
  $('bk').onclick=function(){var f=$('bf'),t=R.filter(function(r){return st[r[0]]}).map(function(r){return r[1]+': '+SY.filter(function(x){return x[0]===st[r[0]]})[0][1].toLowerCase()});
-  f.note.value='Rooms: '+t.join('; ')+'. Starting range shown: '+money(lo)+' to '+money(hi)+'.';$('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
+  if(!f.note.dataset.dirty)f.note.value='Rooms: '+t.join('; ')+'. Starting range shown: '+money(lo)+' to '+money(hi)+'.';$('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
 }
 draw();
 var P=[['AC tune-up','$119','1 hr'],['Full system check with refrigerant test','$129','1.5 hr'],['Smart thermostat, installed','$189','45 min'],['Duct sealing and testing','$650 to $1,800','half day'],['Ductless mini-split, one room','$3,400 to $5,200','1 day'],['New AC, 3 ton, installed','$6,400 to $9,800','1 day'],['Whole-home dehumidifier','$1,650 to $2,900','half day'],['Same-day summer call-out','$99','1 to 3 hr']];
@@ -52,4 +52,5 @@ $('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</t
 $('bf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,er=$('err');
  if(!f.name.value.trim()||!f.phone.value.trim()){er.textContent='Add your name and phone so we can book the visit.';return}er.textContent='';
  location.href='mailto:office@sunbeltcoolair.example?subject='+encodeURIComponent('Comfort visit request')+'&body='+encodeURIComponent('Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nAddress: '+f.addr.value+'\n\n'+f.note.value)});
+document.getElementById('bf').note.addEventListener('input',function(){this.dataset.dirty='1'});
 })();
