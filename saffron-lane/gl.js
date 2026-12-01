@@ -92,12 +92,12 @@ const FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprec
  'varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vL;varying vec4 vS;uniform vec3 eye;uniform vec3 l1;uniform vec3 l2;uniform float amb;uniform float alpha;uniform float spec;uniform vec3 tint;uniform float flat1;uniform float bump;uniform float shOn;uniform sampler2D sm;'+
  'float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}'+
  'float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}'+
- 'float tx(vec3 x){return vn(x*2.2)*.5+vn(x*7.)*.35+vn(x*19.)*.15;}'+
+ 'float tx(vec3 x){return vn(x*2.2)*.4+vn(x*7.)*.25+vn(x*24.)*.15+vn(vec3(x.x*3.,x.y*46.,x.z*3.))*.3;}'+
  'void main(){'+
  'if(flat1>.5){gl_FragColor=vec4(vC*tint,alpha);return;}'+
  'vec3 N=normalize(vN);vec3 V=normalize(eye-vW);if(dot(N,V)<0.)N=-N;'+
- 'float t0=tx(vL);float e=.04;vec3 g=vec3(tx(vL+vec3(e,0,0))-t0,tx(vL+vec3(0,e,0))-t0,tx(vL+vec3(0,0,e))-t0)/e;'+
- 'g-=N*dot(g,N);N=normalize(N-g*.028*bump);'+
+ 'vec3 a0=vC*tint;float mx=max(a0.r,max(a0.g,a0.b)),mn=min(a0.r,min(a0.g,a0.b));float sat=smoothstep(.45,.8,(mx-mn)/(mx+.001)),lum=dot(a0,vec3(.3,.59,.11));float gl2=clamp(sat+(1.-smoothstep(.12,.3,lum))*.9,0.,1.);float bumpK=bump*(1.-.85*gl2);float t0=tx(vL);float e=.04;vec3 g=vec3(tx(vL+vec3(e,0,0))-t0,tx(vL+vec3(0,e,0))-t0,tx(vL+vec3(0,0,e))-t0)/e;'+
+ 'g-=N*dot(g,N);N=normalize(N-g*.028*bumpK);'+
  'vec3 alb=pow(vC*tint,vec3(2.2));alb*=.9+.2*t0;alb*=vec3(1.,.985,.95+.05*t0);'+
  'float sh=1.;if(shOn>.5){vec3 sp=vS.xyz/vS.w*.5+.5;float z=sp.z-.0035;sh=0.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){float d=texture2D(sm,sp.xy+vec2(float(a),float(b))/1024.).r;sh+=d<z?0.:1.;}sh/=9.;if(sp.x<0.||sp.x>1.||sp.y<0.||sp.y>1.)sh=1.;}'+
  'float nl=dot(N,l1);float dif=max((nl+.3)/1.3,0.);dif*=dif*.6+.4;float d2=max(dot(N,l2),0.);'+
@@ -105,9 +105,9 @@ const FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprec
  'vec3 key=vec3(1.,.93,.82)*dif*(.35+.65*sh)*1.25;'+
  'vec3 lit=alb*(sky*amb*.78+key*(sh*.78+.22)+vec3(.9,.8,.85)*d2*.16);'+
  'lit+=alb*vec3(.6,.3,.25)*pow(1.-max(dot(N,V),0.),2.)*.10*sh;'+
- 'vec3 H=normalize(l1+V);float nh=max(dot(N,H),0.);float rg=.6+.8*t0;float s=(pow(nh,20.)*.25+pow(nh,80.)*.55)*spec*rg*sh*step(0.,nl);'+
+ 'vec3 H=normalize(l1+V);float nh=max(dot(N,H),0.);float rg=.6+.8*t0;float s=(pow(nh,20.)*.2+pow(nh,70.)*.5+pow(nh,300.)*gl2*1.6)*(spec+gl2*.9)*rg*sh*step(0.,nl);'+
  'float fr=pow(1.-max(dot(N,V),0.),4.)*spec*.35;'+
- 'vec3 col=lit+vec3(s+fr);col=col/(1.+col*.32);col=pow(col,vec3(.4545));gl_FragColor=vec4(col,alpha);}';
+ 'vec3 col=lit+vec3(s+fr);col=col/(1.+col*.55)*1.12;col=pow(col,vec3(.4545));gl_FragColor=vec4(col,alpha);}';
 
 function create(canvas,opt){
   opt=opt||{};

@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var G=GL,M=G.M,Geo=G.Geo,hx=G.hex,mixc=G.mixc,PI=Math.PI,N=8;
-var FLAV={Vanilla:['#F0D79B','#FBF2E4'],Chocolate:['#6A3A24','#C99B6B'],Strawberry:['#F3A6B4','#D43A5E'],Lemon:['#F6E170','#FFF8C8'],Pistachio:['#B4D197','#EEF4DE']};
+var FLAV={Vanilla:['#F5E0AA','#FBF2E4'],Chocolate:['#6A3A24','#C99B6B'],Strawberry:['#F6B6C2','#D43A5E'],Lemon:['#F8E985','#FFF8C8'],Pistachio:['#CADFAA','#EEF4DE']};
 var FROST={Ivory:'#FFF6EA',Rose:'#F5B5C7',Pistachio:'#BEDDA6',Cocoa:'#55301F',Lilac:'#CDB8EC',Saffron:'#F2C14E'};
 var GLAZE={Ivory:'#5A3321',Rose:'#B3174F',Pistachio:'#4C7A3A',Cocoa:'#F5B5C7',Lilac:'#6C4BA6',Saffron:'#8A4B16'};
 var TOP=['Berries','Macarons','Candles','Flowers','Plain'];
@@ -42,7 +42,7 @@ function rosette(c){var g=new Geo(),col=hx(c);
 var BEAD=G.sphere(.05,6,[1,1,1],1,.8,1);
 function beads(g,R,y,r,n,col,seed){for(var i=0;i<n;i++){var an=i*2*PI/n;
   g.push({an:an,m:M.C(M.T(Math.cos(an)*R,y,Math.sin(an)*R),M.S(r/.05)),c:tint(col,.97+.05*hash(i,seed))});}}
-var beadGeo=function(c){var gg=new Geo();gg.add(G.sphere(.05,6,c,1,.8,1));return gg;};
+var beadGeo=function(c){var gg=new Geo();gg.add(G.sphere(.05,12,c,1,.8,1));return gg;};
 
 function profile(R,y0,H){var lip=.07,y1=y0+H,pts=[[R,y0]];
   for(var i=1;i<=6;i++)pts.push([R,y0+(H-lip)*i/6]);
@@ -69,7 +69,7 @@ function sectorGeo(R,y0,H,k,fc,top,sp,fl,nextR,ti,n){
     g.add(G.quad(P(0,y1-.06),P(R,y1-.06),P(R,y1),P(0,y1),fc));});
   return g;}
 
-function biteScale(s){var sizes=[1,.74,.5,.26,0],sc=1;for(var b=0;b<4;b++){var tb=1.25+.6*b;if(s>=tb){var u=clamp((s-tb)/.22,0,1);sc=sizes[b]+(sizes[b+1]-sizes[b])*easeOut(u);}}return sc;}
+function biteScale(s){var N=8,sc=1;for(var b=0;b<N;b++){var tb=1.1+.38*b;if(s>=tb){var u=clamp((s-tb)/.3,0,1);sc=1-(b+easeOut(u))/N;}}return Math.max(sc,0);}
 
 function makeFork(){
   var sil=hx('#D4D8DE'),fk=new Geo();
@@ -119,9 +119,12 @@ Cake.prototype.build=function(){
     var put=function(arr,sec){arr.forEach(function(b){geos[i][sectorOf(b.an,ns[i])].add(beadGeo(b.c),b.m);});};
     var bb=[];beads(bb,t.R+.012,t.y0+.05,.075,Math.round(t.R*2*PI/.13),light,i);put(bb);
     if(!c.drip){var tb=[];beads(tb,t.R-.075,t.y0+t.H+.012,.055,Math.round((t.R-.075)*2*PI/.1),light,i+9);put(tb);}
-    else{var n2=Math.round(t.R*60);for(var q=0;q<n2;q++){var aq=(q+.5)*2*PI/n2,Lq=.09+.035*Math.sin(q*2.7),dq=new Geo();dq.add(G.sphere(.06,8,gz,.3,Lq/.06,1.15));geos[i][sectorOf(aq,ns[i])].add(dq,M.C(M.T(Math.cos(aq)*(t.R+.008),t.y0+t.H-Lq+.012,Math.sin(aq)*(t.R+.008)),M.RY(-aq)));}
-    var n=Math.round(t.R*13);for(var j=0;j<n;j++){var an=(j+.37*Math.sin(j*2.3))*2*PI/n,L=.12+.34*Math.pow(Math.sin(j*1.9+i*1.3),2)+.07*(j%3),w=.045+.03*Math.abs(Math.sin(j*3.1));
-      var dg=new Geo();dg.add(G.sphere(w,10,gz,.4,L/w,1));dg.add(G.sphere(w*1.25,10,gz,.5,1,1),M.T(0,-L+.005,0));
+    else{var tR=t.R,yT=t.y0+t.H,ph=i*1.7;
+    var Lh=function(an){return .07+.035*Math.sin(an*7+ph)+.025*Math.sin(an*17+ph*2);};
+    for(var kk=0;kk<ns[i];kk++){var b0=kk*2*PI/ns[i],b1=(kk+1)*2*PI/ns[i];
+      geos[i][kk].add(G.grid(28,6,function(u,v){var an=b0+(b1-b0)*u,r=tR+.012+.004*Math.sin(an*60);return [r*Math.cos(an),yT+.02-v*(Lh(an)+.03),r*Math.sin(an)];},function(u,v){return tint(gz,1.02-.12*v);}));}
+    var n=Math.round(t.R*13);for(var j=0;j<n;j++){var an=(j+.37*Math.sin(j*2.3))*2*PI/n,L=.14+.3*Math.pow(Math.sin(j*1.9+i*1.3),2)+.07*(j%3),w=.06+.035*Math.abs(Math.sin(j*3.1));
+      var dg=new Geo();dg.add(G.sphere(w,14,gz,.45,L/w,1));dg.add(G.sphere(w*1.25,14,gz,.5,1,1),M.T(0,-L+.005,0));
       geos[i][sectorOf(an,ns[i])].add(dg,M.C(M.T(Math.cos(an)*(t.R+.008),t.y0+t.H-L+.01,Math.sin(an)*(t.R+.008)),M.RY(-an)));}}
   });
   var cg=new Geo(),topGeo=geos[geos.length-1];
@@ -168,7 +171,7 @@ Cake.prototype.slice=function(){
   if(topGone>=3&&!this.cutT)this.cutT=performance.now()/1000;
   if(this.onChange)this.onChange();return true;
 };
-var PL=3.0,PY=-.53,END=1.25+.6*3+.55;
+var PL=3.0,PY=-.53,END=1.1+.38*8+.4;
 Cake.prototype.frame=function(dt,t){
   var E=this.E,now=performance.now()/1000;
   E.begin();
@@ -198,13 +201,7 @@ Cake.prototype.frame=function(dt,t){
     var pa=clamp(u/.5,0,1)*(1-clamp((u-(END-.3))/.3,0,1));
     E.draw(this.pshadow,M.C(M.T(cx2*PL,0,cz2*PL),M.S(pa*ps,1,pa*ps)),{alpha:.3,flat:true,spec:0});
     E.draw(this.dplate,M.C(M.T(cx2*PL,PY-.05,cz2*PL),M.S(pa*ps,1,pa*ps)),{spec:.5});
-    var sxx=biteScale(u),tipRad=PL+(R2-r02)-sxx*R2+.2;
-    var d=0;for(var b=0;b<4;b++){var tb=1.25+.6*b-.3,uu=(u-tb)/.6;if(uu>0&&uu<1)d=Math.sin(PI*uu);}
-    var top=PY+T2.H,yTip=top+.8*(1-d)-.08*d;
-    var appear=easeOut(clamp((u-.5)/.4,0,1))*(1-clamp((u-(END-.25))/.25,0,1));
-    if(appear>.02){var rad=tipRad+(1-appear)*1.2;
-      E.draw(this.fork,M.C(M.T(cx2*rad,yTip,cz2*rad),M.RY(PI/2-s2.a),M.RX(-.7),M.S(1.05)),{spec:.9});}
-  }
+      }
 };
 window.Cake=Cake;window.CK={FLAV:FLAV,FROST:FROST,TOP:TOP,BASE:BASE,SERVES:SERVES,N:N};
 
