@@ -21,7 +21,7 @@
 <header class="bar">
   <div class="bar-in">
     <a class="logo" href="#top" aria-label="Norquist and Vale Construction, home"><span class="mark" aria-hidden="true">N<i>V</i></span><span>Norquist &amp; Vale</span></a>
-    <nav aria-label="Main"><a href="#sectors">Markets</a><a href="#projects">Projects</a><a href="#approach">Approach</a></nav>
+    <nav aria-label="Main"><a href="#sectors">Markets</a><a href="#projects">Projects</a><a href="#sb">Schedule</a><a href="#approach">Approach</a></nav>
     <a class="btn sm" href="#rfp">Request a proposal</a>
   </div>
 </header>
@@ -79,6 +79,37 @@
   </div>
 </section>
 
+<section class="sb wrap" id="sb">
+  <h2>Sketch your schedule</h2>
+  <p class="sb-lead">Choose a building and the conditions on site. The bars show how the phases overlap, and the budget range and finish date follow.</p>
+  <div class="sb-grid">
+    <div class="sb-ctl">
+      <fieldset id="sb-type" class="sb-types"><legend>Building</legend>
+        <button type="button" data-t="clinic" aria-pressed="true">Clinic</button>
+        <button type="button" data-t="office" aria-pressed="false">Office fit-out</button>
+        <button type="button" data-t="mid" aria-pressed="false">Mid-rise</button>
+        <button type="button" data-t="ware" aria-pressed="false">Warehouse</button>
+      </fieldset>
+      <label class="sb-sl"><span>Size: <output id="sb-sfo">12,000</output> sq ft</span><input id="sb-sf" type="range" min="4000" max="120000" step="1000" value="12000"></label>
+      <div class="sb-row"><span>Floors</span><div id="sb-fl" class="sb-tog"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button></div></div>
+      <div class="sb-row"><span>Building stays occupied</span><button type="button" id="sb-occ" class="sb-sw" aria-pressed="false">Off</button></div>
+      <div class="sb-row"><span>Fast-track the schedule</span><button type="button" id="sb-fast" class="sb-sw" aria-pressed="false">Off</button></div>
+    </div>
+    <div class="sb-out">
+      <div class="sb-axis" id="sb-axis" aria-hidden="true"></div>
+      <div id="sb-rows" class="sb-rows"></div>
+      <p class="sb-unit">Weeks from notice to proceed</p>
+      <div class="sb-sum">
+        <div><span>Duration</span><strong id="sb-mo"></strong></div>
+        <div><span>Budget range</span><strong id="sb-bud"></strong></div>
+      </div>
+      <ul id="sb-mil" class="sb-mil"></ul>
+      <p class="sb-note">Early planning numbers for central Ohio. We firm them up with drawings and subcontractor bids.</p>
+      <a class="btn" id="sb-send" href="#rfp">Send this plan to preconstruction</a>
+    </div>
+  </div>
+</section>
+
 <section class="rfp" id="rfp">
   <div class="wrap rfp-in">
     <div>
@@ -103,6 +134,7 @@
 </main>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 Norquist &amp; Vale Construction</span><span>Columbus, Ohio</span></div></footer>
 <a class="fab" href="tel:+16145550127" aria-label="Call Norquist and Vale"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
-<script src="app.js?v=1" defer></script>
+<script src="schedule.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
