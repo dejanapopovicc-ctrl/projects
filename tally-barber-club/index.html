@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally Barber Club | Barbershop in Chicago, IL</title>
+<meta name="description" content="Tally Barber Club is a barbershop in Chicago's Logan Square. Pick your barber, build your visit, see open times, check the walk-in wait.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Tally Barber Club","telephone":"+1-312-555-0193","address":{"@type":"PostalAddress","streetAddress":"2711 N Milwaukee Ave","addressLocality":"Chicago","addressRegion":"IL"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The shop, barbers and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Tally Barber Club, home"><b>TALLY</b><span>Barber Club</span></a>
+  <nav aria-label="Main"><a href="#book">Book</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#custom">Custom</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+13125550193">312 555 0193</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-l">
+    <h1>Fades by appointment.<br>Walk-ins until six.</h1>
+    <p>Three barbers, six chairs, no hard sell. Pick who cuts, choose what you need, and see which times are really free.</p>
+    <div class="wait" id="wait" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="wait-t">Checking the chairs</span></div>
+    <a class="btn" href="#book">Book a chair</a>
+  </div>
+  <div class="hero-r"><img fetchpriority="high" src="https://unsplash.com/photos/PDDvMlScofU/download?force=true&w=1000" alt="Barber trimming the side of a client's head with clippers, steam rising"></div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Build your visit</h2>
+    <div class="bk">
+      <div class="bk-l">
+        <fieldset class="f"><legend>1. Who cuts</legend>
+          <div class="bs" id="bs"></div>
+        </fieldset>
+        <fieldset class="f"><legend>2. What you need</legend>
+          <div class="sv" id="sv"></div>
+        </fieldset>
+      </div>
+      <div class="bk-r">
+        <div class="sum" aria-live="polite">
+          <p class="sum-k">Your visit</p>
+          <p class="sum-t" id="sum-t">Pick a service</p>
+          <p class="sum-m" id="sum-m"></p>
+        </div>
+        <fieldset class="f"><legend>3. Pick a time</legend>
+          <div class="wk" id="wk" role="group" aria-label="Open times"></div>
+          <p class="hint" id="hint">Times that fit your visit length are shown. Struck-through times are taken.</p>
+        </fieldset>
+        <form id="bf" novalidate>
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit">Request this chair</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, tax not included</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>On the chairs</h2>
+  <div class="trio">
+    <figure><img loading="lazy" src="https://unsplash.com/photos/ydd_DCROCTA/download?force=true&w=900" alt="Barber trimming a young man's hair with clippers"><figcaption>Skin fade into a textured top.</figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/cUglfI6MW6Q/download?force=true&w=1000" alt="Barbershop interior with a barber cutting hair in front of a mirror"><figcaption>The shop floor on a Saturday morning.</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Something specific</h2>
+    <p>A pattern, a grey blend, a beard that needs a plan. Send a photo and what you want, and the barber who suits it replies with a price and a time.</p>
+    <a class="btn" href="mailto:chairs@tallybarberclub.example?subject=Custom%20cut">Send a photo and a note</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send a photo</b><span>Your hair now, plus the cut you are after.</span></li>
+    <li><b>A barber replies</b><span>With a price, a length of time and anything to do before you come.</span></li>
+    <li><b>You book it</b><span>Pick the time above, or ask for another.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+13125550193">312 555 0193</a></p>
+      <p>2711 N Milwaukee Ave, Chicago, IL 60647<br>chairs@tallybarberclub.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Tuesday to Friday</dt><dd>10 am to 8 pm</dd></div>
+      <div><dt>Saturday</dt><dd>9 am to 6 pm</dd></div>
+      <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Tally Barber Club</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
