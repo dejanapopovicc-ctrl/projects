@@ -11,18 +11,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"GeneralContractor","name":"Norquist & Vale Construction","description":"Commercial general contractor in Columbus, Ohio: preconstruction, construction management and tenant improvements.","telephone":"+1-614-555-0127","email":"preconstruction@norquistvale.example","areaServed":"Central Ohio"}
+{"@context":"https://schema.org","@type":"GeneralContractor","name":"Norquist & Vale Construction","description":"Commercial general contractor in Columbus, Ohio: preconstruction, construction management and tenant improvements.","telephone":"+1-614-555-0127","email":"preconstruction@norquistvale.example","areaServed":"Central Ohio","address":{"@type":"PostalAddress","addressLocality":"Columbus","addressRegion":"OH","addressCountry":"US"}}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, its people and its numbers are fictional.</p>
 <header class="bar">
   <div class="bar-in">
     <a class="logo" href="#top" aria-label="Norquist and Vale Construction, home"><span class="mark" aria-hidden="true">N<i>V</i></span><span>Norquist &amp; Vale</span></a>
-    <nav aria-label="Main"><a href="#sectors">Markets</a><a href="#projects">Projects</a><a href="#sb">Schedule</a><a href="#prices">Budgets</a><a href="#approach">Approach</a></nav>
-    <a class="btn sm" href="#rfp">Request a proposal</a>
+    <nav aria-label="Main"><a href="#proof">Track record</a><a href="#sectors">Markets</a><a href="#projects">Projects</a><a href="#sb">Schedule</a><a href="#prices">Budgets</a><a href="#approach">Approach</a></nav>
+    <a class="btn sm" href="#rfp">Get a proposal</a>
   </div>
 </header>
 <main id="main">
@@ -30,7 +31,7 @@
   <div class="hero-grid">
     <div class="hero-txt">
       <h1>Commercial construction that finishes when we said it would.</h1>
-      <p>Norquist &amp; Vale is a general contractor for healthcare, office and light industrial owners in central Ohio. We price early, plan the schedule with you and report plainly.</p>
+      <p>For owners and facility managers of healthcare, office and light industrial buildings in Columbus and across central Ohio. We price early, plan the schedule with you and report plainly.</p>
       <div class="acts"><a class="btn" href="#rfp">Request a proposal</a><a class="link" href="tel:+16145550127">(614) 555-0127</a></div>
     </div>
     <figure class="hero-fig">
@@ -38,6 +39,22 @@
       <svg class="dim" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 3v14M199 3v14M1 10h198" stroke="currentColor" fill="none" stroke-width="1.2"/></svg>
     </figure>
   </div>
+</section>
+
+<section class="proof wrap" id="proof" aria-labelledby="ph">
+  <h2 id="ph">Why owners hire us a second time</h2>
+  <div class="tb">
+    <div><strong>21</strong><span>years building in central Ohio</span></div>
+    <div><strong>94%</strong><span>of projects finished on or before the contract date</span></div>
+    <div><strong>0.71</strong><span>safety rating (EMR). The industry average is 1.0.</span></div>
+    <div><strong>$60M</strong><span>bonding capacity for a single project</span></div>
+  </div>
+  <ul class="rows who">
+    <li><h3>Dan Norquist, President</h3><p>28 years in commercial construction. Reviews every proposal and every closeout himself.</p></li>
+    <li><h3>Priya Vale, Preconstruction</h3><p>Former estimator. Prices your drawings at each stage so the budget holds when bids arrive.</p></li>
+    <li><h3>Your superintendent</h3><p>One named person on site every day, OSHA 30 certified. Your project manager returns calls within 2 hours.</p></li>
+  </ul>
+  <p class="lic">Licensed general contractor in Ohio. Insured and bonded. Member of the Associated General Contractors of Ohio.</p>
 </section>
 
 <section class="sectors wrap" id="sectors">
@@ -52,7 +69,7 @@
 <section class="projects" id="projects">
   <div class="wrap">
     <h2>Selected projects</h2>
-    <div class="proj-grid">
+    <div class="proj-grid" id="work">
       <div class="list" role="tablist" aria-label="Projects">
         <button role="tab" aria-selected="true" data-i="0" data-img="clinic"><b>Eastside medical clinic</b><span>Healthcare, new construction</span></button>
         <button role="tab" aria-selected="false" data-i="1" data-img="office"><b>Riverside office suites</b><span>Tenant improvement, occupied building</span></button>
@@ -105,7 +122,7 @@
       </div>
       <ul id="sb-mil" class="sb-mil"></ul>
       <p class="sb-note">Early planning numbers for central Ohio. We firm them up with drawings and subcontractor bids.</p>
-      <a class="btn" id="sb-send" href="#rfp">Send this plan to preconstruction</a>
+      <a class="btn" id="sb-send" href="#rfp">Send this plan</a>
     </div>
   </div>
 </section>
@@ -124,7 +141,7 @@
 </section>
 
 <section class="rfp" id="rfp">
-  <div class="wrap rfp-in">
+  <div class="wrap rfp-in" id="find">
     <div>
       <h2>Tell us what you are planning.</h2>
       <p>Send the project type, location and target dates. A preconstruction manager will reply to set up a call.</p>
@@ -135,11 +152,11 @@
         <li>Mon to Fri, 7:30 am to 5 pm</li>
       </ul>
     </div>
-    <form id="f">
+    <form id="bf">
       <label>Name and company<input name="name" autocomplete="name" required></label>
       <label>Email<input type="email" name="email" autocomplete="email" required></label>
       <label>Project type<select name="type"><option>Healthcare</option><option>Office or tenant improvement</option><option>Light industrial or retail</option><option>Other</option></select></label>
-      <label>Location and target dates<textarea name="msg" rows="3"></textarea></label>
+      <label>Location and target dates<textarea name="note" rows="3"></textarea></label>
       <button class="btn" type="submit">Send request</button>
     </form>
   </div>
@@ -147,7 +164,7 @@
 </main>
 <footer class="foot"><div class="wrap"><span>&copy; 2026 Norquist &amp; Vale Construction</span><span>Columbus, Ohio</span></div></footer>
 <a class="fab" href="tel:+16145550127" aria-label="Call Norquist and Vale"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
-<script src="schedule.js?v=1" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="schedule.js?v=2" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

@@ -64,9 +64,10 @@
   fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.fl=+b.dataset.n;fl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw();});
   occ.addEventListener('click',function(){S.occ=!S.occ;occ.setAttribute('aria-pressed',S.occ);occ.textContent=S.occ?'On':'Off';draw();});
   fast.addEventListener('click',function(){S.fast=!S.fast;fast.setAttribute('aria-pressed',S.fast);fast.textContent=S.fast?'On':'Off';draw();});
+  var nt=document.querySelector('#bf textarea');if(nt)nt.addEventListener('input',function(){nt.dataset.dirty='1'});
   send.addEventListener('click',function(){
-    var m=model(),ta=document.querySelector('#f textarea'),sel=document.querySelector('#f [name=type]');
-    if(ta) ta.value='Schedule from the planner: '+T[S.t].n+', '+S.sf.toLocaleString('en-US')+' sq ft, '+S.fl+' floor(s)'+(S.occ?', occupied building':'')+(S.fast?', fast-track':'')+'. About '+(m.wk/4.345).toFixed(1)+' months, budget '+bud.textContent+'.';
+    var m=model(),ta=document.querySelector('#bf textarea'),sel=document.querySelector('#bf [name=type]');
+    if(ta&&!ta.dataset.dirty) ta.value='Schedule from the planner: '+T[S.t].n+', '+S.sf.toLocaleString('en-US')+' sq ft, '+S.fl+' floor(s)'+(S.occ?', occupied building':'')+(S.fast?', fast-track':'')+'. About '+(m.wk/4.345).toFixed(1)+' months, budget '+bud.textContent+'.';
   });
   draw();
 })();

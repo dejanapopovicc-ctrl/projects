@@ -17,10 +17,12 @@
       if(n){e.preventDefault();var t=tabs[(i+n+tabs.length)%tabs.length];t.focus();show(t);}
     });
   });
-  var f=document.getElementById('f');
+  var f=document.getElementById('bf');
+  /* the schedule planner fills the note; typing in it marks it dirty so the planner stops overwriting */
+  var noteEl=document.querySelector('#bf textarea[name=note]');if(noteEl)noteEl.addEventListener('input',function(){noteEl.dataset.dirty='1';});
   if(f){f.addEventListener('submit',function(e){
     e.preventDefault();var d=new FormData(f);
-    var body='Name and company: '+d.get('name')+'\nEmail: '+d.get('email')+'\nProject type: '+d.get('type')+'\n\n'+(d.get('msg')||'');
+    var body='Name and company: '+d.get('name')+'\nEmail: '+d.get('email')+'\nProject type: '+d.get('type')+'\n\n'+(d.get('note')||'');
     location.href='mailto:preconstruction@norquistvale.example?subject='+encodeURIComponent('Proposal request')+'&body='+encodeURIComponent(body);
   });}
 })();

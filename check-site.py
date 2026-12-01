@@ -66,7 +66,7 @@ with sync_playwright() as pw:
             hero=pg.evaluate("(()=>{const h=document.querySelector('h1');const s=h.closest('section,header,div.hero')||h.parentElement;return {h:h.textContent.trim(),t:s.innerText}})()")
             if not __import__('re').search(r'\bFor [A-Za-z]',hero['t']):bad.append('hero does not say who it is for (needs a sentence starting "For ...")')
             if len(hero['h'].split())>9:bad.append('h1 longer than 9 words')
-            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber|counsel|therap|florist|flower|bouquet|cake|bak|restaurant|tattoo|dental|dentist',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
+            if not __import__('re').search(r'dog|patio|fire pit|garden|desert|native|move|senior|lawn|car|auto|hair|salon|clean|mov|lawn|garden|plumb|heat|cool|HVAC|pet|groom|walk|board|repair|tire|barber|counsel|therap|florist|flower|bouquet|cake|bak|restaurant|tattoo|dental|dentist|construct|contractor|building',hero['h'],__import__('re').I):bad.append('h1 does not name what the business does')
         imgs=pg.evaluate("[...document.images].filter(i=>!i.alt).length")
         if imgs:bad.append(f'{imgs} images without alt')
     b.close()
