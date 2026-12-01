@@ -31,7 +31,7 @@
   function setNote(){
     var nt=document.querySelector('#bf textarea[name=note]');if(!nt||nt.dataset.dirty)return;
     var c=C.filter(function(x){return x.id===S.c})[0];
-    nt.value='My routine plan: '+(c?c.n:'')+' curls, porosity '+S.por+', '+S.wash+' wash(es) a week, goal '+S.goal+'.';
+    nt.value='My routine plan: '+(c?c.n:'')+', porosity '+S.por+', '+S.wash+' wash(es) a week, goal '+S.goal+'.';
   }
   function build(){
     setNote();
