@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coil &amp; Crown | Curly and textured hair studio in Atlanta, GA</title>
+<meta name="description" content="Coil &amp; Crown is a curly and textured hair studio in Atlanta. Find your curl pattern, build a weekly routine, and book the salon visits that go with it.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Coil & Crown","telephone":"+1-404-555-0172","address":{"@type":"PostalAddress","streetAddress":"880 Edgewood Ave NE","addressLocality":"Atlanta","addressRegion":"GA"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The studio, people and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#top" aria-label="Coil and Crown, home"><svg viewBox="0 0 60 40" width="46" height="31" aria-hidden="true"><path d="M3 30c8-22 16 6 8 4s-2-26 10-18 0 22-4 16 4-20 14-14-2 20-6 14 6-18 14-12" fill="none" stroke="#4A2A7A" stroke-width="3.4" stroke-linecap="round"/></svg><span>Coil <i>&amp;</i> Crown</span></a>
+    <nav aria-label="Main"><a href="#routine">Routine builder</a><a href="#menu">Prices</a><a href="#work">Work</a><a href="#custom">Big days</a><a href="#visit">Visit</a></nav>
+    <a class="call" href="tel:+14045550172">404 555 0172</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-l">
+    <h1>Hair that curls gets its own plan.</h1>
+    <p>Pick the curl that looks like yours, say how it feels, and get a week-by-week routine plus the salon visits that fit it.</p>
+    <a class="btn" href="#routine">Build my routine</a>
+  </div>
+  <div class="hero-r"><img fetchpriority="high" src="https://unsplash.com/photos/z9r0fPD-z0U/download?force=true&w=900" alt="Woman with long dark curls looking at the camera"></div>
+</section>
+
+<section class="rb" id="routine" aria-labelledby="rh">
+  <div class="wrap">
+    <h2 id="rh">Routine builder</h2>
+    <div class="rb-grid">
+      <div class="rb-in">
+        <fieldset class="f"><legend>Which curl looks most like yours?</legend><div class="curls" id="curls"></div></fieldset>
+        <fieldset class="f"><legend>Drop a clean strand in a glass of water. What happens in two minutes?</legend>
+          <div class="seg" id="por">
+            <button type="button" data-v="low" aria-pressed="false">It floats</button>
+            <button type="button" data-v="med" aria-pressed="true">It hangs in the middle</button>
+            <button type="button" data-v="high" aria-pressed="false">It sinks</button>
+          </div>
+        </fieldset>
+        <fieldset class="f"><legend>How many times a week do you wash?</legend>
+          <div class="seg" id="wash">
+            <button type="button" data-v="1" aria-pressed="false">Once</button>
+            <button type="button" data-v="2" aria-pressed="true">Twice</button>
+            <button type="button" data-v="3" aria-pressed="false">Three or more</button>
+          </div>
+        </fieldset>
+        <fieldset class="f"><legend>What do you want most?</legend>
+          <div class="seg" id="goal">
+            <button type="button" data-v="define" aria-pressed="true">Definition</button>
+            <button type="button" data-v="moist" aria-pressed="false">Moisture</button>
+            <button type="button" data-v="length" aria-pressed="false">Length</button>
+            <button type="button" data-v="volume" aria-pressed="false">Volume</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="rb-out" aria-live="polite">
+        <div class="pat"><svg id="pat" viewBox="0 0 320 120" role="img" aria-label="Drawing of the chosen curl pattern"></svg><p id="pat-t"></p></div>
+        <h3>Your week</h3>
+        <table class="wkt"><tbody id="wkb"></tbody></table>
+        <h3>At the salon</h3>
+        <ul class="sal" id="sal"></ul>
+        <form id="bf" novalidate>
+          <p class="lead2">Request these visits. We reply to confirm a time.</p>
+          <div class="days" id="days" role="group" aria-label="Days that work"></div>
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit">Request these visits</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu wrap" id="menu">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars. Length and density change the final price, and we tell you before we start.</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">From</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>Heads we have worked on</h2>
+    <div class="row">
+      <figure><img loading="lazy" src="https://unsplash.com/photos/M2l8PLEIc-4/download?force=true&w=800" alt="Person with long loose curls standing among plants"><figcaption>Long curls, trimmed one section at a time.</figcaption></figure>
+      <figure><img loading="lazy" src="https://unsplash.com/photos/F-kbFw6l0l0/download?force=true&w=800" alt="Close-up of a woman with a tight curly cut"><figcaption>A shaped coil cut with room to grow.</figcaption></figure>
+      <figure><img loading="lazy" src="https://unsplash.com/photos/W9dXlEnZFgw/download?force=true&w=800" alt="Smiling woman with loose brown curls"><figcaption>Soft curls with a loose wash-and-go finish.</figcaption></figure>
+    </div>
+    <div class="prod">
+      <img loading="lazy" src="https://unsplash.com/photos/omY18KP7_Cw/download?force=true&w=900" alt="Jar of hair mask next to a plant on a table">
+      <p>Everything we use at the basin is also on the shelf, with the full ingredient list on the label. Ask what to pick, or what to skip.</p>
+    </div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Big days need a plan</h2>
+    <p>A wedding, a shoot, a big move from relaxed hair to your natural texture. Tell us the date and the goal and we write a plan backwards from it.</p>
+    <a class="btn" href="mailto:hello@coilandcrown.example?subject=Plan%20for%20a%20big%20day">Send us the date</a>
+  </div>
+  <ol class="cs">
+    <li><b>You tell us the date</b><span>And the hair you have now, with a photo if you can.</span></li>
+    <li><b>We count back</b><span>Trims, treatments and trial styles, placed on the calendar.</span></li>
+    <li><b>You get it in writing</b><span>Dates, costs and what to do at home in between.</span></li>
+  </ol>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-in">
+    <div>
+      <h2>Visit</h2>
+      <p class="big"><a href="tel:+14045550172">404 555 0172</a></p>
+      <p>880 Edgewood Ave NE, Atlanta, GA 30312<br>hello@coilandcrown.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Wednesday to Friday</dt><dd>10 am to 7 pm</dd></div>
+      <div><dt>Saturday</dt><dd>9 am to 5 pm</dd></div>
+      <div><dt>Sunday to Tuesday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Coil &amp; Crown</span><span>Demo concept, fictional business</span></div></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
