@@ -15,4 +15,8 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `boat-buddyz/` mobilno održavanje brodova, Perth (EN demo, noindex)
 - `done-today/` zadaci istog dana, Winchester (EN demo, noindex)
 
+- `harrow-finch/` izmišljeni graditelj kuća, Asheville NC (EN, noindex)
+- `kestrel-ridge/` izmišljena krovna firma, Boise ID (EN, noindex)
+- `norquist-vale/` izmišljeni komercijalni izvođač, Columbus OH (EN, noindex)
+
 Dizajn svakog sajta: `design-log.md`.
