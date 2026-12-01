@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedar Row Outdoor Living | Patios and stonework in Boise, ID</title>
+<meta name="description" content="Cedar Row builds patios, seating walls, fire pits and pergolas in Boise. Draw your patio to scale, pick a material and see the price range and the build days before you book.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Cedar Row Outdoor Living","telephone":"+1-208-555-0148","address":{"@type":"PostalAddress","streetAddress":"412 S Orchard St","addressLocality":"Boise","addressRegion":"ID","postalCode":"83705"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Cedar Row Outdoor Living, home"><svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><rect width="34" height="26" fill="#2F4858"/><path d="M0 13h34M11 0v13M23 13v13" stroke="#F2EFE9" stroke-width="2"/><rect x="24" y="14" width="9" height="11" fill="#B4552D"/></svg>Cedar Row<span>Outdoor Living</span></a>
+  <nav aria-label="Main"><a href="#planner">Patio planner</a><a href="#how">How it goes</a><a href="#prices">Rates</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+12085550148">208 555 0148</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <figure class="ph"><img src="https://images.unsplash.com/photo-1762608675427-09ac2dbd1540?w=1800&q=75&fm=jpg&auto=format" alt="Slate patio under a flat roof with a white sofa, chairs and a low table beside tall grasses" width="1800" height="1200" fetchpriority="high"></figure>
+  <div class="hrow">
+    <div class="slab">
+      <h1>Draw your patio. See the price.</h1>
+      <p>Set the size, pick the stone and add a fire pit or a pergola. Cedar Row shows the plan to scale and a price range for Boise yards.</p>
+      <p class="hbtn"><a class="bigcall" href="tel:+12085550148"><span>Call the shop, Mon to Sat</span>208 555 0148</a><a class="btn ghost" href="#planner">Draw your patio</a></p>
+    </div>
+    <ul class="from" aria-label="Starting prices">
+      <li><b>Patio, from $3,500</b><span>Concrete pavers at $19 a square foot, minimum job $3,500.</span></li>
+      <li><b>Fire pit, from $1,600</b><span>Stone ring, wood burning, set into the patio.</span></li>
+      <li><b>Cedar pergola, from $5,500</b><span>12 by 12 ft, posts set in concrete footings.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="plan wrap" id="planner" aria-labelledby="ph">
+  <h2 id="ph">Patio planner</h2>
+  <p class="lead">Move the sliders. The plan redraws at one foot to every ten pixels and the price follows.</p>
+  <div class="pg">
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <label>Width, along the house <output id="o-w">20 ft</output><input type="range" id="w" min="10" max="40" step="1" value="20"></label>
+      <label>Depth, out from the house <output id="o-d">16 ft</output><input type="range" id="d" min="10" max="30" step="1" value="16"></label>
+      <fieldset class="chips"><legend>Surface</legend>
+        <label><input type="radio" name="mat" value="0" checked><span>Concrete pavers</span></label>
+        <label><input type="radio" name="mat" value="1"><span>Stamped concrete</span></label>
+        <label><input type="radio" name="mat" value="2"><span>Natural flagstone</span></label>
+        <label><input type="radio" name="mat" value="3"><span>Bluestone</span></label>
+      </fieldset>
+      <fieldset class="chips"><legend>Add to the patio</legend>
+        <label><input type="checkbox" id="fp" checked><span>Stone fire pit, wood burning</span></label>
+        <label><input type="checkbox" id="sw"><span>Seating wall along the far edge</span></label>
+        <label><input type="checkbox" id="pg2"><span>Cedar pergola, 12 by 12 ft, on the house side</span></label>
+        <label><input type="checkbox" id="lt"><span>Low voltage lights</span></label>
+      </fieldset>
+      <p class="small" id="pnote"></p>
+    </form>
+    <div class="res" aria-live="polite">
+      <svg id="plan" viewBox="0 0 480 350" role="img" aria-label="Top view plan of the patio drawn to scale"></svg>
+      <div class="ticket">
+        <p class="big" id="r-tot">$0</p>
+        <p id="r-sub"></p>
+      </div>
+      <dl class="brk" id="brk"></dl>
+      <p class="go"><a class="btn" href="#book">Book a free site visit</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="bh">
+  <div class="book-t">
+    <h2 id="bh">Book a free site visit</h2>
+    <p>A designer comes to the yard, measures it, checks the slope and the soil and marks the plan with paint. You get a fixed price in writing within three working days.</p>
+    <p class="step">Step 2 of 2. Step 1 was the planner above.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Best day for the visit<input type="date" name="date"></label>
+    <label>Home ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="83705"></label>
+    <label class="wide">Your patio<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">How a patio gets built</h2>
+  <ol class="route">
+    <li><b>Site visit</b><span>Day 1. We measure, probe the soil and mark the outline with paint. About 45 minutes.</span></li>
+    <li><b>Plan and price</b><span>Within 3 working days. A drawing, the materials and one fixed price on two pages.</span></li>
+    <li><b>Dig line and permits</b><span>Week 1 to 2. We call 811 for the utility marks and file what the city asks for.</span></li>
+    <li><b>Build</b><span>3 to 9 working days. Dig, compact the base, set the stone, finish the edges.</span></li>
+    <li><b>Walkthrough</b><span>Last day. We walk it with you, sweep the joints and haul the spoil.</span></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Price by surface</h2>
+  <p class="lead">Installed prices include excavation, a compacted gravel base, edge restraint and haul-away. Add-ons are priced in the planner.</p>
+  <table class="pt">
+    <caption>Installed patio price by size and surface. The minimum job is $3,500.</caption>
+    <thead><tr><th scope="col">Surface</th><th scope="col">Per sq ft</th><th scope="col">200 sq ft</th><th scope="col">320 sq ft</th><th scope="col">480 sq ft</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Surface">Concrete pavers</th><td data-l="Per sq ft">$19</td><td data-l="200 sq ft">$3,800</td><td data-l="320 sq ft">$6,080</td><td data-l="480 sq ft">$9,120</td></tr><tr><th scope="row" data-l="Surface">Stamped concrete</th><td data-l="Per sq ft">$15</td><td data-l="200 sq ft">$3,500</td><td data-l="320 sq ft">$4,800</td><td data-l="480 sq ft">$7,200</td></tr><tr><th scope="row" data-l="Surface">Natural flagstone</th><td data-l="Per sq ft">$34</td><td data-l="200 sq ft">$6,800</td><td data-l="320 sq ft">$10,880</td><td data-l="480 sq ft">$16,320</td></tr><tr><th scope="row" data-l="Surface">Bluestone</th><td data-l="Per sq ft">$39</td><td data-l="200 sq ft">$7,800</td><td data-l="320 sq ft">$12,480</td><td data-l="480 sq ft">$18,720</td></tr></tbody>
+  </table>
+  <p class="small">A curved edge adds $1 per square foot. A slope of more than one foot across the patio needs a retaining step, priced at the site visit.</p>
+</section>
+
+<figure class="band"><img src="https://images.unsplash.com/photo-1625335412895-e8133ea7ad85?w=1800&q=75&fm=jpg&auto=format" alt="Dry stone wall built from rounded and flat stones with a slate cap along the top" width="1800" height="700" loading="lazy"></figure>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Stonework from the yard</h2>
+  <ul class="mos">
+    <li class="tall"><figure><img src="https://images.unsplash.com/photo-1780838446281-9394772d07a8?w=1000&q=75&fm=jpg&auto=format" alt="Circular paver patio edged with upright granite blocks and framed by shrubs and tall grass" width="1000" height="1250" loading="lazy"><figcaption>A round paver floor with a granite edge</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1654546493292-7df731737090?w=900&q=75&fm=jpg&auto=format" alt="Paver patio with a fire bowl, two reclining chairs and a stone wall behind" width="900" height="675" loading="lazy"><figcaption>Pavers below a fieldstone wall</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1693834485948-e90a1e2c88ec?w=900&q=75&fm=jpg&auto=format" alt="Wood fire burning inside a ring of large stones on gravel" width="900" height="675" loading="lazy"><figcaption>A stone ring on a gravel floor</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1759390304699-5c389476ca80?w=900&q=75&fm=jpg&auto=format" alt="Stepping stones set in small pebbles running through ferns and tall grass" width="900" height="675" loading="lazy"><figcaption>Stepping stones through the planting</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1715090576114-c07384af2069?w=900&q=75&fm=jpg&auto=format" alt="Gravel patio beside a white house with a cushioned sofa, a round table and a rail fence" width="900" height="675" loading="lazy"><figcaption>A gravel sitting area by the house</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">Why we draw first</h2>
+    <ul class="ruled">
+      <li><b>One fixed price.</b> The number on the plan is the number you pay unless you change the plan.</li>
+      <li><b>Six inches of base.</b> Compacted three-quarter gravel under every patio, so Boise frost does not lift the stone.</li>
+      <li><b>Slope away from the house.</b> A quarter inch per foot, checked with a level before the first stone goes down.</li>
+      <li><b>Joints filled twice.</b> Polymeric sand on the last day and a second sweep two weeks later at no charge.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="mats wrap" id="mats" aria-labelledby="mh">
+  <h2 id="mh">Choosing the surface</h2>
+  <div class="four">
+    <div><h3>Concrete pavers</h3><p>Small units that can be lifted and relaid. Many colours and patterns. A good fit for curves and for yards with tree roots.</p></div>
+    <div><h3>Stamped concrete</h3><p>One poured slab with a pattern pressed in. The lowest price per square foot. Cracks are cut into planned joints.</p></div>
+    <div><h3>Natural flagstone</h3><p>Irregular sandstone slabs with real colour variation. Each stone is cut and fitted by hand, which is why it costs more.</p></div>
+    <div><h3>Bluestone</h3><p>Dense grey-blue slabs with a flat face. Stays cooler underfoot than dark pavers and looks the same in January and July.</p></div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <figure class="cphoto"><img src="https://images.unsplash.com/photo-1598947913539-84475228440d?w=1000&q=75&fm=jpg&auto=format" alt="Cedar pergola beams with metal brackets seen from below against a bright sky" width="1000" height="1000" loading="lazy"></figure>
+  <div>
+    <h2 id="cuh">Custom work</h2>
+    <ul class="ruled">
+      <li><b>Built-in kitchens.</b> A stone or block island with a grill, a counter and a gas line. From $9,500.</li>
+      <li><b>Stairs and landings.</b> Stone treads that match your patio, with a set rise and a firm handrail. From $320 per step.</li>
+      <li><b>Retaining walls.</b> Block or fieldstone, built with drainage behind. From $85 per face foot.</li>
+      <li><b>Gas fire features.</b> A burner set in a stone table or bowl, run from your gas line. From $3,800.</li>
+    </ul>
+    <p class="hbtn"><a class="btn" href="mailto:ops@cedarrow.example?subject=Custom%20work%20for%20my%20yard">Email us about custom work</a></p>
+  </div>
+</section>
+
+<section class="area wrap" id="area" aria-labelledby="ah">
+  <h2 id="ah">Where we build</h2>
+  <p class="lead">Boise and the Treasure Valley, within 25 miles of our yard on Orchard Street.</p>
+  <ul class="cols"><li>Boise</li><li>Meridian</li><li>Eagle</li><li>Garden City</li><li>Star</li><li>Kuna</li><li>Nampa</li><li>Caldwell</li><li>Middleton</li><li>Boise Bench</li><li>Harris Ranch</li><li>Hidden Springs</li></ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>Does the price include a permit?</summary><p>Yes, where a permit is needed. Pergolas and walls over four feet usually need one. We file it and the fee is on the plan.</p></details>
+  <details><summary>How long does a patio take?</summary><p>A 320 square foot patio takes three to four working days. Add a day for a seating wall and two for a pergola.</p></details>
+  <details><summary>Can I use the patio right after?</summary><p>Pavers and flagstone can take foot traffic the same day. Poured concrete needs three days for walking and seven for furniture.</p></details>
+  <details><summary>What happens to my lawn?</summary><p>We lay plywood on the access path and leave the lawn edge level with the stone. Torn turf is patched with sod.</p></details>
+  <details><summary>Is there a warranty?</summary><p>Five years on settling and heaving of the base. Stone, concrete and finishes carry the maker's own terms.</p></details>
+  <details><summary>When do you build?</summary><p>March to November. We book winter slots for design, and a plan signed in January starts when the ground thaws.</p></details>
+  <details><summary>How do I pay?</summary><p>A third at signing, a third when the stone arrives and the rest on the walkthrough. Card or check.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call the shop</h2>
+      <p class="phone"><a href="tel:+12085550148">208 555 0148</a></p>
+      <p id="open">Mon to Fri 7 am to 5 pm, Sat 8 am to 1 pm, Mountain time</p>
+    </div>
+    <div>
+      <p><b>Shop and yard</b><br>412 S Orchard St<br>Boise, ID 83705</p>
+      <p><b>Email</b><br><a href="mailto:ops@cedarrow.example">ops@cedarrow.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Cedar Row Outdoor Living</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
