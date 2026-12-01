@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluebird Tire &amp; Brake | Tires, brakes and service in Columbus, OH</title>
+<meta name="description" content="Bluebird Tire and Brake in Columbus, Ohio. Enter your mileage and see what maintenance is due, what is coming up and what it costs.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Bluebird Tire & Brake","telephone":"+1-614-555-0127","address":{"@type":"PostalAddress","streetAddress":"1190 Parsons Ave","addressLocality":"Columbus","addressRegion":"OH"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The shop and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Bluebird Tire and Brake, home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="18" r="5" fill="currentColor"/></svg>Bluebird <em>Tire &amp; Brake</em></a>
+  <nav aria-label="Main"><a href="#plan">Service planner</a><a href="#prices">Prices</a><a href="#work">Shop</a><a href="#custom">Fleet and custom</a><a href="#find">Find us</a></nav>
+  <a class="call" href="tel:+16145550127">614 555 0127</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <h1>What does your car need at this mileage?</h1>
+  <p>Move the slider to your odometer reading. We list what is due now, what is coming up, and what each job costs.</p>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="ph">
+  <h2 id="ph" class="vh">Service planner</h2>
+  <div class="pl">
+    <div class="pl-in">
+      <div class="odo" id="odo" aria-hidden="true"></div>
+      <label class="sl">Odometer, miles<input type="range" id="mi" min="0" max="150000" step="1000" value="62000"></label>
+      <div class="two">
+        <label>Car age, years<select id="age"></select></label>
+        <label>How you drive<select id="dr"><option value="1">Mostly highway</option><option value="0.75" selected>City, short trips</option><option value="0.7">Towing or mountain roads</option></select></label>
+      </div>
+    </div>
+    <div class="out" aria-live="polite">
+      <p class="tot" id="tot"></p>
+      <h3>Due now</h3><ul class="jl" id="now"></ul>
+      <h3>Coming up in the next 5,000 miles</h3><ul class="jl soft" id="soon"></ul>
+      <button class="btn" id="bk" type="button">Book the due items</button>
+      <p class="fine">Planning ranges from typical manufacturer schedules. Your owner's manual wins if it differs. We confirm the price after an inspection.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Drop-off request</h2>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Car<input name="car" placeholder="2018 Honda CR-V"></label>
+      <label>Drop-off day<select name="day"><option>Monday morning</option><option>Tuesday morning</option><option>Wednesday morning</option><option>Thursday morning</option><option>Friday morning</option><option>Saturday morning</option></select></label>
+      <label class="wide">What to do<textarea name="note" rows="5"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Send request</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, tax not included</caption>
+    <thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>Inside the shop</h2>
+  <div class="mos">
+    <figure class="a"><img loading="lazy" src="https://unsplash.com/photos/rU_bvNfr8pQ/download?force=true&w=900" alt="Silver hatchback on a lift with the hood open"><figcaption>Every brake job starts with a wheels-off look.</figcaption></figure>
+    <figure class="b"><img loading="lazy" src="https://unsplash.com/photos/jL9zfzTVSwY/download?force=true&w=900" alt="Mechanic reading an oil dipstick"><figcaption>Fluids checked and shown to you.</figcaption></figure>
+    <figure class="c"><img loading="lazy" src="https://unsplash.com/photos/V1UK9ixWDls/download?force=true&w=900" alt="Close-up of a car dashboard with round warning lamps"><figcaption>Lamps read before and after.</figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Fleets and special fitments</h2>
+    <p>Delivery vans, work trucks, winter wheel sets or a stance build. Tell us what you run and how many, and we send a service schedule and a price.</p>
+    <a class="btn" href="mailto:desk@bluebirdtirebrake.example?subject=Fleet%20or%20custom%20fitment">Ask about fleets</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send the list</b><span>Vehicles, mileage, how they are used.</span></li>
+    <li><b>We write the schedule</b><span>Due dates by mileage, with prices per job.</span></li>
+    <li><b>You approve</b><span>We book vehicles in around your working day.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Find us</h2>
+      <p class="big"><a href="tel:+16145550127">614 555 0127</a></p>
+      <p>1190 Parsons Ave, Columbus, OH 43206<br>desk@bluebirdtirebrake.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Monday to Friday</dt><dd>8 am to 5:30 pm</dd></div>
+      <div><dt>Saturday</dt><dd>8 am to 2 pm</dd></div>
+      <div><dt>Sunday</dt><dd>Closed</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Bluebird Tire &amp; Brake</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
