@@ -35,6 +35,7 @@ Demo sajtovi, svaki u svom folderu. Objavljeno na https://dejanapopovicc-ctrl.gi
 - `boxwell-moving/` izmišljena firma za lokalne selidbe po satu, Kansas City MO, planer sa inventarom, stepenicama i miljama koji puni kamion i poredi 2, 3 i 4 selidbe (EN, noindex)
 - `prairie-line-movers/` izmišljena firma za selidbe na velike udaljenosti, Denver CO, planer rute: odredište i veličina stana daju težinu, cenu po funti, dane na putu, a kamion vozi po mapi (EN, noindex)
 - `larkspur-senior-moves/` izmišljena firma za selidbe i smanjivanje doma starijih, Portland OR, sortiranje po sobama: popunjenost soba i veličina novog doma daju kutije koje idu, koje se daju dalje, posete, sate selidbe i cenu (EN, noindex)
+- `straightline-lawn-care/` izmišljena firma za održavanje travnjaka, Columbus OH, planer godine: veličina travnjaka i usluge pune kalendar po mesecima i daju jednu mesečnu cenu (EN, noindex)
 - `saffron-lane/` izmišljena poslastičarnica, Providence RI, 3D torta koja se sastavlja i jede (EN, noindex)
 
 Dizajn svakog sajta: `design-log.md`.

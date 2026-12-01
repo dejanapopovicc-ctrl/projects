@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Straightline Lawn Care | Lawn maintenance in Columbus, OH</title>
+<meta name="description" content="Straightline Lawn Care mows, feeds and cleans up lawns across Columbus. Choose your services and see the twelve-month calendar and the monthly price before you book.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Straightline Lawn Care","telephone":"+1-614-555-0172","address":{"@type":"PostalAddress","streetAddress":"3340 Joyce Ave","addressLocality":"Columbus","addressRegion":"OH","postalCode":"43224"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company, rates and times are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Straightline Lawn Care, home"><svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><rect width="34" height="26" rx="4" fill="#3F7A2B"/><path d="M0 8.7h34M0 17.3h34" stroke="#4E8C36" stroke-width="4.3"/><path d="M4 13h26" stroke="#F4D02C" stroke-width="3" stroke-linecap="round"/></svg>Straightline<span>Lawn Care</span></a>
+  <nav aria-label="Main"><a href="#planner">Year planner</a><a href="#how">How it goes</a><a href="#prices">Rates</a><a href="#work">Gallery</a><a href="#faq">Questions</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+16145550172">614 555 0172</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="field">
+    <div class="card">
+      <h1>One lawn plan for the whole year.</h1>
+      <p>Choose your services and your lot size. We show the calendar, the visits and one monthly price for Columbus lawns.</p>
+      <p class="hbtn"><a class="bigcall" href="tel:+16145550172"><span>Call us, Mon to Sat</span>614 555 0172</a><a class="btn ghost" href="#planner">Build your year</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="plan wrap" id="planner" aria-labelledby="ph">
+  <h2 id="ph">Year planner</h2>
+  <p class="lead">Pick what you want done. The calendar fills in by month and the price follows.</p>
+  <div class="pg">
+    <form class="ctl" id="ctl" onsubmit="return false">
+      <label>Lawn size <output id="o-sz">6,000 sq ft</output><input type="range" id="sz" min="2000" max="20000" step="500" value="6000"></label>
+      <fieldset class="chips"><legend>Mowing</legend>
+        <label><input type="radio" name="mw" value="0"><span>No mowing</span></label>
+        <label><input type="radio" name="mw" value="1"><span>Every two weeks</span></label>
+        <label><input type="radio" name="mw" value="2" checked><span>Every week</span></label>
+      </fieldset>
+      <fieldset class="chips"><legend>Add to the year</legend>
+        <label><input type="checkbox" id="fe" checked><span>Fertilizer and weed control, 5 rounds</span></label>
+        <label><input type="checkbox" id="ae" checked><span>Aeration and overseeding in September</span></label>
+        <label><input type="checkbox" id="ed"><span>Edging and bed cleanup, 3 visits</span></label>
+        <label><input type="checkbox" id="lf"><span>Leaf cleanup, 2 visits</span></label>
+      </fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="ticket">
+        <p class="big" id="r-mo">$0 a month</p>
+        <p id="r-sub">Twelve equal payments</p>
+      </div>
+      <div class="cal" id="cal" role="table" aria-label="Twelve-month service calendar"></div>
+      <dl class="brk" id="brk"></dl>
+      <p class="go"><a class="btn" href="#book">Book a free lawn check</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="book wrap" id="book" aria-labelledby="bh">
+  <div class="book-t">
+    <h2 id="bh">Book a free lawn check</h2>
+    <p>A technician walks the lawn, measures it and checks the soil and the weeds. You get the plan and the monthly price on paper that day.</p>
+    <p class="step">Step 2 of 2. Step 1 was the planner above.</p>
+  </div>
+  <form id="bf" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+    <label>Best day for the check<input type="date" name="date"></label>
+    <label>Home ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="43224"></label>
+    <label class="wide">Your lawn<textarea name="note" rows="6"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send the request</button>
+  </form>
+</section>
+
+<section class="how wrap" id="how" aria-labelledby="hh">
+  <h2 id="hh">How it works</h2>
+  <ol class="lines">
+    <li><b>Lawn check</b><span>We measure the lawn, test the soil and walk the edges. It takes about 20 minutes and you do not need to be home.</span></li>
+    <li><b>Your plan on paper</b><span>The services, the months and the monthly price go on one page. The price stays the same all year.</span></li>
+    <li><b>Visits on a set day</b><span>The crew comes on the same weekday. You get a text the evening before and a photo when the work is done.</span></li>
+    <li><b>Adjust any month</b><span>Skip a visit, add leaf cleanup or pause for a vacation. Call before noon and we change the next visit.</span></li>
+  </ol>
+</section>
+
+<section class="rates wrap" id="prices" aria-labelledby="rh">
+  <h2 id="rh">Price per visit</h2>
+  <p class="lead">The monthly price adds these visits over twelve months. Mowing runs April to October at a cutting height of three inches.</p>
+  <table class="pt">
+    <caption>Price per visit by lawn size, rounded to the nearest $5.</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">3,000 sq ft</th><th scope="col">6,000 sq ft</th><th scope="col">10,000 sq ft</th><th scope="col">15,000 sq ft</th></tr></thead>
+    <tbody><tr><th scope="row" data-l="Service">Mowing</th><td data-l="3,000 sq ft">$45</td><td data-l="6,000 sq ft">$55</td><td data-l="10,000 sq ft">$75</td><td data-l="15,000 sq ft">$100</td></tr><tr><th scope="row" data-l="Service">Fertilizer and weed control</th><td data-l="3,000 sq ft">$65</td><td data-l="6,000 sq ft">$80</td><td data-l="10,000 sq ft">$105</td><td data-l="15,000 sq ft">$135</td></tr><tr><th scope="row" data-l="Service">Aeration and overseeding</th><td data-l="3,000 sq ft">$180</td><td data-l="6,000 sq ft">$270</td><td data-l="10,000 sq ft">$390</td><td data-l="15,000 sq ft">$540</td></tr><tr><th scope="row" data-l="Service">Edging and bed cleanup</th><td data-l="3,000 sq ft">$70</td><td data-l="6,000 sq ft">$85</td><td data-l="10,000 sq ft">$100</td><td data-l="15,000 sq ft">$120</td></tr><tr><th scope="row" data-l="Service">Leaf cleanup</th><td data-l="3,000 sq ft">$125</td><td data-l="6,000 sq ft">$160</td><td data-l="10,000 sq ft">$210</td><td data-l="15,000 sq ft">$270</td></tr></tbody>
+  </table>
+  <p class="small">Fertilizer rounds are March, May, July, September and November. Aeration is one visit a year.</p>
+</section>
+
+<figure class="band"><img src="https://images.unsplash.com/photo-1764969370921-7c8df49171cd?w=1800&q=75&fm=jpg&auto=format" alt="Long mowing stripes running across a green lawn between shrubs and trees" width="1800" height="700" loading="lazy"></figure>
+
+<section class="work wrap" id="work" aria-labelledby="wkh">
+  <h2 id="wkh">Lawns on our routes</h2>
+  <ul class="gal">
+    <li><figure><img src="https://images.unsplash.com/photo-1628340981113-fe1949fe5cc0?w=900&q=75&fm=jpg&auto=format" alt="Close view of a lawn with alternating light and dark mowing stripes" width="900" height="675" loading="lazy"><figcaption>Straight stripes, week after week</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1651888433177-271001c0fc09?w=900&q=75&fm=jpg&auto=format" alt="Blue irises along a stone edge next to a clean green lawn" width="900" height="675" loading="lazy"><figcaption>A clean stone edge at the bed</figcaption></figure></li>
+    <li><figure><img src="https://images.unsplash.com/photo-1699041038088-b53e10ccb948?w=900&q=75&fm=jpg&auto=format" alt="Red and orange autumn leaves lying on green grass" width="900" height="675" loading="lazy"><figcaption>Leaves off the lawn before the first frost</figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="why" id="why" aria-labelledby="wyh">
+  <div class="wrap">
+    <h2 id="wyh">Why a plan beats visits</h2>
+    <ul class="ruled">
+      <li><b>One price all year.</b> Twelve equal payments, so winter is not a surprise.</li>
+      <li><b>Same crew, same weekday.</b> The people mowing your lawn know where the sprinkler heads are.</li>
+      <li><b>Cut at three inches.</b> Taller grass shades out weeds and holds water in July.</li>
+      <li><b>A photo after every visit.</b> You see the finished lawn without being home.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seasons wrap" id="seasons" aria-labelledby="sh">
+  <h2 id="sh">What happens when</h2>
+  <div class="four">
+    <div><h3>Spring</h3><p>Fertilizer and weed control in March and May. Mowing starts in April. First edging of the beds.</p></div>
+    <div><h3>Summer</h3><p>Weekly mowing at three inches. A third fertilizer round in July. A second edging in June and a third in August.</p></div>
+    <div><h3>Fall</h3><p>Aeration and overseeding in September. Fertilizer in September and November. Leaf cleanup in October and November.</p></div>
+    <div><h3>Winter</h3><p>No visits from December to February. Your payment stays the same and covers the spring start.</p></div>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom" aria-labelledby="cuh">
+  <h2 id="cuh">Extras by the job</h2>
+  <ul class="ruled">
+    <li><b>Mulch refresh.</b> Two inches of shredded hardwood in your beds, spread and edged. From $65 per cubic yard.</li>
+    <li><b>Hedge and shrub trimming.</b> Done to a line, with the clippings hauled. From $120 per visit.</li>
+    <li><b>Grub control.</b> One treatment in June if grubs show up in the lawn check. From $85.</li>
+    <li><b>Sod patches.</b> Dead spots cut out and replaced with fresh sod. From $4 per square foot.</li>
+  </ul>
+  <p class="hbtn"><a class="btn" href="mailto:ops@straightlinelawn.example?subject=Extras%20for%20my%20lawn">Email us about an extra</a></p>
+</section>
+
+<section class="area wrap" id="area" aria-labelledby="ah">
+  <h2 id="ah">Where we mow</h2>
+  <p class="lead">Columbus and the suburbs within 15 miles of our yard on Joyce Avenue.</p>
+  <ul class="cols"><li>Bexley</li><li>Clintonville</li><li>Dublin</li><li>Gahanna</li><li>Grandview Heights</li><li>Hilliard</li><li>Powell</li><li>Upper Arlington</li><li>Westerville</li><li>Worthington</li><li>Reynoldsburg</li><li>New Albany</li></ul>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="fh">
+  <h2 id="fh">Questions we get</h2>
+  <details><summary>Do I have to be home?</summary><p>No. Leave the gate unlocked and the dog inside. We send a photo when the visit is done.</p></details>
+  <details><summary>What grass do you work with?</summary><p>Cool-season lawns: Kentucky bluegrass, fescue and ryegrass mixes, the grass most Columbus lawns are made of.</p></details>
+  <details><summary>What if it rains on my day?</summary><p>We come the next dry day and text you the new time. A skipped week is never billed twice.</p></details>
+  <details><summary>Are the treatments safe for pets?</summary><p>Keep pets off the lawn until the treatment is dry, usually two hours. The technician leaves a flag and a note.</p></details>
+  <details><summary>Can I stop the plan?</summary><p>Yes. Call us any month and the plan ends after the current visit. There is no contract.</p></details>
+  <details><summary>How do I pay?</summary><p>Twelve monthly payments by card or bank draft. The first payment is due after the first visit.</p></details>
+  <details><summary>What if the lawn is already in bad shape?</summary><p>Tell the technician at the check. We add a repair visit with seed and soil and price it before we start.</p></details>
+</section>
+
+<section class="find" id="find" aria-labelledby="fdh">
+  <div class="wrap find-in">
+    <div>
+      <h2 id="fdh">Call the yard</h2>
+      <p class="phone"><a href="tel:+16145550172">614 555 0172</a></p>
+      <p id="open">Mon to Fri 7 am to 5 pm, Sat 8 am to 2 pm, Eastern time</p>
+    </div>
+    <div>
+      <p><b>Yard and office</b><br>3340 Joyce Ave<br>Columbus, OH 43224</p>
+      <p><b>Email</b><br><a href="mailto:ops@straightlinelawn.example">ops@straightlinelawn.example</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><span>&copy; 2026 Straightline Lawn Care</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
