@@ -109,14 +109,14 @@ function Cake(canvas,opt){
 Cake.prototype.free=function(){var E=this.E,gl=E.gl,fr=function(m){if(m){if(E.disposeMesh){E.disposeMesh(m);}else{gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}}};
   this.tm.forEach(function(r){r.forEach(fr);});fr(this.center);this.tm=[];this.center=null;};
 Cake.prototype.build=function(){
-  var c=this.cfg,E=this.E,dims=TIERS[c.tiers],LY=function(i){return c.layers[i]||c.layers[0];};
+  var me2=this;me2.tc=[];var c=this.cfg,E=this.E,dims=TIERS[c.tiers],LY=function(i){return c.layers[i]||c.layers[0];};
   this.free();
   var y=0,tiers=[];
   dims.forEach(function(d){tiers.push({R:d[0],H:d[1],y0:y});y+=d[1];});
   var topT=tiers[tiers.length-1],yt=topT.y0+topT.H,Rt=topT.R;
   var ns=tiers.map(function(t){return Math.round(t.R*7.5);}),geos=tiers.map(function(t,i){var a=[];for(var k=0;k<ns[i];k++)a.push(new Geo());return a;});
   tiers.forEach(function(t,i){
-    var fl=FLAV[LY(i).flavor],fc=hx(FROST[LY(i).frost]),gz=hx(GLAZE[LY(i).frost]),light=mixc(fc,[1,1,1],.25);
+    var fl=FLAV[LY(i).flavor];me2.tc[i]=[hx(fl[0]),hx(fl[1])];var fc=hx(FROST[LY(i).frost]),gz=hx(GLAZE[LY(i).frost]),light=mixc(fc,[1,1,1],.25);
     var topc=c.drip?gz:mixc(fc,[1,1,1],.3),nextR=tiers[i+1]?tiers[i+1].R:0;
     for(var k=0;k<ns[i];k++)geos[i][k].add(sectorGeo(t.R,t.y0,t.H,k,fc,topc,hx(fl[0]),hx(fl[1]),nextR,i,ns[i]));
     var put=function(arr,sec){arr.forEach(function(b){geos[i][sectorOf(b.an,ns[i])].add(beadGeo(b.c),b.m);});};
@@ -168,7 +168,11 @@ Cake.prototype.slice=function(){
   for(var i=this.tiers.length-1;i>=0&&bt<0;i--){
     for(var k=0;k<this.ns[i];k++){if(this.slices[i+'_'+k])continue;var mid=(k+.5)*2*PI/this.ns[i],d=Math.abs(Math.atan2(Math.sin(mid-phi),Math.cos(mid-phi)));if(d<bd){bd=d;best=k;bt=i;}}}
   if(bt<0)return false;
-  this.slices[bt+'_'+best]={t0:performance.now()/1000,a:(best+.5)*2*PI/this.ns[bt],tier:bt};this.removed++;
+  var sa=(best+.5)*2*PI/this.ns[bt],sr=Math.random,Tt=this.tiers[bt],NB=12,bt0=1.2,bites=[];
+  for(var q=0;q<NB;q++){var f=(q+.5)/NB,rho=Tt.R*(.1+.82*f)+(sr()-.5)*.12*Tt.R,wid=Math.max(.2,rho*Math.sin(PI/this.ns[bt])),lam=(sr()-.5)*1.1*wid,yy=Tt.y0+Tt.H*(.25+.6*sr()),rad=(q>=NB-2?.5:.26)+.22*sr()+.1*f,dur=.4+.4*sr();
+    bites.push({c:[Math.cos(sa)*rho-Math.sin(sa)*lam,yy,Math.sin(sa)*rho+Math.cos(sa)*lam],r:rad,t:bt0,d:dur});bt0+=dur*.75+.12+.3*sr();}
+   for(var q2=0;q2<3;q2++){var rr=Tt.R*(.92+.1*sr()),lm=(sr()-.5)*.9*Math.max(.2,rr*Math.sin(PI/this.ns[bt])),y2=Tt.y0+Tt.H*(q2<3?(.1+.4*q2+.2*sr()):1.15),d2=.35+.3*sr();bites.push({c:[Math.cos(sa)*rr-Math.sin(sa)*lm,y2,Math.sin(sa)*rr+Math.cos(sa)*lm],r:.55+.25*sr(),t:bt0,d:d2});bt0+=d2*.7+.1;}
+  this.slices[bt+'_'+best]={t0:performance.now()/1000,a:sa,tier:bt,bites:bites,end:bt0+.7};this.removed++;
   var topGone=0;for(var kk=0;kk<this.ns[this.tiers.length-1];kk++)if(this.slices[(this.tiers.length-1)+'_'+kk]&&!this.slices[(this.tiers.length-1)+'_'+kk].st)topGone++;
   if(topGone>=3&&!this.cutT)this.cutT=performance.now()/1000;
   if(this.onChange)this.onChange();return true;
@@ -188,19 +192,19 @@ Cake.prototype.frame=function(dt,t){
       if(sl&&sl.st)continue;
       if(!sl){E.draw(this.tm[i][k],mt,{spec:.14});continue;}
       var s=now-sl.t0,a=sl.a,cx=Math.cos(a),cz=Math.sin(a);
-      if(s>END)continue;live.push(sl);
+      var END_=this.E.three?sl.end:END;if(s>END_)continue;live.push(sl);
       var pm=easeOut(clamp(s/.7,0,1)),cr=r0+(PL-r0)*pm,lower=easeOut(clamp((s-.4)/.5,0,1))*(PY-T.y0),lift=Math.sin(PI*pm)*.5;
-      var sx=biteScale(s);
+      var sx=this.E.three?1:biteScale(s);
       if(sx<.02)continue;
       var m=M.C(M.T(cx*cr,cy+lift+lower+dy,cz*cr),M.RY(-a),M.T(ro,0,0),M.S(sx,1,1),M.T(-ro,0,0),M.RY(a),M.T(-cx*r0,-cy,-cz*r0));
-      E.draw(this.tm[i][k],m,{spec:.14});
+      E.draw(this.tm[i][k],m,this.E.three?{spec:.14,bite:{id:i*10+k,time:s,list:sl.bites,y0:T.y0,H:T.H,c1:this.tc[i][0],c2:this.tc[i][1]}}:{spec:.14});
     }}
   var cs=this.cutT?Math.max(0,1-(now-this.cutT)*3):1;
   if(cs>.01)E.draw(this.center,M.C(M.T(0,cakeY,0),M.S(cs)),{spec:.2});
   for(var key in this.slices){var s2=this.slices[key];if(s2.st)continue;
-    var u=now-s2.t0;if(u>END)continue;
+    var ENDs=this.E.three?s2.end:END;var u=now-s2.t0;if(u>ENDs)continue;
     var T2=tl[s2.tier],R2=T2.R,r02=R2*.55,cx2=Math.cos(s2.a),cz2=Math.sin(s2.a),ps=Math.max(1,R2*.8);
-    var pa=clamp(u/.5,0,1)*(1-clamp((u-(END-.3))/.3,0,1));
+    var pa=clamp(u/.5,0,1)*(1-clamp((u-(ENDs-.3))/.3,0,1));
     E.draw(this.pshadow,M.C(M.T(cx2*PL,0,cz2*PL),M.S(pa*ps,1,pa*ps)),{alpha:.3,flat:true,spec:0});
     E.draw(this.dplate,M.C(M.T(cx2*PL,PY-.05,cz2*PL),M.S(pa*ps,1,pa*ps)),{spec:.5});
       }

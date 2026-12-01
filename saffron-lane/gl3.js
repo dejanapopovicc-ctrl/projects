@@ -14,7 +14,7 @@ float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 float tx(vec3 x){return vn(x*2.2)*.4+vn(x*7.)*.25+vn(x*24.)*.15+vn(vec3(x.x*3.,x.y*46.,x.z*3.))*.3;}
 `;
 
-function makeMaterial(kind) {
+function makeMaterial(kind, bite) {
   const m = new THREE.MeshPhysicalMaterial({
     vertexColors: true, side: THREE.DoubleSide,
     roughness: kind === 'plate' ? .3 : .8, metalness: 0, specularIntensity: kind === 'plate' ? .6 : .35,
@@ -22,14 +22,36 @@ function makeMaterial(kind) {
     envMapIntensity: kind === 'plate' ? 1 : .9
   });
   const bump = kind === 'cake' ? 1 : (kind === 'stand' ? .25 : .08);
+  const NB = 16;
+  const U = bite ? {
+    bA: {value: Array.from({length: NB}, () => new THREE.Vector4())},
+    bB: {value: Array.from({length: NB}, () => new THREE.Vector2())},
+    bTime: {value: 0}, bCol1: {value: new THREE.Color()}, bCol2: {value: new THREE.Color()}, bYH: {value: new THREE.Vector2()}
+  } : null;
+  m.userData.U = U;
   m.onBeforeCompile = (s) => {
     s.uniforms.bumpK = {value: bump};
+    if (U) Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vAx;varying vec3 vAy;varying vec3 vAz;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;vAx=mat3(modelViewMatrix)[0];vAy=mat3(modelViewMatrix)[1];vAz=mat3(modelViewMatrix)[2];');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vAx;varying vec3 vAy;varying vec3 vAz;uniform float bumpK;\n' + NOISE)
+      .replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vAx;varying vec3 vAy;varying vec3 vAz;uniform float bumpK;\n' + NOISE + (U ? `
+uniform vec4 bA[${NB}];uniform vec2 bB[${NB}];uniform float bTime;uniform vec3 bCol1;uniform vec3 bCol2;uniform vec2 bYH;
+bool biteGone(vec3 p){
+  for(int i=0;i<${NB};i++){
+    float t=clamp((bTime-bB[i].x)/bB[i].y,0.,1.);
+    if(t<=0.)continue;
+    float e=1.-pow(1.-t,3.);
+    float d=length(p-bA[i].xyz)+(vn(p*8.+float(i)*3.7)-.5)*.22+(vn(p*21.)-.5)*.06;
+    if(d<bA[i].w*e)return true;
+  }
+  return false;
+}` : ''))
+      .replace('void main() {', 'void main() {' + (U ? '\nif(biteGone(vL))discard;\n' : ''))
       .replace('#include <color_fragment>', `#include <color_fragment>
+        ${U ? `if(!gl_FrontFacing){float bt_=clamp((vL.y-bYH.x)/bYH.y,0.,1.);float fb_=step(.28,bt_)*(1.-step(.36,bt_))+step(.64,bt_)*(1.-step(.72,bt_));
+          diffuseColor.rgb=mix(bCol1,bCol2,fb_)*(.85+.3*vn(vL*55.));}` : ''}
         float mx_=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn_=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));
         float sat_=smoothstep(.2,.55,(mx_-mn_)/(mx_+.0001));
         float lum_=dot(diffuseColor.rgb,vec3(.3,.59,.11));
@@ -47,7 +69,7 @@ function makeMaterial(kind) {
          gv-=normal*dot(gv,normal);
          normal=normalize(normal-gv*.028*bk);}`);
   };
-  m.customProgramCacheKey = () => 'cake-' + kind;
+  m.customProgramCacheKey = () => 'cake-' + kind + (bite ? '-bite' : '');
   return m;
 }
 
@@ -90,6 +112,7 @@ function create(canvas, opt) {
   };
 
   const mats = {cake: makeMaterial('cake'), stand: makeMaterial('stand'), plate: makeMaterial('plate'),
+    bite: Array.from({length: 6}, () => makeMaterial('cake', true)),
     flat: new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide})};
 
   E.mesh = function (geo) {
@@ -145,7 +168,16 @@ function create(canvas, opt) {
       if (o.flat) { m.material = mats.flat; m.castShadow = false; m.receiveShadow = false; m.visible = false; continue; }
       else {
         m.material = spec >= .45 ? mats.plate : (spec >= .3 ? mats.stand : mats.cake);
-        m.castShadow = !(o.alpha !== undefined && o.alpha < .99); m.receiveShadow = true; m.renderOrder = 0;
+        m.castShadow = !(o.alpha !== undefined && o.alpha < .99);
+        if (o.bite) {
+          const bm = mats.bite[o.bite.id % mats.bite.length], u = bm.userData.U;
+          o.bite.list.forEach((b, i) => { if (i < 16) { u.bA.value[i].set(b.c[0], b.c[1], b.c[2], b.r); u.bB.value[i].set(b.t, b.d); } });
+          for (let i = o.bite.list.length; i < 16; i++) u.bB.value[i].set(1e9, 1);
+          u.bTime.value = o.bite.time; u.bYH.value.set(o.bite.y0, o.bite.H);
+          u.bCol1.value.setRGB(lin(o.bite.c1[0]), lin(o.bite.c1[1]), lin(o.bite.c1[2]));
+          u.bCol2.value.setRGB(lin(o.bite.c2[0]), lin(o.bite.c2[1]), lin(o.bite.c2[2]));
+          bm.uniformsNeedUpdate = true; m.material = bm; m.castShadow = false;
+        } m.receiveShadow = true; m.renderOrder = 0;
       }
       m.matrix.fromArray(model); m.matrixWorldNeedsUpdate = true;
       if (!m.parent) scene.add(m);
