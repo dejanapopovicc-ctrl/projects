@@ -20,3 +20,6 @@ Removed eyebrows, glass header, card kit and identical radius; no emoji, no grad
 
 ## Palette
 navy #12324A, sea #2C7A8C, foam #DCEBEA, sand #F5EDE0, coral #C94A33, ink #10222F. Body text ink on sand is above 4.5:1.
+
+## Visitor trust (rule 43)
+The visitor must believe: this is a real, licensed, safe person and nothing is pushed on me. Proof: name and licence in hero and About, training, privacy facts, a free chat that is not a sales call, and a promise to refer elsewhere when needed.
