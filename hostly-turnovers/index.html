@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostly Turnovers | Short-term rental cleaning in Nashville, TN</title>
+<meta name="description" content="Hostly Turnovers cleans short-term rentals in Nashville between guests. Enter your checkout and check-in times and see the crew, the timeline and the price per turnover.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaningService","name":"Hostly Turnovers","telephone":"+1-615-555-0164","address":{"@type":"PostalAddress","streetAddress":"1100 Woodland St","addressLocality":"Nashville","addressRegion":"TN"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo concept. The company and prices are fictional. Photographs are stock images.</p>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Hostly Turnovers, home"><svg viewBox="0 0 34 26" width="34" height="26" aria-hidden="true"><rect x="1" y="9" width="32" height="8" fill="#E8A71D"/><circle cx="8" cy="13" r="6" fill="#1E1F22"/><circle cx="26" cy="13" r="6" fill="#fff" stroke="#1E1F22" stroke-width="2"/></svg>Hostly<span>Turnovers</span></a>
+  <nav aria-label="Main"><a href="#planner">Turnover planner</a><a href="#prices">Prices</a><a href="#work">Our work</a><a href="#custom">Portfolios</a><a href="#find">Contact</a></nav>
+  <a class="call" href="tel:+16155550164">615 555 0164</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-t">
+    <h1>Guests out at 11. Next guests in at 4. Who cleans in between?</h1>
+    <p>Put in your own times. We show the crew, the timeline hour by hour and the price for each turnover.</p>
+    <a class="btn" href="#planner">Plan a turnover</a>
+  </div>
+  <div class="hero-i"><img fetchpriority="high" src="https://unsplash.com/photos/5TXz228u4eo/download?force=true&w=1200" alt="Cleaner in a green shirt and black gloves vacuuming a grey couch"></div>
+</section>
+
+<section class="pl" id="planner" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph">Turnover planner</h2>
+    <div class="pg">
+      <form class="ctl" id="ctl" onsubmit="return false">
+        <div class="two">
+          <label>Property<select id="pr"><option value="0">Studio</option><option value="1" selected>1 bedroom</option><option value="2">2 bedrooms</option><option value="3">3 bedrooms</option><option value="4">4 bedrooms</option></select></label>
+          <label>Bathrooms<select id="ba"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        </div>
+        <div class="two">
+          <label>Guests check out<select id="co"><option value="600">10:00 am</option><option value="660" selected>11:00 am</option><option value="720">12:00 pm</option></select></label>
+          <label>Next guests check in<select id="ci"><option value="840">2:00 pm</option><option value="900">3:00 pm</option><option value="960" selected>4:00 pm</option><option value="1020">5:00 pm</option><option value="1080">6:00 pm</option></select></label>
+        </div>
+        <fieldset class="ch"><legend>What is included</legend>
+          <label><input type="checkbox" id="lin" checked><span>Fresh linens, washed off site</span></label>
+          <label><input type="checkbox" id="rst" checked><span>Restock coffee, soap, paper</span></label>
+          <label><input type="checkbox" id="pho" checked><span>Photo report</span></label>
+          <label><input type="checkbox" id="tub"><span>Hot tub</span></label>
+          <label><input type="checkbox" id="pet"><span>Pet-friendly stay</span></label>
+        </fieldset>
+        <label>Turnovers per month <output id="o-n">10</output><input type="range" id="nn" min="2" max="30" step="1" value="10"></label>
+      </form>
+      <article class="out" id="out" aria-live="polite"></article>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Start with one turnover</h2>
+    <form id="bf" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label class="wide">Property address<input name="addr" autocomplete="street-address" placeholder="Street and ZIP"></label>
+      <label class="wide">What you need<textarea name="note" rows="5"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn dk" type="submit">Request a first turnover</button>
+    </form>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>Prices</h2>
+  <table class="pt">
+    <caption>Sample prices in US dollars, supplies included, tax not included</caption>
+    <thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead>
+    <tbody id="pt-body"></tbody>
+  </table>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>What a finished turnover looks like</h2>
+  <div class="stubs">
+    <figure><img loading="lazy" src="https://unsplash.com/photos/zAvzWN6CE5w/download?force=true&w=800" alt="Modern white kitchen with an island and bar stools"><figcaption><b>Kitchen reset</b><span>Counters, sink and appliances wiped, dishes put away.</span></figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/MwxsRSG1A2s/download?force=true&w=800" alt="Person in an apron holding a broom in a kitchen"><figcaption><b>Floors</b><span>Swept, vacuumed and mopped, edges included.</span></figcaption></figure>
+    <figure><img loading="lazy" src="https://unsplash.com/photos/SqOMDOQb3ws/download?force=true&w=800" alt="Hand cleaning a kitchen sink with a cloth and spray"><figcaption><b>Details</b><span>Sink, taps and touch points sanitised for the next guest.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="custom wrap" id="custom">
+  <div>
+    <h2>Managing several properties?</h2>
+    <p>We can take a whole portfolio: shared calendar, a lockbox plan and one monthly invoice. Send the list and we reply with a crew plan and a price per property.</p>
+    <a class="btn dk" href="mailto:ops@hostlyturnovers.example?subject=Portfolio%20cleaning">Send the property list</a>
+  </div>
+  <ol class="cs">
+    <li><b>You send the list</b><span>Addresses, sizes and access details.</span></li>
+    <li><b>We connect your calendar</b><span>Bookings from your listing calendar become jobs.</span></li>
+    <li><b>You get one invoice</b><span>Photo reports for each turnover, billed monthly.</span></li>
+  </ol>
+</section>
+
+<section class="find" id="find">
+  <div class="find-in">
+    <div>
+      <h2>Contact</h2>
+      <p class="big"><a href="tel:+16155550164">615 555 0164</a></p>
+      <p>1100 Woodland St, Nashville, TN 37206<br>ops@hostlyturnovers.example</p>
+    </div>
+    <dl class="hrs">
+      <div><dt>Crews</dt><dd>Every day, 9 am to 7 pm</dd></div>
+      <div><dt>Office</dt><dd>Mon to Fri, 8 am to 5 pm</dd></div>
+      <div><dt>Late checkout or a mess</dt><dd>Call, we rebuild the schedule</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>&copy; 2026 Hostly Turnovers</span><span>Demo concept, fictional business</span></footer>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>
