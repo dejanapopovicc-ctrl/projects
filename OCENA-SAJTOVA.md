@@ -97,8 +97,8 @@ Metod: brojke sa stranica (sekcije, reči, dužina rečenica, cene, težina koda
 | [kafana-one](https://dejanapopovicc-ctrl.github.io/projects/kafana-one/index.html) | 7 | 8 | 8 | 7 | 9 | 5 | **7.3** |
 | [kafana-v3](https://dejanapopovicc-ctrl.github.io/projects/kafana-v3/index.html) | 7 | 7 | 6 | 7 | 9 | 4 | **6.7** |
 | [saffron-lane](https://dejanapopovicc-ctrl.github.io/projects/saffron-lane/index.html) | 8 | 6 | 9 | 6 | 5 | 10 | **7.3** |
-| [marlowe-bloom](https://dejanapopovicc-ctrl.github.io/projects/marlowe-bloom/index.html) | 7 | 6 | 8 | 6 | 5 | 10 | **7.0** |
-| *prosek kategorije* | 7.2 | 6.8 | 7.8 | 6.5 | 7.0 | 7.2 | **7.1** |
+| [marlowe-bloom](https://dejanapopovicc-ctrl.github.io/projects/marlowe-bloom/index.html) | 8 | 8 | 8 | 7 | 5 | 10 | **7.7** |
+| *prosek kategorije* | 7.5 | 7.3 | 7.8 | 6.8 | 7.0 | 7.2 | **7.3** |
 
 ## Ostalo
 
