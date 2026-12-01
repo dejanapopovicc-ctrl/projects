@@ -30,8 +30,9 @@ function render(m){
  var lo=cur.now.reduce(function(t,x){return t+x.l},0),hi=cur.now.reduce(function(t,x){return t+x.h},0);
  document.getElementById('tot').innerHTML=cur.now.length?'<small>Due now, '+cur.now.length+(cur.now.length===1?' job':' jobs')+'</small><b>'+rg(lo,hi)+'</b>':'<small>Due now</small><b>Nothing urgent</b>'}
 [mi,age,dr].forEach(function(e){e.addEventListener('input',calc)});calc();
+document.getElementById('bf').note.addEventListener('input',function(){this.dataset.dirty='1'});
 document.getElementById('bk').onclick=function(){var f=document.getElementById('bf');
- f.note.value='Mileage '+(+mi.value).toLocaleString('en-US')+', car age '+age.value+' years. Please do: '+(cur.now.length?cur.now.map(function(x){return x.n}).join(', '):'general inspection')+'.';
+ if(!f.note.dataset.dirty)f.note.value='Mileage '+(+mi.value).toLocaleString('en-US')+', car age '+age.value+' years. Please do: '+(cur.now.length?cur.now.map(function(x){return x.n}).join(', '):'general inspection')+'.';
  document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500)};
 var P=[['Oil and filter change, full synthetic','$79 to $119','45 min'],['Front brake pads and rotors','$280 to $520 per axle','2 hr'],['Four tires mounted and balanced','from $560','1.5 hr'],['Tire rotation','$35','30 min'],['Wheel alignment','$119','1 hr'],['Brake fluid exchange','$119 to $159','45 min'],['Battery test and replacement','$180 to $320','30 min'],['Winter wheel swap, per car','$49','45 min']];
 document.getElementById('pt-body').innerHTML=P.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
