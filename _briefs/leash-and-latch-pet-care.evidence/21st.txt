@@ -1,0 +1,7 @@
+# 21st get_inspiration "weekly schedule planner with day toggles and monthly price summary" (saved 2026-12-01)
+1. Pricing Section with Monthly/Yearly Toggle (58%) https://21st.dev/@kedhareswer/components/ink-orbit-pricing
+2. Pricing Section with Frequency Toggle (57%) https://21st.dev/@shaban/components/pricing-4
+3. Pricing Plan Toggle (57%) https://21st.dev/@emiralbayrak038/components/pricing-plan-toggle
+4. Calendar With Pricing (57%) https://21st.dev/@shadcnspace/components/calendar-15
+5. Pricing Toggle (56%) https://21st.dev/@sarmaasis/components/pricing-toggle
+Metadata only, component code was not retrieved.

@@ -1,0 +1,7 @@
+# 21st get_inspiration "grooming appointment builder with size, coat and add-ons price and time bar" (saved 2026-12-01)
+1. User Schedule (57%) https://21st.dev/@clevision/components/shadcn-studio-user-schedule-03
+2. Plan Add-on Selector (55%) https://21st.dev/@cnippet-dev/components/plan-addon-selector
+3. Appointment Booking Split (55%) https://21st.dev/@olewandowski1/components/booking-2
+4. Meeting Booking Calendar (54%) https://21st.dev/@kedhareswer/components/open-slot-booking
+5. Appointment Picker Calendar (54%) https://21st.dev/@shadcnspace/components/calendar-03
+Metadata only, component code was not retrieved.

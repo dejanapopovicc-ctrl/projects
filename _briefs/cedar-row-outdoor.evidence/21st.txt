@@ -1,0 +1,7 @@
+# 21st get_inspiration "patio planner with size sliders and price range" (saved 2026-12-01)
+1. Seat-Based Pricing Slider (60%) https://21st.dev/@diarmuradi/components/pricing-5
+2. Range Slider (59%) https://21st.dev/@ravikatiyar162/components/range-slider
+3. Price Range Slider (57%) https://21st.dev/@shadcnspace/components/slider-06
+4. Usage Slider Pricing Comparison Table (55%) https://21st.dev/@dhxwhy/components/usage-slider-pricing-table
+5. PricingSlider Loops (54%) https://21st.dev/@radu/components/pricing-slider-loops
+Metadata only, component code was not retrieved.

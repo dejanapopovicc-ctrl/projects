@@ -1,0 +1,7 @@
+# 21st get_inspiration "lawn service year planner calendar with monthly price" (saved 2026-12-01)
+1. Pricing Section with Monthly/Yearly Toggle (60%) https://21st.dev/@kedhareswer/components/ink-orbit-pricing
+2. Annual Savings Pricing Grid (60%) https://21st.dev/@olewandowski1/components/pricing-4
+3. Pricing Table (59%) https://21st.dev/@my/components/pricing-table
+4. Growth Plans (58%) https://21st.dev/@uilayout.contact/components/growth-plans
+5. Pricing Interval (57%) https://21st.dev/@infiniterraetincelle/components/pricing-interval
+Metadata only, component code was not retrieved.

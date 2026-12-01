@@ -1,0 +1,66 @@
+# ui-ux-pro-max --design-system "dog boarding daycare lodge kennel trusted local" (output saved 2026-12-01; re-run with the original query where the first output was not kept)
+╔═════════════════════════════════════════════════════════════════════════════════════════╗
+║  TARGET: hollow-oak-dog-lodge - RECOMMENDED DESIGN SYSTEM                               ║
+╚═════════════════════════════════════════════════════════════════════════════════════════╝
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+├─── PATTERN ─────────────────────────────────────────────────────────────────────────────┤
+│  Name: Trust & Authority + Conversion                                                   │
+│     Conversion: Security badges. Case studies. Transparent pricing. Low-friction form.  │
+│     Provide pause/stop and stop the logo carousel on focus, hover, and reduced motion.  │
+│     Previous/next controls provide the keyboard equivalent; pause offscreen/hidden and  │
+│     render a static logo set under reduced motion.                                      │
+│     CTA: Contact Sales / Get Quote (primary) + Nav                                      │
+│     Sections:                                                                           │
+│       1. Hero (mission/credibility)                                                     │
+│       2. Proof (logos, certs, stats)                                                    │
+│       3. Solution overview                                                              │
+│       4. Clear CTA path                                                                 │
+├─── STYLE ───────────────────────────────────────────────────────────────────────────────┤
+│  Name: Claymorphism                                                                     │
+│     Mode Support: Light supported | Dark conditional                                    │
+│     Keywords: Soft 3D, chunky, playful, toy-like, bubbly, thick borders (3-4px),        │
+│     double shadows, rounded (16-24px)                                                   │
+│     Best For: Educational apps, children's apps, SaaS platforms, creative tools,        │
+│     fun-focused, onboarding, casual games                                               │
+│     Performance: cost:low|drivers:none | Accessibility:                                 │
+│     risk:conditional|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion   │
+├─── COLORS ──────────────────────────────────────────────────────────────────────────────┤
+│     Primary:           #F472B6    (--color-primary)                                     │
+│     On Primary:        #0F172A    (--color-on-primary)                                  │
+│     Secondary:         #FBCFE8    (--color-secondary)                                   │
+│     On Secondary:      #0F172A    (--color-on-secondary)                                │
+│     Accent/CTA:        #16A34A    (--color-accent)                                      │
+│     On Accent/CTA:     #000000    (--color-on-accent)                                   │
+│     Background:        #FDF2F8    (--color-background)                                  │
+│     Foreground:        #9D174D    (--color-foreground)                                  │
+│     Card:              #FFFFFF    (--color-card)                                        │
+│     Card Foreground:   #9D174D    (--color-card-foreground)                             │
+│     Muted:             #F1F0F6    (--color-muted)                                       │
+│     Muted Foreground:  #475569    (--color-muted-foreground)                            │
+│     Border:            #FCE7F3    (--color-border)                                      │
+│     Destructive:       #DC2626    (--color-destructive)                                 │
+│     On Destructive:    #FFFFFF    (--color-on-destructive)                              │
+│     Ring:              #000000    (--color-ring)                                        │
+│     Notes: Soft pink + safe green [Accent adjusted from #22C55E]                        │
+├─── TYPOGRAPHY ──────────────────────────────────────────────────────────────────────────┤
+│  Fredoka / Nunito                                                                       │
+│     Mood: playful, friendly, fun, creative, warm, approachable                          │
+│     Best For: Children's apps, educational, gaming, creative tools, entertainment       │
+│     Google Fonts:                                                                       │
+│     https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunit  │
+│     o:wght@300;400;500;600;700&display=swap                                             │
+│     CSS Import: @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@...  │
+├─── KEY EFFECTS ─────────────────────────────────────────────────────────────────────────┤
+│     Inner+outer shadows (subtle, no hard lines), soft press (200ms ease-out), fluffy    │
+│     elements, smooth transitions                                                        │
+├─── AVOID ───────────────────────────────────────────────────────────────────────────────┤
+│     Generic design + Hidden safety info                                                 │
+├─── PRE-DELIVERY CHECKLIST ──────────────────────────────────────────────────────────────┤
+│     [ ] No emojis as icons (use SVG: Heroicons/Lucide)                                  │
+│     [ ] cursor-pointer on all clickable elements                                        │
+│     [ ] Hover states with smooth transitions (150-300ms)                                │
+│     [ ] Light mode: text contrast 4.5:1 minimum                                         │
+│     [ ] Focus states visible for keyboard nav                                           │
+│     [ ] prefers-reduced-motion respected                                                │
+│     [ ] Responsive: 375px, 768px, 1024px, 1440px                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────┘

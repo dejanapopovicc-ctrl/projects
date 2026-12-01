@@ -1,0 +1,6 @@
+# 21st get_inspiration "moving cost estimator with crew size and hours" (saved 2026-12-01)
+1. Cost Display (56%) https://21st.dev/@aadixc0de/components/cost-display
+2. Cost Meter (55%) https://21st.dev/@syeddhasnainn/components/cost-meter
+3. ROI Pricing Calculator (55%) https://21st.dev/@diarmuradi/components/pricing-12
+4. Container Loader (54%) https://21st.dev/@aashirzayd/components/container-loader
+Metadata only, component code was not retrieved.

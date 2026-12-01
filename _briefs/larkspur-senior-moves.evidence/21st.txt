@@ -1,0 +1,7 @@
+# 21st get_inspiration "room by room sorter checklist with price estimate" (saved 2026-12-01)
+1. Volume Pricing Card (62%) https://21st.dev/@diarmuradi/components/pricing-10
+2. Plan Add-on Selector (59%) https://21st.dev/@cnippet-dev/components/plan-addon-selector
+3. Pricing 6 (54%) https://21st.dev/@odysseyui/components/components-pricings-pricing-6
+4. Feature Comparison Table (53%) https://21st.dev/@olewandowski1/components/comparison-3
+5. Comparison Table (53%) https://21st.dev/@mohammadshehadeh/components/comparison-02
+Metadata only, component code was not retrieved.

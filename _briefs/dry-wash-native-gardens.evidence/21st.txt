@@ -1,0 +1,7 @@
+# 21st get_inspiration "plant picker with bloom calendar" (saved 2026-12-01)
+1. Appointment Picker Calendar (60%) https://21st.dev/@shadcnspace/components/calendar-03
+2. CalendarLume (59%) https://21st.dev/@ruixen.ui/components/calendar-lume
+3. Phyllotaxis Bloom (58%) https://21st.dev/@daiwiikharihar/components/phyllotaxis-bloom
+4. Day Picker (57%) https://21st.dev/@0xUrvish/components/day-picker
+5. Blooming Flower Garden Preloader (57%) https://21st.dev/@kedhareswer/components/ember-petal-preloader
+Metadata only, component code was not retrieved.

@@ -1,0 +1,7 @@
+# 21st get_inspiration "dog boarding stay calculator with date range and add-ons" (saved 2026-12-01)
+1. Calendar With Pricing (56%) https://21st.dev/@shadcnspace/components/calendar-15
+2. Two-Month Range Picker (55%) https://21st.dev/@cnippet-dev/components/v-calendar-9
+3. Booking Calendar (55%) https://21st.dev/@infiniterraetincelle/components/booking-calendar
+4. Booking Calendar (55%) https://21st.dev/@cnippet-dev/components/v-calendar-15
+5. Date Range Picker Card (54%) https://21st.dev/@bidyut10/components/date-range-picker-card
+Metadata only, component code was not retrieved.

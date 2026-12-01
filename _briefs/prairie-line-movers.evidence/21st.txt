@@ -1,0 +1,2 @@
+# 21st get_inspiration "long distance move calculator by destination and home size" (saved 2026-12-01)
+0 results: No grounded inspiration found. The tool was run and returned nothing, so the planner was designed from scratch with no reference component.
