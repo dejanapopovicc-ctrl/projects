@@ -25,7 +25,11 @@ if (box) {
       const pivot = new THREE.Group(); scene.add(pivot);
       let yaw = .6, pitch = .55, dist = 3, drag = false, lx = 0, ly = 0, last = performance.now();
       const size = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-      new GLTFLoader().load(MODEL, (g) => {
+      const mgr = new THREE.LoadingManager();
+      mgr.setURLModifier((u) => { const f = u.split('/').pop().split('?')[0], B = 'https://dl.polyhaven.org/file/ph-assets/Models/';
+        if (/\.jpg$/.test(f)) return B + 'jpg/1k/strawberry_chocolate_cake/' + f;
+        if (/\.bin$/.test(f)) return B + 'gltf/8k/strawberry_chocolate_cake/' + f; return u; });
+      new GLTFLoader(mgr).load(MODEL, (g) => {
         const o = g.scene, bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3()), ct = bb.getCenter(new THREE.Vector3());
         const k = 1 / Math.max(sz.x, sz.z); o.scale.setScalar(k); o.position.set(-ct.x * k, -ct.y * k, -ct.z * k);
         pivot.add(o); box.appendChild(cv); box.classList.add('on'); size();
